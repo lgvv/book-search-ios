@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "SearchFeature",
     platforms: [
-        .iOS(.v18)
+        .iOS(.v26)
     ],
     products: [
         .library(name: "SearchFeatureInterface", targets: ["SearchFeatureInterface"]),

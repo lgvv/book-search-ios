@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "Networks",
     platforms: [
-        .iOS(.v18)
+        .iOS(.v26)
     ],
     products: [
         .library(name: "NetworksInterface", targets: ["NetworksInterface"]),

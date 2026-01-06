@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "SharedFoundation",
     platforms: [
-        .iOS(.v18)
+        .iOS(.v26)
     ],
     products: [
         .library(name: "SharedFoundation", targets: ["SharedFoundation"])

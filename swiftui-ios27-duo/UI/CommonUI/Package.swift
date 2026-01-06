@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "CommonUI",
     platforms: [
-        .iOS(.v18)
+        .iOS(.v26)
     ],
     products: [
         .library(name: "CommonUI", targets: ["CommonUI"])

@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "FavoriteDomain",
     platforms: [
-        .iOS(.v18)
+        .iOS(.v26)
     ],
     products: [
         .library(name: "FavoriteCore", targets: ["FavoriteCore"]),
