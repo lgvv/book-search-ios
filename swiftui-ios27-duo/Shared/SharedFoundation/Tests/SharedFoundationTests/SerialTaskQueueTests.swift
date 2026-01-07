@@ -1,4 +1,3 @@
-import Foundation
 import Testing
 
 import TestSupport
@@ -54,11 +53,8 @@ struct SerialTaskQueueTests {
         let failing = sut.enqueue { throw Boom() }
         let following = sut.enqueue { didRunSecond.withValue { $0 = true } }
 
-        do {
+        await #expect(throws: Boom.self) {
             _ = try await failing.value
-            Issue.record("앞 작업은 던져야 한다")
-        } catch {
-            #expect(error is Boom)
         }
         _ = try await following.value
         #expect(didRunSecond.value)
@@ -71,11 +67,8 @@ struct SerialTaskQueueTests {
 
         let task = sut.enqueue { throw Boom(code: 42) }
 
-        do {
+        await #expect(throws: Boom(code: 42)) {
             _ = try await task.value
-            Issue.record("오류가 전달되어야 한다")
-        } catch {
-            #expect(error as? Boom == Boom(code: 42))
         }
     }
 
