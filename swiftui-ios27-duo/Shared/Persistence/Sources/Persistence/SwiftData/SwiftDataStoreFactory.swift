@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 
+import DiagnosticsInterface
 import PersistenceInterface
 
 extension SwiftDataStoreFactory {
@@ -55,6 +56,10 @@ extension SwiftDataStoreFactory {
             )
             return DefaultSwiftDataStore(modelContainer: container)
         } catch {
+            Log.category("swiftdata").fault(
+                "저장소 로드 실패",
+                metadata: ["store": name, "error": "\(error)"]
+            )
             fatalError("SwiftData store 로드 실패(\(name)): \(error)")
         }
     }

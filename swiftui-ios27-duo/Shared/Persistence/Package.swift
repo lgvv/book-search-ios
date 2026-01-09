@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "Persistence", targets: ["Persistence"])
     ],
     dependencies: [
+        .package(path: "../Diagnostics"),
         .package(path: "../SharedFoundation"),
         .package(path: "../TestSupport"),
     ],
@@ -23,6 +24,7 @@ let package = Package(
             name: "Persistence",
             dependencies: [
                 "PersistenceInterface",
+                .product(name: "DiagnosticsInterface", package: "Diagnostics"),
                 .product(name: "SharedFoundation", package: "SharedFoundation")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
@@ -32,6 +34,7 @@ let package = Package(
             dependencies: [
                 "Persistence",
                 "PersistenceInterface",
+                .product(name: "DiagnosticsInterface", package: "Diagnostics"),
                 .product(name: "TestSupport", package: "TestSupport")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
