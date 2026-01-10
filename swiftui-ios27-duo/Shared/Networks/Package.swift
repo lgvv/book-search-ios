@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "Networks", targets: ["Networks"])
     ],
     dependencies: [
+        .package(path: "../Diagnostics"),
         .package(path: "../TestSupport"),
     ],
     targets: [
@@ -23,7 +24,8 @@ let package = Package(
         .target(
             name: "Networks",
             dependencies: [
-                "NetworksInterface"
+                "NetworksInterface",
+                .product(name: "DiagnosticsInterface", package: "Diagnostics")
             ],
             swiftSettings: [
                 .swiftLanguageMode(.v6)

@@ -6,6 +6,7 @@ public extension HTTPClient {
         transport: URLSessionTransport(urlSession: .app),
         middlewares: [
             RequestIDMiddleware(),
+            NetworkLoggingMiddleware(),
             StatusCodeValidationMiddleware(),
         ]
     )
