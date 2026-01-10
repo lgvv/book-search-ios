@@ -95,7 +95,7 @@ struct RequestIDMiddlewareTests {
 
         let identifier = transport.receivedRequests.value.first?.headers[RequestIDMiddleware.headerName]
         #expect(identifier != nil)
-        #expect((UUID(uuidString: identifier ?? "")) != nil)
+        #expect(UUID(uuidString: identifier ?? "") != nil)
     }
 
     @Test
