@@ -1,4 +1,4 @@
-import UIKit
+import CoreGraphics
 import Foundation
 import Testing
 
@@ -8,11 +8,19 @@ struct MemoryCacheTests {
 
     private let coverURL = URL(string: "https://picsum.photos/seed/1/200/300")!
 
-    private func makeImage(_ side: CGFloat = 10) -> UIImage {
-        UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { context in
-            UIColor.red.setFill()
-            context.fill(CGRect(x: 0, y: 0, width: side, height: side))
-        }
+    private func makeImage(_ side: Int = 10) -> DecodedImage {
+        let context = CGContext(
+            data: nil,
+            width: side,
+            height: side,
+            bitsPerComponent: 8,
+            bytesPerRow: 0,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        )!
+        context.setFillColor(CGColor(red: 1, green: 0, blue: 0, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: side, height: side))
+        return DecodedImage(cgImage: context.makeImage()!)
     }
 
     @Test
@@ -23,7 +31,7 @@ struct MemoryCacheTests {
 
         sut.store(image, for: self.coverURL, pixelSize: size)
 
-        #expect(sut.image(for: self.coverURL, pixelSize: size) === image)
+        #expect(sut.image(for: self.coverURL, pixelSize: size)?.cgImage === image.cgImage)
     }
 
     @Test
@@ -42,8 +50,8 @@ struct MemoryCacheTests {
         sut.store(listImage, for: self.coverURL, pixelSize: CGSize(width: 45, height: 80))
         sut.store(detailImage, for: self.coverURL, pixelSize: CGSize(width: 180, height: 260))
 
-        #expect(sut.image(for: self.coverURL, pixelSize: CGSize(width: 45, height: 80)) === listImage)
-        #expect(sut.image(for: self.coverURL, pixelSize: CGSize(width: 180, height: 260)) === detailImage)
+        #expect(sut.image(for: self.coverURL, pixelSize: CGSize(width: 45, height: 80))?.cgImage === listImage.cgImage)
+        #expect(sut.image(for: self.coverURL, pixelSize: CGSize(width: 180, height: 260))?.cgImage === detailImage.cgImage)
     }
 
     @Test
@@ -53,7 +61,7 @@ struct MemoryCacheTests {
 
         sut.store(fullSizeImage, for: self.coverURL, pixelSize: nil)
 
-        #expect(sut.image(for: self.coverURL, pixelSize: nil) === fullSizeImage)
+        #expect(sut.image(for: self.coverURL, pixelSize: nil)?.cgImage === fullSizeImage.cgImage)
         #expect(sut.image(for: self.coverURL, pixelSize: CGSize(width: 45, height: 80)) == nil)
     }
 
@@ -64,7 +72,7 @@ struct MemoryCacheTests {
 
         sut.store(image, for: self.coverURL, pixelSize: CGSize(width: 45.4, height: 80.2))
 
-        #expect(sut.image(for: self.coverURL, pixelSize: CGSize(width: 45.0, height: 80.0)) === image)
+        #expect(sut.image(for: self.coverURL, pixelSize: CGSize(width: 45.0, height: 80.0))?.cgImage === image.cgImage)
     }
 
     @Test
@@ -101,10 +109,7 @@ struct MemoryCacheTests {
         sut.store(self.makeImage(), for: self.coverURL, pixelSize: nil)
         #expect(sut.image(for: self.coverURL, pixelSize: nil) != nil)
 
-        NotificationCenter.default.post(
-            name: UIApplication.didReceiveMemoryWarningNotification,
-            object: nil
-        )
+        NotificationCenter.default.post(name: MemoryPressure.warningNotification, object: nil)
 
         #expect(sut.image(for: self.coverURL, pixelSize: nil) == nil)
     }

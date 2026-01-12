@@ -1,4 +1,5 @@
-import UIKit
+import CoreGraphics
+import Foundation
 
 extension ImageEngine {
     package static func firstParty(dataLoader: ImageDataLoader) -> Self {

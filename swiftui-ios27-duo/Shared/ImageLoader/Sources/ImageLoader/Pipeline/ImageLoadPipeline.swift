@@ -1,4 +1,5 @@
-import UIKit
+import CoreGraphics
+import Foundation
 
 struct ImageLoadContext: Sendable {
     enum Intent: Sendable {
@@ -25,7 +26,7 @@ struct ImageLoadOutcome: Sendable {
         case network
     }
 
-    let image: UIImage
+    let image: DecodedImage
     let data: Data?
     let etag: String?
     let source: Source
@@ -34,6 +35,7 @@ struct ImageLoadOutcome: Sendable {
 
     struct StaleETag: Sendable {
         let etag: String?
+
         let generation: Int
     }
 }

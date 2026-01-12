@@ -10,5 +10,6 @@ public struct ImageDataLoader: Sendable {
 
 public enum ImageDataResponse: Sendable {
     case fresh(Data, etag: String?)
+
     case notModified
 }

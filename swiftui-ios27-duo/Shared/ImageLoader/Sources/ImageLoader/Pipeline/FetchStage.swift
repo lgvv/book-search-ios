@@ -1,9 +1,10 @@
-import UIKit
+import CoreGraphics
+import Foundation
 
 extension ImageLoadPipeline {
     static func fetchTerminal(
         engine: ImageEngine,
-        decode: @escaping @Sendable (Data, _ pixelSize: CGSize?) async -> UIImage?
+        decode: @escaping @Sendable (Data, _ pixelSize: CGSize?) async -> DecodedImage?
     ) -> ImagePipelineStage.Next {
         { context in
             switch try await engine.load(context.url, context.etag) {

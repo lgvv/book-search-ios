@@ -1,25 +1,34 @@
-import UIKit
+import CoreGraphics
 import Foundation
+import ImageIO
+import UniformTypeIdentifiers
 import Testing
 
 @testable import ImageLoader
 
 struct ImageDownsamplingTests {
 
-    private func pngData(width: CGFloat, height: CGFloat) -> Data {
-        let renderer = UIGraphicsImageRenderer(
-            size: CGSize(width: width, height: height),
-            format: {
-                let format = UIGraphicsImageRendererFormat()
-                format.scale = 1
-                return format
-            }()
-        )
-        let image = renderer.image { context in
-            UIColor.systemBlue.setFill()
-            context.fill(CGRect(x: 0, y: 0, width: width, height: height))
-        }
-        return image.pngData()!
+    private func pngData(width: Int, height: Int) -> Data {
+        let context = CGContext(
+            data: nil,
+            width: width,
+            height: height,
+            bitsPerComponent: 8,
+            bytesPerRow: 0,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        )!
+        context.setFillColor(CGColor(red: 0, green: 0, blue: 1, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
+        let image = context.makeImage()!
+
+        let data = NSMutableData()
+        let destination = CGImageDestinationCreateWithData(
+            data as CFMutableData, UTType.png.identifier as CFString, 1, nil
+        )!
+        CGImageDestinationAddImage(destination, image, nil)
+        CGImageDestinationFinalize(destination)
+        return data as Data
     }
 
     @Test
@@ -30,7 +39,7 @@ struct ImageDownsamplingTests {
             ImageDownsampling.decode(data, pixelSize: CGSize(width: 45, height: 80))
         )
 
-        let pixels = try #require(image.cgImage)
+        let pixels = image.cgImage
         #expect(pixels.width < 1_000)
         #expect(pixels.height < 1_500)
     }
@@ -43,7 +52,7 @@ struct ImageDownsamplingTests {
             ImageDownsampling.decode(data, pixelSize: CGSize(width: 45, height: 80))
         )
 
-        let pixels = try #require(image.cgImage)
+        let pixels = image.cgImage
         #expect(pixels.width >= 80)
         #expect(pixels.height >= 80)
     }
@@ -56,7 +65,7 @@ struct ImageDownsamplingTests {
             ImageDownsampling.decode(data, pixelSize: CGSize(width: 400, height: 600))
         )
 
-        let pixels = try #require(image.cgImage)
+        let pixels = image.cgImage
         #expect(pixels.width == 40)
         #expect(pixels.height == 60)
     }
@@ -67,7 +76,7 @@ struct ImageDownsamplingTests {
 
         let image = try #require(ImageDownsampling.decode(data, pixelSize: nil))
 
-        let pixels = try #require(image.cgImage)
+        let pixels = image.cgImage
         #expect(pixels.width == 200)
         #expect(pixels.height == 300)
     }
@@ -78,7 +87,7 @@ struct ImageDownsamplingTests {
 
         let image = try #require(ImageDownsampling.decode(data, pixelSize: .zero))
 
-        let pixels = try #require(image.cgImage)
+        let pixels = image.cgImage
         #expect(pixels.width == 200)
     }
 

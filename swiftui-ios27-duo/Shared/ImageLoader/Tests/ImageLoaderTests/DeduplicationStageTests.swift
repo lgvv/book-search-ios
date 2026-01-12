@@ -1,4 +1,4 @@
-import UIKit
+import CoreGraphics
 import Foundation
 import Testing
 
@@ -10,9 +10,18 @@ struct DeduplicationStageTests {
 
     private static let coverURL = URL(string: "https://picsum.photos/seed/1/200/300")!
 
-    private static let sampleImage: UIImage = UIGraphicsImageRenderer(
-        size: CGSize(width: 1, height: 1)
-    ).image { _ in }
+    private static let sampleImage: DecodedImage = {
+        let context = CGContext(
+            data: nil,
+            width: 1,
+            height: 1,
+            bitsPerComponent: 8,
+            bytesPerRow: 0,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        )!
+        return DecodedImage(cgImage: context.makeImage()!)
+    }()
 
     private static func context(
         behavior: CacheBehavior = .standard,
@@ -65,7 +74,7 @@ struct DeduplicationStageTests {
         gate.open()
         let (a, b) = try await (first, second)
 
-        #expect(a.image === b.image)
+        #expect(a.image.cgImage === b.image.cgImage)
     }
 
     @Test

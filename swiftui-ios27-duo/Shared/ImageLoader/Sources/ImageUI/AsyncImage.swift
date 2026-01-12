@@ -28,9 +28,10 @@ public struct DSAsyncImage: View {
     public var body: some View {
         ZStack {
             if let image = loadedImage {
-                Image(uiImage: image)
+                Image(decorative: image.cgImage, scale: self.displayScale)
                     .resizable()
                     .aspectRatio(contentMode: self.contentMode)
+                    .accessibilityIgnoresInvertColors()
             }
         }
         .onGeometryChange(for: CGSize.self) { proxy in
@@ -45,7 +46,7 @@ public struct DSAsyncImage: View {
         }
     }
 
-    private var loadedImage: UIImage? {
+    private var loadedImage: DecodedImage? {
         guard let loaded, loaded.url == self.url else { return nil }
         return loaded.image
     }
@@ -79,7 +80,7 @@ public struct DSAsyncImage: View {
 
     private struct LoadedImage {
         let url: URL
-        let image: UIImage
+        let image: DecodedImage
     }
 
     private struct LoadKey: Equatable {

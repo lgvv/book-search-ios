@@ -1,4 +1,5 @@
-import UIKit
+import CoreGraphics
+import Foundation
 import os
 
 import PersistenceInterface
@@ -16,7 +17,7 @@ struct ImageLoaderCore: Sendable {
 
         let decodeGate = ConcurrencyGate.forCPUBoundWork()
         let decode = engine.decode
-        let gatedDecode: @Sendable (Data, CGSize?) async -> UIImage? = { data, pixelSize in
+        let gatedDecode: @Sendable (Data, CGSize?) async -> DecodedImage? = { data, pixelSize in
             (try? await decodeGate.withPermit { await decode(data, pixelSize) }) ?? nil
         }
 
@@ -37,7 +38,7 @@ struct ImageLoaderCore: Sendable {
         _ url: URL,
         policy: ImageCachePolicy = .standard,
         targetPixelSize: CGSize? = nil
-    ) async throws -> UIImage {
+    ) async throws -> DecodedImage {
         try await run(url, policy: policy, intent: .display, targetPixelSize: targetPixelSize)
     }
 
@@ -46,7 +47,7 @@ struct ImageLoaderCore: Sendable {
         policy: ImageCachePolicy,
         intent: ImageLoadContext.Intent,
         targetPixelSize: CGSize?
-    ) async throws -> UIImage {
+    ) async throws -> DecodedImage {
         let context = ImageLoadContext(
             url: url,
             behavior: policy.cacheBehavior,
@@ -139,7 +140,7 @@ package enum ImageLoader {
         _ url: URL,
         policy: ImageCachePolicy = .standard,
         targetPixelSize: CGSize? = nil
-    ) async throws -> UIImage {
+    ) async throws -> DecodedImage {
         try await core().load(url, policy: policy, targetPixelSize: targetPixelSize)
     }
 

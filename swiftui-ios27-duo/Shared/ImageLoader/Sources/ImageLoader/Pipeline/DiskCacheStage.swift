@@ -1,9 +1,10 @@
-import UIKit
+import CoreGraphics
+import Foundation
 
 extension ImagePipelineStage {
     static func diskCache(
         _ disk: DiskCache,
-        decode: @escaping @Sendable (Data, _ pixelSize: CGSize?) async -> UIImage?
+        decode: @escaping @Sendable (Data, _ pixelSize: CGSize?) async -> DecodedImage?
     ) -> Self {
         Self { context, next in
             guard context.behavior == .standard || context.behavior == .refresh else {
