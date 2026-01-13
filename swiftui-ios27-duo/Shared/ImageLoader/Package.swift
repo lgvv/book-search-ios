@@ -12,6 +12,7 @@ let package = Package(
         .library(name: "ImageLoaderContainer", targets: ["ImageLoaderContainer"]),
     ],
     dependencies: [
+        .package(path: "../Diagnostics"),
         .package(path: "../Persistence"),
         .package(path: "../SharedFoundation"),
         .package(path: "../TestSupport"),
@@ -20,6 +21,7 @@ let package = Package(
         .target(
             name: "ImageLoader",
             dependencies: [
+                .product(name: "DiagnosticsInterface", package: "Diagnostics"),
                 .product(name: "PersistenceInterface", package: "Persistence"),
                 .product(name: "SharedFoundation", package: "SharedFoundation")
             ],
@@ -42,6 +44,7 @@ let package = Package(
             name: "ImageLoaderTests",
             dependencies: [
                 "ImageLoader",
+                .product(name: "DiagnosticsInterface", package: "Diagnostics"),
                 .product(name: "PersistenceInterface", package: "Persistence"),
                 .product(name: "TestSupport", package: "TestSupport")
             ],

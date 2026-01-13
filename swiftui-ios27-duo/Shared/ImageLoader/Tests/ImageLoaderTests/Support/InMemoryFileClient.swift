@@ -1,5 +1,6 @@
 import Foundation
 
+import DiagnosticsInterface
 import PersistenceInterface
 import TestSupport
 
@@ -39,5 +40,15 @@ final class InMemoryFileClient: Sendable {
             remove: { [storage] key in storage.withValue { $0[key] = nil } },
             keys: { [storage] in Array(storage.value.keys) }
         )
+    }
+}
+
+struct SilentLogSink: LogSink {
+    func write(_ record: LogRecord) {}
+}
+
+extension Log {
+    static func bootstrapForTesting() {
+        Self.bootstrap(sinks: [SilentLogSink()])
     }
 }

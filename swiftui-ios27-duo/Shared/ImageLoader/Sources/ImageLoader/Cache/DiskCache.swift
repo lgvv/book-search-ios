@@ -2,6 +2,7 @@ import CryptoKit
 import os
 import Foundation
 
+import DiagnosticsInterface
 import PersistenceInterface
 import SharedFoundation
 
@@ -27,7 +28,9 @@ public struct ImageDiskCacheConfiguration: Sendable {
 struct DiskCacheEntry {
     let data: Data
     let etag: String?
+
     let generation: Int
+
     let isFresh: Bool
 }
 
@@ -54,6 +57,7 @@ final class DiskCache: Sendable {
     }
 
     private static let manifestKey = "manifest.json"
+    private static let log = Log.category("imagecache")
 
     private let client: FileClient
     private let configuration: ImageDiskCacheConfiguration
@@ -101,6 +105,7 @@ final class DiskCache: Sendable {
                 }
             }
             self.scheduleManifestFlush()
+            Self.log.notice("본문 없는 색인 정리", metadata: ["generation": "\(metadata.generation)"])
             return nil
         }
 
@@ -114,6 +119,10 @@ final class DiskCache: Sendable {
 
     func store(_ data: Data, etag: String?, for url: URL) async {
         guard data.count <= self.configuration.maxEntryByteSize else {
+            Self.log.notice(
+                "항목 크기 상한 초과로 디스크 저장 생략",
+                metadata: ["bytes": "\(data.count)", "limit": "\(self.configuration.maxEntryByteSize)"]
+            )
             return
         }
 
@@ -135,6 +144,9 @@ final class DiskCache: Sendable {
             } catch {
                 return error
             }
+        }
+        if let writeError {
+            Self.log.error("본문 쓰기 실패: \(writeError, privacy: .public)")
         }
 
         let now = Date()
@@ -175,7 +187,11 @@ final class DiskCache: Sendable {
         if !obsolete.isEmpty {
             self.io.enqueue { [client] in
                 for fileKey in obsolete {
-                    try? client.remove(fileKey)
+                    do {
+                        try client.remove(fileKey)
+                    } catch {
+                        Self.log.notice("옛 본문 제거 실패, 고아로 남는다: \(error, privacy: .public)")
+                    }
                 }
             }
         }
@@ -221,7 +237,7 @@ final class DiskCache: Sendable {
         io: FileIOQueue,
         state: OSAllocatedUnfairLock<State>
     ) async {
-        _ = await io.run { () -> (discardedManifest: Bool, removed: Int) in
+        let outcome = await io.run { () -> (discardedManifest: Bool, removed: Int) in
             let manifest = client.data(Self.manifestKey)
                 .flatMap { try? JSONDecoder().decode(Manifest.self, from: $0) }
             let isCompatible = manifest?.schemaVersion == Manifest.currentSchemaVersion
@@ -253,6 +269,13 @@ final class DiskCache: Sendable {
             }
             return (manifest != nil && !isCompatible, removed)
         }
+
+        if outcome.discardedManifest {
+            Self.log.notice("매니페스트 형식이 달라 색인을 버린다")
+        }
+        if outcome.removed > 0 {
+            Self.log.debug("고아 본문 정리", metadata: ["count": "\(outcome.removed)"])
+        }
     }
 
     private static func generation(ofFileKey fileKey: String) -> Int? {
@@ -275,7 +298,11 @@ final class DiskCache: Sendable {
                 entries: state.withLockUnchecked { $0.entries }
             )
             guard let encoded = try? JSONEncoder().encode(manifest) else { return }
-            try? client.setData(encoded, Self.manifestKey)
+            do {
+                try client.setData(encoded, Self.manifestKey)
+            } catch {
+                Self.log.error("매니페스트 쓰기 실패: \(error, privacy: .public)")
+            }
         }
     }
 

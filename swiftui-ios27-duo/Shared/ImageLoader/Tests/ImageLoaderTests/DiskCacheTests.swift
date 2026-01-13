@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 
+import DiagnosticsInterface
 import TestSupport
 
 @testable import ImageLoader
@@ -13,6 +14,7 @@ struct DiskCacheTests {
     private let otherCoverURL = URL(string: "https://picsum.photos/seed/2/200/300")!
 
     init() {
+        Log.bootstrapForTesting()
         self.files = InMemoryFileClient()
     }
 
@@ -78,7 +80,7 @@ struct DiskCacheTests {
         await sut.store(self.makeBody(20), etag: "v2", for: self.coverURL)
 
         let second = await sut.entry(for: self.coverURL)
-        #expect((second?.generation ?? 0) > (first?.generation ?? 0))
+        #expect(second?.generation ?? 0 > first?.generation ?? 0)
         #expect(second?.etag == "v2")
     }
 
@@ -108,7 +110,7 @@ struct DiskCacheTests {
 
         let reborn = await sut.entry(for: self.coverURL)
         #expect(reborn?.etag == "a2")
-        #expect((reborn?.generation ?? 0) > (firstGeneration ?? 0))
+        #expect(reborn?.generation ?? 0 > firstGeneration ?? 0)
     }
 
     @Test
@@ -120,7 +122,7 @@ struct DiskCacheTests {
         await sut.store(self.makeBody(10), etag: "v1", for: self.coverURL)
 
         let entry = await sut.entry(for: self.coverURL)
-        #expect((entry?.generation ?? 0) > 99)
+        #expect(entry?.generation ?? 0 > 99)
     }
 
     @Test
