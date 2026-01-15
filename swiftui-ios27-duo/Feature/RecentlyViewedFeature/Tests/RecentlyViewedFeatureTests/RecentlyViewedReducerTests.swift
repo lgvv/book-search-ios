@@ -1,9 +1,8 @@
 import Foundation
 import Testing
 
-import BookModel
+import DomainModels
 import RecentlyViewedFeatureInterface
-import RecentlyViewedModel
 import SharedFoundation
 
 @testable import RecentlyViewedFeature

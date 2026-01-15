@@ -1,7 +1,6 @@
 import Foundation
 
-import BookModel
-import RecentlyViewedModel
+import DomainModels
 
 extension RecentlyViewedClient {
     public static func liveValue(

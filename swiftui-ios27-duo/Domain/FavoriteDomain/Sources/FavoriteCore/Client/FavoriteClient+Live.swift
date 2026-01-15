@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 
 extension FavoriteClient {
     public static func liveValue(repository: any FavoriteRepository) -> Self {

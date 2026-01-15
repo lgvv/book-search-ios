@@ -1,9 +1,8 @@
 import Foundation
 import SwiftData
 
-import BookModel
+import DomainModels
 import MemoCore
-import MemoModel
 import PersistenceInterface
 
 enum MemoSchemaV1: VersionedSchema {

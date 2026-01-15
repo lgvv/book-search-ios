@@ -2,7 +2,7 @@ import Foundation
 import Testing
 
 import BookCore
-import BookModel
+import DomainModels
 import NetworksInterface
 import TestSupport
 

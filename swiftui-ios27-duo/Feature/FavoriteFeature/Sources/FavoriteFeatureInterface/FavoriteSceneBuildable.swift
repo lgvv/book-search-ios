@@ -1,6 +1,6 @@
 import UIKit
 
-import BookModel
+import DomainModels
 
 public enum FavoriteDelegateAction: Sendable, Equatable {
     case didSelectBook(Book)

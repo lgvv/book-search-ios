@@ -1,8 +1,7 @@
 import Foundation
 
-import BookModel
+import DomainModels
 import DependencyResolver
-import RecentlyViewedModel
 import SharedFoundation
 
 public struct RecentlyViewedClient: Sendable {

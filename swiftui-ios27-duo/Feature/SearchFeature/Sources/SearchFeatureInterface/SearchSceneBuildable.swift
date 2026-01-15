@@ -1,6 +1,6 @@
 import UIKit
 
-import BookModel
+import DomainModels
 
 public enum SearchDelegateAction: Sendable, Equatable {
     case didSelectBook(Book)

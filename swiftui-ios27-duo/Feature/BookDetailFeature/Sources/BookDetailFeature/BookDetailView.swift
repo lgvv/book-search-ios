@@ -1,6 +1,6 @@
 import SwiftUI
 
-import BookModel
+import DomainModels
 import DesignSystem
 import ImageUI
 

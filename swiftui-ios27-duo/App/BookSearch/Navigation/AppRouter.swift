@@ -1,6 +1,6 @@
 import UIKit
 
-import BookModel
+import DomainModels
 import CommonUI
 import FavoriteCore
 

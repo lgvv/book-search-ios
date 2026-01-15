@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "MemoFeature", targets: ["MemoFeature"])
     ],
     dependencies: [
-        .package(path: "../../Domain/BookDomain"),
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/DependencyResolver"),
         .package(path: "../../Shared/SharedFoundation"),
         .package(path: "../../Core/FeatureSupport"),
@@ -27,7 +27,7 @@ let package = Package(
         .target(
             name: "MemoFeatureInterface",
             dependencies: [
-                .product(name: "BookModel", package: "BookDomain")
+                .product(name: "DomainModels", package: "DomainBase")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
@@ -35,7 +35,7 @@ let package = Package(
             name: "MemoFeature",
             dependencies: [
                 "MemoFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),
                 .product(name: "FeatureSupport", package: "FeatureSupport"),
@@ -43,7 +43,6 @@ let package = Package(
                 .product(name: "ImageUI", package: "ImageLoader"),
                 .product(name: "DesignSystem", package: "DesignSystem"),
                 .product(name: "CommonUI", package: "CommonUI"),
-                .product(name: "MemoModel", package: "MemoDomain"),
                 .product(name: "MemoCore", package: "MemoDomain"),
                 .product(name: "FavoriteCore", package: "FavoriteDomain")
             ],
@@ -54,8 +53,7 @@ let package = Package(
             dependencies: [
                 "MemoFeature",
                 "MemoFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
-                .product(name: "MemoModel", package: "MemoDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "MemoCore", package: "MemoDomain"),
                 .product(name: "FavoriteCore", package: "FavoriteDomain"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),

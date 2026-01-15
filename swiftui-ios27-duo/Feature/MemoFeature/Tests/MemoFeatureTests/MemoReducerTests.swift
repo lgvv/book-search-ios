@@ -1,9 +1,8 @@
 import Foundation
 import Testing
 
-import BookModel
+import DomainModels
 import MemoFeatureInterface
-import MemoModel
 import SharedFoundation
 
 @testable import MemoFeature

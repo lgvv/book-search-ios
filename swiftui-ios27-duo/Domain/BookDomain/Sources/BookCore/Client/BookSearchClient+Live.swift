@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 
 extension BookSearchClient {
     public static func liveValue(repository: any BookRepository) -> Self {

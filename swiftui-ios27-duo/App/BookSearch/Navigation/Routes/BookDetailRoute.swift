@@ -1,12 +1,11 @@
 import UIKit
 
 import BookDetailFeatureInterface
-import BookModel
+import DomainModels
 import DependencyResolver
 import FavoriteCore
 import MemoCore
 import RecentlyViewedCore
-import MemoModel
 
 struct BookDetailRoute: Route {
     let book: Book

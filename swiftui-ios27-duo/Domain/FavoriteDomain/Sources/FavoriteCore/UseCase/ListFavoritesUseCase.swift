@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 
 struct ListFavoritesUseCase: Sendable {
     let service: DefaultFavoriteService

@@ -1,8 +1,7 @@
 import Foundation
 import Testing
 
-import BookModel
-import RecentlyViewedModel
+import DomainModels
 import SharedFoundation
 import TestSupport
 

@@ -7,12 +7,11 @@ let package = Package(
         .iOS(.v26)
     ],
     products: [
-        .library(name: "MemoModel", targets: ["MemoModel"]),
         .library(name: "MemoCore", targets: ["MemoCore"]),
         .library(name: "MemoData", targets: ["MemoData"])
     ],
     dependencies: [
-        .package(path: "../../Domain/BookDomain"),
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/DependencyResolver"),
         .package(path: "../../Shared/SharedFoundation"),
         .package(path: "../../Shared/Persistence"),
@@ -20,17 +19,9 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "MemoModel",
-            dependencies: [
-                .product(name: "BookModel", package: "BookDomain")
-            ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
-        ),
-        .target(
             name: "MemoCore",
             dependencies: [
-                "MemoModel",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver"),
                 .product(name: "SharedFoundation", package: "SharedFoundation")
             ],
@@ -40,19 +31,17 @@ let package = Package(
             name: "MemoData",
             dependencies: [
                 .product(name: "PersistenceInterface", package: "Persistence"),
-                "MemoModel",
                 "MemoCore",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .testTarget(
             name: "MemoDomainTests",
             dependencies: [
-                "MemoModel",
                 "MemoCore",
                 "MemoData",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "Persistence", package: "Persistence"),
                 .product(name: "PersistenceInterface", package: "Persistence"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),

@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 
 public struct BookDetailPayload: Sendable, Equatable {
     public let book: Book

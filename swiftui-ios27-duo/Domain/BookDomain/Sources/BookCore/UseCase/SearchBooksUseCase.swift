@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 
 struct SearchBooksUseCase: Sendable {
     let service: DefaultBookSearchService

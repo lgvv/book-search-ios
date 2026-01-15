@@ -1,6 +1,6 @@
 import UIKit
 
-import BookModel
+import DomainModels
 
 public enum MemoEditDelegateAction: Sendable, Equatable {
     case didFinish

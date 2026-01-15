@@ -7,12 +7,11 @@ let package = Package(
         .iOS(.v26)
     ],
     products: [
-        .library(name: "RecentlyViewedModel", targets: ["RecentlyViewedModel"]),
         .library(name: "RecentlyViewedCore", targets: ["RecentlyViewedCore"]),
         .library(name: "RecentlyViewedData", targets: ["RecentlyViewedData"])
     ],
     dependencies: [
-        .package(path: "../../Domain/BookDomain"),
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/DependencyResolver"),
         .package(path: "../../Shared/SharedFoundation"),
         .package(path: "../../Shared/Persistence"),
@@ -20,17 +19,9 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RecentlyViewedModel",
-            dependencies: [
-                .product(name: "BookModel", package: "BookDomain")
-            ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
-        ),
-        .target(
             name: "RecentlyViewedCore",
             dependencies: [
-                "RecentlyViewedModel",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver"),
                 .product(name: "SharedFoundation", package: "SharedFoundation")
             ],
@@ -40,19 +31,17 @@ let package = Package(
             name: "RecentlyViewedData",
             dependencies: [
                 .product(name: "PersistenceInterface", package: "Persistence"),
-                "RecentlyViewedModel",
                 "RecentlyViewedCore",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .testTarget(
             name: "RecentlyViewedDomainTests",
             dependencies: [
-                "RecentlyViewedModel",
                 "RecentlyViewedCore",
                 "RecentlyViewedData",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "Persistence", package: "Persistence"),
                 .product(name: "PersistenceInterface", package: "Persistence"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),

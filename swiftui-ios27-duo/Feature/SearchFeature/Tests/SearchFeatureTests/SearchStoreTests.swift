@@ -2,12 +2,11 @@ import Foundation
 import Testing
 
 import BookCore
-import BookModel
+import DomainModels
 import DependencyResolver
 import FeatureSupport
 import FavoriteCore
 import MemoCore
-import MemoModel
 import RecentSearchCore
 import SharedFoundation
 import TestSupport

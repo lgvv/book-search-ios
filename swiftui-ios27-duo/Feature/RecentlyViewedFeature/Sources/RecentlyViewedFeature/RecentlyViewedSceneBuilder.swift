@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-import BookModel
+import DomainModels
 import RecentlyViewedFeatureInterface
 
 public struct RecentlyViewedSceneBuilder: RecentlyViewedSceneBuildable {

@@ -1,8 +1,7 @@
 import Foundation
 
-import BookModel
+import DomainModels
 import DependencyResolver
-import MemoModel
 import SharedFoundation
 
 public struct MemoClient: Sendable {

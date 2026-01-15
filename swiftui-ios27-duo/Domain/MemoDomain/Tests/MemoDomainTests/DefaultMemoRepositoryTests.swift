@@ -1,9 +1,8 @@
 import Foundation
 import Testing
 
-import BookModel
+import DomainModels
 import MemoCore
-import MemoModel
 import Persistence
 import PersistenceInterface
 

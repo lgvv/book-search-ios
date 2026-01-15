@@ -1,6 +1,6 @@
 import UIKit
 
-import BookModel
+import DomainModels
 
 public enum BookDetailDelegateAction: Sendable, Equatable {
     case didRequestMemoEdit(Book)

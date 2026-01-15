@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 import FavoriteFeatureInterface
 import SharedFoundation
 

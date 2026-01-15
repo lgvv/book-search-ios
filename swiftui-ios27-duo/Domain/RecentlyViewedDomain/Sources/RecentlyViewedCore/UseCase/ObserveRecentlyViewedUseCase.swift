@@ -1,6 +1,6 @@
 import Foundation
 
-import RecentlyViewedModel
+import DomainModels
 import SharedFoundation
 
 struct ObserveRecentlyViewedUseCase: Sendable {

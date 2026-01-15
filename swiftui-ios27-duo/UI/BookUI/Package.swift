@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "BookUI", targets: ["BookUI"])
     ],
     dependencies: [
-        .package(path: "../../Domain/BookDomain"),
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/ImageLoader"),
         .package(path: "../DesignSystem")
     ],
@@ -18,7 +18,7 @@ let package = Package(
         .target(
             name: "BookUI",
             dependencies: [
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "ImageUI", package: "ImageLoader"),
                 .product(name: "DesignSystem", package: "DesignSystem")
             ],

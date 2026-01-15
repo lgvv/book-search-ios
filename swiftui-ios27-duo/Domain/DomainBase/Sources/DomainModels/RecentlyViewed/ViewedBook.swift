@@ -1,6 +1,5 @@
 import Foundation
 
-import BookModel
 
 public struct ViewedBook: Sendable, Hashable, Identifiable {
     public let book: Book

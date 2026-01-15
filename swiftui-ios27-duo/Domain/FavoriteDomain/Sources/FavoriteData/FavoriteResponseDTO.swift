@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 
 struct FavoriteItemDTO: Codable {
     let isbn: String

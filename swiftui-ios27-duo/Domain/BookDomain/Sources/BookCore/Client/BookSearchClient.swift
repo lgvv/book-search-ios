@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 import DependencyResolver
 
 public struct BookSearchClient: Sendable {

@@ -1,7 +1,6 @@
 import Foundation
 
-import BookModel
-import RecentlyViewedModel
+import DomainModels
 import SharedFoundation
 
 public protocol RecentlyViewedRepository: Sendable {

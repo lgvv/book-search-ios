@@ -1,8 +1,7 @@
 import Foundation
 
-import BookModel
+import DomainModels
 import RecentlyViewedFeatureInterface
-import RecentlyViewedModel
 import SharedFoundation
 
 struct RecentlyViewedReducer: Sendable {

@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 
 public protocol BookRepository: Sendable {
     func search(query: String, page: Int) async throws -> SearchPage

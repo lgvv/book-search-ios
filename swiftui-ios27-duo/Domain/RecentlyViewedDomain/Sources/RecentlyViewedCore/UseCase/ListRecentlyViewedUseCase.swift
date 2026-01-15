@@ -1,6 +1,6 @@
 import Foundation
 
-import RecentlyViewedModel
+import DomainModels
 
 struct ListRecentlyViewedUseCase: Sendable {
     let service: DefaultRecentlyViewedService

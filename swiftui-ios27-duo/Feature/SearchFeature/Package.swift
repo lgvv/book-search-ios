@@ -12,6 +12,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../../Domain/BookDomain"),
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/DependencyResolver"),
         .package(path: "../../Shared/SharedFoundation"),
         .package(path: "../../Core/FeatureSupport"),
@@ -28,7 +29,7 @@ let package = Package(
         .target(
             name: "SearchFeatureInterface",
             dependencies: [
-                .product(name: "BookModel", package: "BookDomain")
+                .product(name: "DomainModels", package: "DomainBase")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
@@ -36,7 +37,7 @@ let package = Package(
             name: "SearchFeature",
             dependencies: [
                 "SearchFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),
                 .product(name: "FeatureSupport", package: "FeatureSupport"),
@@ -56,7 +57,7 @@ let package = Package(
             dependencies: [
                 "SearchFeature",
                 "SearchFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "BookCore", package: "BookDomain"),
                 .product(name: "FavoriteCore", package: "FavoriteDomain"),
                 .product(name: "MemoCore", package: "MemoDomain"),

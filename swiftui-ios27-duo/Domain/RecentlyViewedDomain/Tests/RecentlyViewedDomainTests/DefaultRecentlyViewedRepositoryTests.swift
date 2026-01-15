@@ -1,11 +1,10 @@
 import Foundation
 import Testing
 
-import BookModel
+import DomainModels
 import Persistence
 import PersistenceInterface
 import RecentlyViewedCore
-import RecentlyViewedModel
 
 @testable import RecentlyViewedData
 

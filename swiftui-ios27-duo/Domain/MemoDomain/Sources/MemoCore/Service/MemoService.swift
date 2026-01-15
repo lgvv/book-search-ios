@@ -1,7 +1,6 @@
 import Foundation
 
-import BookModel
-import MemoModel
+import DomainModels
 import SharedFoundation
 
 public protocol MemoRepository: Sendable {

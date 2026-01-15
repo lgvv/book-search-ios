@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "BookDetailFeature", targets: ["BookDetailFeature"])
     ],
     dependencies: [
-        .package(path: "../../Domain/BookDomain"),
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/DependencyResolver"),
         .package(path: "../../Shared/SharedFoundation"),
         .package(path: "../../Shared/ImageLoader"),
@@ -26,7 +26,7 @@ let package = Package(
         .target(
             name: "BookDetailFeatureInterface",
             dependencies: [
-                .product(name: "BookModel", package: "BookDomain")
+                .product(name: "DomainModels", package: "DomainBase")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
@@ -34,7 +34,7 @@ let package = Package(
             name: "BookDetailFeature",
             dependencies: [
                 "BookDetailFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),
                 .product(name: "FeatureSupport", package: "FeatureSupport"),
@@ -51,7 +51,7 @@ let package = Package(
             dependencies: [
                 "BookDetailFeature",
                 "BookDetailFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "FavoriteCore", package: "FavoriteDomain"),
                 .product(name: "MemoCore", package: "MemoDomain"),
                 .product(name: "RecentlyViewedCore", package: "RecentlyViewedDomain"),

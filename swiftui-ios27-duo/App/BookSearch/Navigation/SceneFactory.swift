@@ -1,7 +1,7 @@
 import UIKit
 
 import BookDetailFeatureInterface
-import BookModel
+import DomainModels
 
 @MainActor
 struct SceneFactory {

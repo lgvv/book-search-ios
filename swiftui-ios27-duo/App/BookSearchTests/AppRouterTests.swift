@@ -3,11 +3,10 @@ import Testing
 import UIKit
 
 import BookDetailFeatureInterface
-import BookModel
+import DomainModels
 import DependencyResolver
 import FavoriteCore
 import MemoCore
-import MemoModel
 import RecentlyViewedCore
 import TestSupport
 

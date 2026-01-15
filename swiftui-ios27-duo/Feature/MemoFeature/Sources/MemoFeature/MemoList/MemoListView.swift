@@ -1,12 +1,11 @@
 import SwiftUI
 
-import BookModel
+import DomainModels
 import BookUI
 import CommonUI
 import DesignSystem
 import ImageUI
 import FeatureSupport
-import MemoModel
 import SharedFoundation
 
 struct MemoListView: View {

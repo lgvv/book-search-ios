@@ -1,6 +1,6 @@
 import UIKit
 
-import BookModel
+import DomainModels
 
 struct MemoEditRoute: Route {
     let book: Book

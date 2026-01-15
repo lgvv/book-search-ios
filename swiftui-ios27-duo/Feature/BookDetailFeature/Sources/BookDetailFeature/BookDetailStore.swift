@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 import BookDetailFeatureInterface
 import DependencyResolver
 import FavoriteCore

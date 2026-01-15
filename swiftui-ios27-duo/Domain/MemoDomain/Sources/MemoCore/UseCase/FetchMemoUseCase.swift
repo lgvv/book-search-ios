@@ -1,6 +1,6 @@
 import Foundation
 
-import MemoModel
+import DomainModels
 
 struct FetchMemoUseCase: Sendable {
     let service: DefaultMemoService

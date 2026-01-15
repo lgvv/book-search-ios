@@ -1,7 +1,6 @@
 import Foundation
 
-import BookModel
-import MemoModel
+import DomainModels
 
 extension MemoClient {
     public static func liveValue(repository: any MemoRepository) -> Self {

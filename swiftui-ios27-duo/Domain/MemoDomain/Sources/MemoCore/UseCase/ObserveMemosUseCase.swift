@@ -1,6 +1,6 @@
 import Foundation
 
-import MemoModel
+import DomainModels
 import SharedFoundation
 
 struct ObserveMemosUseCase: Sendable {

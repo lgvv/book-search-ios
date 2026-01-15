@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-import BookModel
+import DomainModels
 import MemoFeatureInterface
 
 public struct MemoSceneBuilder: MemoSceneBuildable {

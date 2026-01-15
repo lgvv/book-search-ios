@@ -1,10 +1,9 @@
 import Foundation
 
 import BookDetailFeatureInterface
-import BookModel
+import DomainModels
 import FavoriteCore
 import MemoCore
-import MemoModel
 import RecentlyViewedCore
 
 extension BookDetailPayload {

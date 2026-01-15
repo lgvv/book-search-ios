@@ -2,10 +2,9 @@ import Foundation
 import Testing
 
 import BookDetailFeatureInterface
-import BookModel
+import DomainModels
 import FavoriteCore
 import MemoCore
-import MemoModel
 import RecentlyViewedCore
 import SharedFoundation
 import TestSupport

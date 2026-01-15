@@ -7,24 +7,20 @@ let package = Package(
         .iOS(.v26)
     ],
     products: [
-        .library(name: "BookModel", targets: ["BookModel"]),
         .library(name: "BookCore", targets: ["BookCore"]),
         .library(name: "BookData", targets: ["BookData"])
     ],
     dependencies: [
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/DependencyResolver"),
         .package(path: "../../Shared/Networks"),
         .package(path: "../../Shared/TestSupport")
     ],
     targets: [
         .target(
-            name: "BookModel",
-            swiftSettings: [.swiftLanguageMode(.v6)]
-        ),
-        .target(
             name: "BookCore",
             dependencies: [
-                "BookModel",
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
@@ -33,7 +29,7 @@ let package = Package(
             name: "BookData",
             dependencies: [
                 "BookCore",
-                "BookModel",
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "NetworksInterface", package: "Networks")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
@@ -41,7 +37,7 @@ let package = Package(
         .testTarget(
             name: "BookDomainTests",
             dependencies: [
-                "BookModel",
+                .product(name: "DomainModels", package: "DomainBase"),
                 "BookCore",
                 "BookData",
                 .product(name: "NetworksInterface", package: "Networks"),

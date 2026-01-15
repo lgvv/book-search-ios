@@ -1,6 +1,6 @@
 import Foundation
 
-import BookModel
+import DomainModels
 
 struct RecordViewedBookUseCase: Sendable {
     let service: DefaultRecentlyViewedService

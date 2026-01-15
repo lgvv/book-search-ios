@@ -1,8 +1,7 @@
 import Foundation
 
-import BookModel
+import DomainModels
 import RecentlyViewedCore
-import RecentlyViewedModel
 import TestSupport
 
 final class StubRecentlyViewedRepository: RecentlyViewedRepository, @unchecked Sendable {

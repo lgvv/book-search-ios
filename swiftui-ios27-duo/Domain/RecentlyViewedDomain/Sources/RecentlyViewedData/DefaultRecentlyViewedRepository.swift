@@ -1,10 +1,9 @@
 import Foundation
 import SwiftData
 
-import BookModel
+import DomainModels
 import PersistenceInterface
 import RecentlyViewedCore
-import RecentlyViewedModel
 
 enum RecentlyViewedSchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }

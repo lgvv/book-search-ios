@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 
-import BookModel
+import DomainModels
 import DependencyResolver
 import SharedFoundation
 

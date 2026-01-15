@@ -1,8 +1,7 @@
 import Foundation
 
-import BookModel
+import DomainModels
 import MemoCore
-import MemoModel
 import MemoFeatureInterface
 import SharedFoundation
 

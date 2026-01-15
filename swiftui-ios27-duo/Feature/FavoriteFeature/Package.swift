@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "FavoriteFeature", targets: ["FavoriteFeature"])
     ],
     dependencies: [
-        .package(path: "../../Domain/BookDomain"),
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/DependencyResolver"),
         .package(path: "../../Shared/SharedFoundation"),
         .package(path: "../../Core/FeatureSupport"),
@@ -27,7 +27,7 @@ let package = Package(
         .target(
             name: "FavoriteFeatureInterface",
             dependencies: [
-                .product(name: "BookModel", package: "BookDomain")
+                .product(name: "DomainModels", package: "DomainBase")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
@@ -35,7 +35,7 @@ let package = Package(
             name: "FavoriteFeature",
             dependencies: [
                 "FavoriteFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),
                 .product(name: "FeatureSupport", package: "FeatureSupport"),
@@ -53,7 +53,7 @@ let package = Package(
             dependencies: [
                 "FavoriteFeature",
                 "FavoriteFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "FavoriteCore", package: "FavoriteDomain"),
                 .product(name: "MemoCore", package: "MemoDomain"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),

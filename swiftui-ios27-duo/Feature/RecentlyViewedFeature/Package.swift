@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "RecentlyViewedFeature", targets: ["RecentlyViewedFeature"])
     ],
     dependencies: [
-        .package(path: "../../Domain/BookDomain"),
+        .package(path: "../../Domain/DomainBase"),
         .package(path: "../../Shared/DependencyResolver"),
         .package(path: "../../Shared/SharedFoundation"),
         .package(path: "../../Core/FeatureSupport"),
@@ -28,7 +28,7 @@ let package = Package(
         .target(
             name: "RecentlyViewedFeatureInterface",
             dependencies: [
-                .product(name: "BookModel", package: "BookDomain")
+                .product(name: "DomainModels", package: "DomainBase")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
@@ -36,7 +36,7 @@ let package = Package(
             name: "RecentlyViewedFeature",
             dependencies: [
                 "RecentlyViewedFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver"),
                 .product(name: "SharedFoundation", package: "SharedFoundation"),
                 .product(name: "FeatureSupport", package: "FeatureSupport"),
@@ -44,7 +44,6 @@ let package = Package(
                 .product(name: "ImageUI", package: "ImageLoader"),
                 .product(name: "DesignSystem", package: "DesignSystem"),
                 .product(name: "CommonUI", package: "CommonUI"),
-                .product(name: "RecentlyViewedModel", package: "RecentlyViewedDomain"),
                 .product(name: "RecentlyViewedCore", package: "RecentlyViewedDomain"),
                 .product(name: "FavoriteCore", package: "FavoriteDomain"),
                 .product(name: "MemoCore", package: "MemoDomain")
@@ -56,8 +55,7 @@ let package = Package(
             dependencies: [
                 "RecentlyViewedFeature",
                 "RecentlyViewedFeatureInterface",
-                .product(name: "BookModel", package: "BookDomain"),
-                .product(name: "RecentlyViewedModel", package: "RecentlyViewedDomain"),
+                .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "RecentlyViewedCore", package: "RecentlyViewedDomain"),
                 .product(name: "FavoriteCore", package: "FavoriteDomain"),
                 .product(name: "MemoCore", package: "MemoDomain"),

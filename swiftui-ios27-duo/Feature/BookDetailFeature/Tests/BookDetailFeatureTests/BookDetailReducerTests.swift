@@ -2,7 +2,7 @@ import Foundation
 import Testing
 
 import BookDetailFeatureInterface
-import BookModel
+import DomainModels
 
 @testable import BookDetailFeature
 

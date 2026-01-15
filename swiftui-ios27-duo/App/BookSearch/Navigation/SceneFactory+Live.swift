@@ -1,6 +1,6 @@
 import UIKit
 
-import BookModel
+import DomainModels
 import BookDetailFeature
 import BookDetailFeatureInterface
 import FavoriteFeature
