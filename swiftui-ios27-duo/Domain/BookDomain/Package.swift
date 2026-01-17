@@ -44,6 +44,16 @@ let package = Package(
                 .product(name: "TestSupport", package: "TestSupport")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
+        ),
+        .testTarget(
+            name: "BookDomainPerformanceTests",
+            dependencies: [
+                .product(name: "DomainModels", package: "DomainBase"),
+                "BookCore",
+                "BookData",
+                .product(name: "NetworksInterface", package: "Networks")
+            ],
+            swiftSettings: [.swiftLanguageMode(.v6)]
         )
     ]
 )
