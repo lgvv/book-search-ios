@@ -14,6 +14,8 @@ struct DefaultBookRepositoryTests {
 
     private func makeSUT(
         pageSize: Int = 20,
+        connectivity: Connectivity = .online,
+        savedBooks: SavedBookLookup = .none,
         handler: @escaping @Sendable (HTTPRequest) throws -> HTTPResponse
     ) -> (repository: any BookRepository, transport: RecordingTransport) {
         let transport = RecordingTransport(handler: handler)
@@ -21,7 +23,9 @@ struct DefaultBookRepositoryTests {
         let repository = makeBookRepository(
             httpClient: client,
             baseURL: self.baseURL,
-            pageSize: pageSize
+            pageSize: pageSize,
+            connectivity: .constant(connectivity),
+            savedBooks: savedBooks
         )
         return (repository, transport)
     }
@@ -182,7 +186,7 @@ struct DefaultBookRepositoryTests {
     }
 
     @Test
-    func 없는책을조회하면_404를nil로본다() async throws {
+    func 없는책을조회하면_404를없음으로본다() async throws {
         let (sut, _) = self.makeSUT { request in
             let response = HTTPResponse(requestURL: request.url, statusCode: 404, headers: [:], body: nil)
             throw HTTPFailure(
@@ -192,9 +196,9 @@ struct DefaultBookRepositoryTests {
             )
         }
 
-        let book = try await sut.book(isbn: "없는isbn")
+        let lookup = try await sut.book(isbn: "없는isbn")
 
-        #expect(book == nil)
+        #expect(lookup == .notFound)
     }
 
     @Test
@@ -213,6 +217,103 @@ struct DefaultBookRepositoryTests {
             Issue.record("실패해야 한다")
         } catch {
             #expect(error is HTTPFailure)
+        }
+    }
+
+    private let savedBook = Book(
+        isbn: "1",
+        title: "저장된 파친코",
+        author: nil,
+        publisher: nil,
+        publishedAt: nil,
+        coverImageURL: nil
+    )
+
+    private var savedBooks: SavedBookLookup {
+        let book = self.savedBook
+        return SavedBookLookup { $0 == book.isbn ? book : nil }
+    }
+
+    private static let bookBody = Data(#"{"isbn":"1","title":"파친코","author":null,"publisher":null,"publishedAt":null,"coverImageURL":null}"#.utf8)
+
+    @Test
+    func 서버에서받은책은_출처가서버다() async throws {
+        let (sut, _) = self.makeSUT(savedBooks: self.savedBooks) { request in
+            HTTPResponse(requestURL: request.url, statusCode: 200, headers: [:], body: Self.bookBody)
+        }
+
+        let lookup = try await sut.book(isbn: "1")
+
+        #expect(lookup == .found(lookup.book!, .server))
+        #expect(lookup.book?.title == "파친코")
+    }
+
+    @Test
+    func 서버에닿지못하면_저장본으로대신하고출처를알린다() async throws {
+        let (sut, _) = self.makeSUT(savedBooks: self.savedBooks) { request in
+            throw HTTPFailure(request: request, response: nil, error: URLError(.networkConnectionLost))
+        }
+
+        let lookup = try await sut.book(isbn: "1")
+
+        #expect(lookup == .found(self.savedBook, .savedCopy))
+    }
+
+    @Test
+    func 오프라인이면_서버에요청하지않고저장본을쓴다() async throws {
+        let (sut, transport) = self.makeSUT(connectivity: .offline, savedBooks: self.savedBooks) { request in
+            HTTPResponse(requestURL: request.url, statusCode: 200, headers: [:], body: Self.bookBody)
+        }
+
+        let lookup = try await sut.book(isbn: "1")
+
+        #expect(lookup == .found(self.savedBook, .savedCopy))
+        #expect(transport.requests.value.isEmpty)
+    }
+
+    @Test
+    func 서버에닿지못하고저장본도없으면_오프라인오류를던진다() async {
+        let (sut, _) = self.makeSUT(savedBooks: self.savedBooks) { request in
+            throw HTTPFailure(request: request, response: nil, error: URLError(.notConnectedToInternet))
+        }
+
+        await #expect(throws: BookLookupError.offline) {
+            _ = try await sut.book(isbn: "저장본없는isbn")
+        }
+    }
+
+    @Test
+    func 서버가없다고한책은_저장본이있어도없음이다() async throws {
+        let (sut, _) = self.makeSUT(savedBooks: self.savedBooks) { request in
+            let response = HTTPResponse(requestURL: request.url, statusCode: 404, headers: [:], body: nil)
+            throw HTTPFailure(request: request, response: response, error: HTTPClientError.unacceptableStatusCode(404))
+        }
+
+        let lookup = try await sut.book(isbn: "1")
+
+        #expect(lookup == .notFound)
+    }
+
+    @Test
+    func 서버오류는_저장본이있어도그대로던진다() async {
+        let (sut, _) = self.makeSUT(savedBooks: self.savedBooks) { request in
+            let response = HTTPResponse(requestURL: request.url, statusCode: 500, headers: [:], body: nil)
+            throw HTTPFailure(request: request, response: response, error: HTTPClientError.unacceptableStatusCode(500))
+        }
+
+        await #expect(throws: HTTPFailure.self) {
+            _ = try await sut.book(isbn: "1")
+        }
+    }
+
+    @Test
+    func 검색은_오프라인이어도저장본으로대신하지않는다() async {
+        let (sut, _) = self.makeSUT(connectivity: .offline, savedBooks: self.savedBooks) { request in
+            throw HTTPFailure(request: request, response: nil, error: URLError(.notConnectedToInternet))
+        }
+
+        await #expect(throws: HTTPFailure.self) {
+            _ = try await sut.search(query: "파친코", page: 1)
         }
     }
 

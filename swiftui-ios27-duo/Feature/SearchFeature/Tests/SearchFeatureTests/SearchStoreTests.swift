@@ -34,7 +34,7 @@ struct SearchStoreTests {
                     if let search { return try await search(query, page) }
                     return SearchPage(books: [], pageNo: page, totalCount: 0, hasNext: false)
                 },
-                book: { _ in nil }
+                book: { _ in .notFound }
             )
             values[RecentSearchClientKey.self] = RecentSearchClient(
                 record: { recorder.record("recordTerm(\($0))") },

@@ -69,13 +69,6 @@ final class ApplicationContainer {
         let httpClient = HTTPClient.live.replacingTransport(URLSessionTransport(urlSession: mockSession))
 
         var values = ResolverValues()
-        values[BookSearchClientKey.self] = .liveValue(
-            repository: makeBookRepository(
-                httpClient: httpClient,
-                baseURL: MockServer.baseURL,
-                pageSize: config.value(Configs.searchPageSize)
-            )
-        )
         values[RecentSearchClientKey.self] = .liveValue(repository: makeRecentSearchRepository(client: client))
 
         let favoriteClient = FavoriteClient.liveValue(
@@ -88,6 +81,20 @@ final class ApplicationContainer {
         self.favoriteClient = favoriteClient
         self.memoClient = memoClient
         self.recentlyViewedClient = recentlyViewedClient
+
+        values[BookSearchClientKey.self] = .liveValue(
+            repository: makeBookRepository(
+                httpClient: httpClient,
+                baseURL: MockServer.baseURL,
+                pageSize: config.value(Configs.searchPageSize),
+                connectivity: .live(),
+                savedBooks: .saved(
+                    recentlyViewed: recentlyViewedClient,
+                    favorite: favoriteClient,
+                    memo: memoClient
+                )
+            )
+        )
 
         values[FavoriteClientKey.self] = favoriteClient
         values[MemoClientKey.self] = memoClient
@@ -113,6 +120,24 @@ final class ApplicationContainer {
             async let memo: Void = memoClient.start()
             async let recentlyViewed: Void = recentlyViewedClient.start()
             _ = await (favorite, memo, recentlyViewed)
+        }
+    }
+}
+
+extension SavedBookLookup {
+    static func saved(
+        recentlyViewed: RecentlyViewedClient,
+        favorite: FavoriteClient,
+        memo: MemoClient
+    ) -> Self {
+        SavedBookLookup { isbn in
+            if let viewed = await recentlyViewed.list().first(where: { $0.book.isbn == isbn }) {
+                return viewed.book
+            }
+            if let book = await favorite.list().first(where: { $0.isbn == isbn }) {
+                return book
+            }
+            return (try? await memo.memo(isbn))?.memo?.book
         }
     }
 }

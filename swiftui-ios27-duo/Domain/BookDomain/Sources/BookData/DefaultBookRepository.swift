@@ -7,14 +7,29 @@ import NetworksInterface
 struct DefaultBookRepository: BookRepository {
     let httpClient: HTTPClient
     let apiService: BookAPIService
+    let connectivity: ConnectivityClient
+    let savedBooks: SavedBookLookup
 
-    func book(isbn: String) async throws -> Book? {
+    func book(isbn: String) async throws -> BookLookup {
+        do {
+            let result = try await FallbackFlow.run(
+                connectivity: self.connectivity.current(),
+                remote: { try await self.remoteBook(isbn: isbn) },
+                local: { await self.savedBooks.book(isbn).map { BookLookup.found($0, .savedCopy) } }
+            )
+            return result.value
+        } catch where FallbackFlow.isConnectivityFailure(error) {
+            throw BookLookupError.offline
+        }
+    }
+
+    private func remoteBook(isbn: String) async throws -> BookLookup {
         let request = self.apiService.bookRequest(isbn: isbn)
         do {
             let dto: BookItemDTO = try await self.httpClient.send(request: request)
-            return dto.asDomain
+            return .found(dto.asDomain, .server)
         } catch let failure as HTTPFailure where failure.response?.statusCode == 404 {
-            return nil
+            return .notFound
         }
     }
 
@@ -34,10 +49,14 @@ struct DefaultBookRepository: BookRepository {
 public func makeBookRepository(
     httpClient: HTTPClient,
     baseURL: URL,
-    pageSize: Int = 20
+    pageSize: Int = 20,
+    connectivity: ConnectivityClient,
+    savedBooks: SavedBookLookup
 ) -> any BookRepository {
     DefaultBookRepository(
         httpClient: httpClient,
-        apiService: BookAPIService(baseURL: baseURL, pageSize: pageSize)
+        apiService: BookAPIService(baseURL: baseURL, pageSize: pageSize),
+        connectivity: connectivity,
+        savedBooks: savedBooks
     )
 }

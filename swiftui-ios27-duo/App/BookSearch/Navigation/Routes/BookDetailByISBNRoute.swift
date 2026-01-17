@@ -26,7 +26,7 @@ struct BookDetailByISBNRoute: Route {
     }
 
     func makeViewController(context: RouteContext) async throws -> UIViewController? {
-        guard let book = try await self.bookSearchClient.book(self.isbn) else { return nil }
+        guard let book = try await self.bookSearchClient.book(self.isbn).book else { return nil }
 
         let payload = await BookDetailPayload.make(
             book: book,
