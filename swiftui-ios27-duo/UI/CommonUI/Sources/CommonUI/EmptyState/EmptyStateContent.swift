@@ -21,7 +21,7 @@ public struct EmptyStateContent: View {
         VStack(spacing: DSSpacing.m) {
             Text(self.message)
                 .font(.subheadline)
-                .foregroundStyle(Color.dsSubtleInk)
+                .foregroundStyle(DSColor.fgSubtle)
                 .multilineTextAlignment(.center)
 
             if let actionTitle = self.actionTitle {
@@ -33,7 +33,7 @@ public struct EmptyStateContent: View {
         }
         .padding(.horizontal, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.dsBackground)
+        .background(DSColor.bg)
     }
 }
 
@@ -56,7 +56,7 @@ public struct StaleBanner: View {
         HStack(spacing: DSSpacing.m) {
             Text(self.message)
                 .font(.footnote)
-                .foregroundStyle(Color.dsSubtleInk)
+                .foregroundStyle(DSColor.fgSubtle)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             Button(self.retryTitle) {
@@ -67,7 +67,7 @@ public struct StaleBanner: View {
         }
         .padding(.vertical, DSSpacing.s)
         .padding(.horizontal, DSSpacing.l)
-        .background(Color.dsSurface)
+        .background(DSColor.bgLayer)
         .onAppear {
             AccessibilityNotification.Announcement(self.message).post()
         }

@@ -17,7 +17,7 @@ struct SearchView: View {
             self.searchField
             self.content
         }
-        .background(Color.dsBackground)
+        .background(DSColor.bg)
         .navigationTitle("검색")
         .onAppear {
             self.store.send(.start)
@@ -27,11 +27,11 @@ struct SearchView: View {
     private var searchField: some View {
         HStack(spacing: DSSpacing.s) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(Color.dsSubtleInk)
+                .foregroundStyle(DSColor.fgSubtle)
 
             TextField("책 제목 검색", text: self.$queryText)
                 .dsFont(.body)
-                .foregroundStyle(Color.dsInk)
+                .foregroundStyle(DSColor.fg)
                 .focused(self.$isSearchFocused)
                 .submitLabel(.search)
                 .autocorrectionDisabled()
@@ -48,7 +48,7 @@ struct SearchView: View {
                     self.queryText = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(Color.dsSubtleInk)
+                        .foregroundStyle(DSColor.fgSubtle)
                 }
                 .buttonStyle(.borderless)
                 .accessibilityLabel("검색어 지우기")
@@ -56,7 +56,7 @@ struct SearchView: View {
         }
         .padding(.horizontal, DSSpacing.m)
         .padding(.vertical, DSSpacing.s)
-        .background(Color.dsSurface)
+        .background(DSColor.bgLayer)
         .clipShape(RoundedRectangle(cornerRadius: DSRadius.m))
         .padding(.horizontal, DSSpacing.l)
         .padding(.bottom, DSSpacing.s)
@@ -89,7 +89,7 @@ private struct RecentTermsList: View {
             ForEach(self.store.state.recentTerms, id: \.self) { term in
                 Label(term, systemImage: "clock")
                     .dsFont(.body)
-                    .foregroundStyle(Color.dsInk)
+                    .foregroundStyle(DSColor.fg)
                     .contentShape(Rectangle())
                     .onTapGesture {
                         self.onSelect(term)
@@ -104,7 +104,7 @@ private struct RecentTermsList: View {
                             self.store.send(.removeRecentTerm(term))
                         }
                     }
-                    .listRowBackground(Color.dsBackground)
+                    .listRowBackground(DSColor.bg)
             }
         }
         .listStyle(.plain)
@@ -156,7 +156,7 @@ private struct SearchResultsList: View {
                     .onTapGesture {
                         self.store.send(.selectBook(book))
                     }
-                    .listRowBackground(Color.dsBackground)
+                    .listRowBackground(DSColor.bg)
                     .onAppear {
                         guard triggers.contains(book.isbn) else { return }
                         self.store.send(.reachedNearBottom)
@@ -186,7 +186,7 @@ private struct SearchResultsList: View {
                 Spacer()
             }
             .padding(.vertical, DSSpacing.l)
-            .listRowBackground(Color.dsBackground)
+            .listRowBackground(DSColor.bg)
             .accessibilityLabel("다음 페이지를 불러오는 중")
 
         case .failed:
@@ -199,7 +199,7 @@ private struct SearchResultsList: View {
                 Spacer()
             }
             .padding(.vertical, DSSpacing.l)
-            .listRowBackground(Color.dsBackground)
+            .listRowBackground(DSColor.bg)
 
         case nil:
             EmptyView()

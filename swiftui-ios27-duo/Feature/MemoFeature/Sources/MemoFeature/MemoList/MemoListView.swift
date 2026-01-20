@@ -21,7 +21,7 @@ struct MemoListView: View {
 
             self.content
         }
-        .background(Color.dsBackground)
+        .background(DSColor.bg)
         .navigationTitle("메모")
         .onAppear {
             self.store.send(.start)
@@ -32,7 +32,7 @@ struct MemoListView: View {
     private var content: some View {
         switch self.store.state.memos {
         case .loading:
-            Color.dsBackground
+            DSColor.bg
 
         case let .loaded(memos, _):
             if memos.isEmpty {
@@ -67,7 +67,7 @@ struct MemoListView: View {
                 .onTapGesture {
                     self.store.send(.selectBook(memo.book))
                 }
-                .listRowBackground(Color.dsBackground)
+                .listRowBackground(DSColor.bg)
             }
         }
         .listStyle(.plain)

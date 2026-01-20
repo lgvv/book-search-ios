@@ -13,20 +13,20 @@ struct MemoEditView: View {
         VStack(alignment: .leading, spacing: DSSpacing.s) {
             Text(self.store.state.book.title)
                 .dsFont(.heading)
-                .foregroundStyle(Color.dsInk)
+                .foregroundStyle(DSColor.fg)
                 .lineLimit(2)
 
             Text("내용을 모두 지우고 저장하면 메모가 삭제됩니다")
                 .font(.caption)
-                .foregroundStyle(Color.dsSubtleInk)
+                .foregroundStyle(DSColor.fgSubtle)
 
             TextEditor(text: self.$draft)
                 .dsFont(.body)
-                .foregroundStyle(Color.dsInk)
+                .foregroundStyle(DSColor.fg)
                 .scrollContentBackground(.hidden)
                 .padding(.vertical, DSSpacing.s)
                 .padding(.horizontal, DSSpacing.xs)
-                .background(Color.dsSurface)
+                .background(DSColor.bgLayer)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .focused(self.$isEditorFocused)
                 .autocorrectionDisabled()
@@ -35,7 +35,7 @@ struct MemoEditView: View {
         .padding(.top, DSSpacing.l)
         .padding(.horizontal, 20)
         .padding(.bottom, DSSpacing.l)
-        .background(Color.dsBackground)
+        .background(DSColor.bg)
         .navigationTitle(self.store.state.isNew ? "메모 작성" : "메모 수정")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

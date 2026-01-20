@@ -20,7 +20,7 @@ struct FavoriteView: View {
 
             self.content
         }
-        .background(Color.dsBackground)
+        .background(DSColor.bg)
         .navigationTitle("즐겨찾기")
         .onAppear {
             self.store.send(.start)
@@ -31,7 +31,7 @@ struct FavoriteView: View {
     private var content: some View {
         switch self.store.state.books {
         case .loading:
-            Color.dsBackground
+            DSColor.bg
 
         case let .loaded(books, _):
             if books.isEmpty {
@@ -70,7 +70,7 @@ struct FavoriteView: View {
                         self.store.send(.removeFavorite(book))
                     }
                 }
-                .listRowBackground(Color.dsBackground)
+                .listRowBackground(DSColor.bg)
             }
         }
         .listStyle(.plain)

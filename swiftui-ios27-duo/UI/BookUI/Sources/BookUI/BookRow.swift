@@ -44,24 +44,24 @@ public struct BookRow: View {
         HStack(spacing: DSSpacing.m) {
             DSAsyncImage(url: self.book.coverImageURL, targetSize: BookRow.coverSize)
                 .frame(width: BookRow.coverSize.width, height: BookRow.coverSize.height)
-                .background(Color.dsSurface)
+                .background(DSColor.bgLayer)
                 .clipShape(RoundedRectangle(cornerRadius: DSRadius.s))
 
             VStack(alignment: .leading, spacing: DSSpacing.xs) {
                 Text(self.book.title)
                     .font(.headline)
-                    .foregroundStyle(Color.dsInk)
+                    .foregroundStyle(DSColor.fg)
                     .lineLimit(2)
 
                 Text(self.subtitle)
                     .font(.caption)
-                    .foregroundStyle(Color.dsSubtleInk)
+                    .foregroundStyle(DSColor.fgSubtle)
                     .lineLimit(1)
 
                 if let caption = self.caption {
                     Text(caption)
                         .font(.caption2)
-                        .foregroundStyle(Color.dsSubtleInk)
+                        .foregroundStyle(DSColor.fgSubtle)
                         .lineLimit(1)
                 }
             }
@@ -69,7 +69,7 @@ public struct BookRow: View {
 
             if self.hasMemo {
                 Image(systemName: "note.text")
-                    .foregroundStyle(Color.dsSubtleInk)
+                    .foregroundStyle(DSColor.fgSubtle)
             }
 
             if let onToggleFavorite = self.onToggleFavorite {
@@ -80,10 +80,10 @@ public struct BookRow: View {
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(.borderless)
-                .tint(Color.dsFavorite)
+                .tint(DSColor.favorite)
             } else {
                 Image(systemName: self.isFavorite ? "heart.fill" : "heart")
-                    .foregroundStyle(Color.dsFavorite)
+                    .foregroundStyle(DSColor.favorite)
             }
         }
         .padding(.vertical, 2)

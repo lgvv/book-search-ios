@@ -8,9 +8,9 @@ public struct DSPrimaryButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .dsFont(.heading)
-            .foregroundStyle(Color.dsOnTint)
+            .foregroundStyle(DSColor.fgOnBrand)
             .frame(maxWidth: .infinity, minHeight: 50)
-            .background(Color.dsTint)
+            .background(DSColor.brand)
             .clipShape(RoundedRectangle(cornerRadius: DSRadius.m))
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
             .opacity(configuration.isPressed ? 0.85 : 1)

@@ -28,7 +28,7 @@ struct BookDetailView: View {
             .frame(maxWidth: 672)
             .frame(maxWidth: .infinity)
         }
-        .background(Color.dsBackground)
+        .background(DSColor.bg)
         .navigationTitle("도서 상세")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -48,7 +48,7 @@ struct BookDetailView: View {
             contentMode: .fit
         )
             .frame(width: Self.coverSize.width, height: Self.coverSize.height)
-            .background(Color.dsSurface)
+            .background(DSColor.bgLayer)
             .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 
@@ -56,13 +56,13 @@ struct BookDetailView: View {
         VStack(spacing: DSSpacing.l) {
             Text(self.store.state.book.title)
                 .dsFont(.largeTitle)
-                .foregroundStyle(Color.dsInk)
+                .foregroundStyle(DSColor.fg)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
 
             Text(self.bookInfo)
                 .font(.subheadline)
-                .foregroundStyle(Color.dsSubtleInk)
+                .foregroundStyle(DSColor.fgSubtle)
                 .multilineTextAlignment(.center)
                 .textSelection(.enabled)
         }
@@ -86,12 +86,12 @@ struct BookDetailView: View {
         return VStack(alignment: .leading, spacing: DSSpacing.s) {
             Text("메모")
                 .dsFont(.heading)
-                .foregroundStyle(Color.dsInk)
+                .foregroundStyle(DSColor.fg)
                 .accessibilityAddTraits(.isHeader)
 
             Text(hasMemo ? memoText : "작성된 메모가 없습니다")
                 .dsFont(.body)
-                .foregroundStyle(hasMemo ? Color.dsInk : Color.dsSubtleInk)
+                .foregroundStyle(hasMemo ? DSColor.fg : DSColor.fgSubtle)
                 .textSelection(.enabled)
 
             Button(hasMemo ? "메모 수정" : "메모 작성") {
@@ -110,7 +110,7 @@ struct BookDetailView: View {
         } label: {
             Image(systemName: isFavorite ? "heart.fill" : "heart")
         }
-        .tint(Color.dsFavorite)
+        .tint(DSColor.favorite)
         .accessibilityLabel("즐겨찾기")
         .accessibilityValue(isFavorite ? "설정됨" : "해제됨")
     }

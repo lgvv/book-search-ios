@@ -23,7 +23,7 @@ struct RecentlyViewedView: View {
 
             self.content
         }
-        .background(Color.dsBackground)
+        .background(DSColor.bg)
         .navigationTitle("최근 본")
         .toolbar {
             if self.store.state.canClear {
@@ -51,7 +51,7 @@ struct RecentlyViewedView: View {
     private var content: some View {
         switch self.store.state.items {
         case .loading:
-            Color.dsBackground
+            DSColor.bg
 
         case let .loaded(items, _):
             if items.isEmpty {
@@ -88,7 +88,7 @@ struct RecentlyViewedView: View {
                         self.store.send(.removeItem(isbn: item.book.isbn))
                     }
                 }
-                .listRowBackground(Color.dsBackground)
+                .listRowBackground(DSColor.bg)
             }
         }
         .listStyle(.plain)
