@@ -97,7 +97,7 @@ struct BookDetailView: View {
             Button(hasMemo ? "메모 수정" : "메모 작성") {
                 self.store.send(.editMemo)
             }
-            .buttonStyle(.dsPrimary)
+            .buttonStyle(.ds(.brandSolid))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
