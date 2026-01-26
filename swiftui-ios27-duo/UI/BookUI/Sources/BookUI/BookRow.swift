@@ -4,7 +4,14 @@ import DomainModels
 import DesignSystem
 import ImageUI
 
-public struct BookRow: View {
+public struct BookRow: View, Equatable {
+    nonisolated public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.book == rhs.book
+            && lhs.isFavorite == rhs.isFavorite
+            && lhs.hasMemo == rhs.hasMemo
+            && lhs.caption == rhs.caption
+    }
+
     public static let coverSize = CGSize(width: 45, height: 80)
 
     private let book: Book
