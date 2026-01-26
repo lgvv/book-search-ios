@@ -13,8 +13,22 @@ public struct BookRow: View {
     private let caption: String?
     private let onToggleFavorite: (() -> Void)?
 
-    private let subtitle: String
-    private let accessibilityStatement: String
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var subtitle: String {
+        [self.book.author, self.book.publisher]
+            .compactMap { $0 }
+            .joined(separator: " · ")
+    }
+
+    private var accessibilityStatement: String {
+        Self.makeAccessibilityStatement(
+            book: self.book,
+            isFavorite: self.isFavorite,
+            hasMemo: self.hasMemo,
+            caption: self.caption
+        )
+    }
 
     public init(
         book: Book,
@@ -28,68 +42,35 @@ public struct BookRow: View {
         self.hasMemo = hasMemo
         self.caption = caption
         self.onToggleFavorite = onToggleFavorite
-
-        self.subtitle = [book.author, book.publisher]
-            .compactMap { $0 }
-            .joined(separator: " · ")
-        self.accessibilityStatement = Self.makeAccessibilityStatement(
-            book: book,
-            isFavorite: isFavorite,
-            hasMemo: hasMemo,
-            caption: caption
-        )
     }
 
     public var body: some View {
-        HStack(spacing: DSSpacing.m) {
-            DSAsyncImage(url: self.book.coverImageURL, targetSize: BookRow.coverSize)
-                .frame(width: BookRow.coverSize.width, height: BookRow.coverSize.height)
-                .background(DSColor.bgLayer)
-                .clipShape(RoundedRectangle(cornerRadius: DSRadius.s))
-
-            VStack(alignment: .leading, spacing: DSSpacing.xs) {
-                Text(self.book.title)
-                    .font(.headline)
-                    .foregroundStyle(DSColor.fg)
-                    .lineLimit(2)
-
-                Text(self.subtitle)
-                    .font(.caption)
-                    .foregroundStyle(DSColor.fgSubtle)
-                    .lineLimit(1)
-
-                if let caption = self.caption {
-                    Text(caption)
-                        .font(.caption2)
-                        .foregroundStyle(DSColor.fgSubtle)
-                        .lineLimit(1)
+        Group {
+            if self.dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: DSSpacing.s) {
+                    HStack(spacing: DSSpacing.m) {
+                        self.cover
+                        Spacer(minLength: 0)
+                        self.trailingIcons
+                    }
+                    self.texts
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            if self.hasMemo {
-                Image(systemName: "note.text")
-                    .foregroundStyle(DSColor.fgSubtle)
-            }
-
-            if let onToggleFavorite = self.onToggleFavorite {
-                Button {
-                    onToggleFavorite()
-                } label: {
-                    Image(systemName: self.isFavorite ? "heart.fill" : "heart")
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .buttonStyle(.borderless)
-                .tint(DSColor.favorite)
             } else {
-                Image(systemName: self.isFavorite ? "heart.fill" : "heart")
-                    .foregroundStyle(DSColor.favorite)
+                HStack(spacing: DSSpacing.m) {
+                    self.cover
+                    self.texts
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    self.trailingIcons
+                }
             }
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, DSSpacing.xxs)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(self.accessibilityStatement)
         .accessibilityAddTraits(.isButton)
+        .accessibilityHint("책 상세를 엽니다")
+        .accessibilityInputLabels([Text(self.book.title)])
         .accessibilityActions {
             if let onToggleFavorite = self.onToggleFavorite {
                 Button(self.isFavorite ? "즐겨찾기 해제" : "즐겨찾기 추가") {
@@ -99,7 +80,61 @@ public struct BookRow: View {
         }
     }
 
-    private static func makeAccessibilityStatement(
+    private var cover: some View {
+        DSAsyncImage(url: self.book.coverImageURL, targetSize: BookRow.coverSize)
+            .frame(width: BookRow.coverSize.width, height: BookRow.coverSize.height)
+            .background(DSColor.bgLayer)
+            .clipShape(RoundedRectangle(cornerRadius: DSRadius.s))
+    }
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: DSSpacing.xs) {
+            Text(self.book.title)
+                .dsFont(.heading)
+                .foregroundStyle(DSColor.fg)
+                .lineLimit(self.isDefaultTextSize ? 2 : nil)
+
+            Text(self.subtitle)
+                .dsFont(.caption)
+                .foregroundStyle(DSColor.fgSubtle)
+                .lineLimit(self.isDefaultTextSize ? 1 : nil)
+
+            if let caption = self.caption {
+                Text(caption)
+                    .dsFont(.captionSmall)
+                    .foregroundStyle(DSColor.fgSubtle)
+                    .lineLimit(self.isDefaultTextSize ? 1 : nil)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var trailingIcons: some View {
+        if self.hasMemo {
+            Image(systemName: "note.text")
+                .foregroundStyle(DSColor.fgSubtle)
+        }
+
+        if let onToggleFavorite = self.onToggleFavorite {
+            Button {
+                onToggleFavorite()
+            } label: {
+                Image(systemName: self.isFavorite ? "heart.fill" : "heart")
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.borderless)
+            .tint(DSColor.favorite)
+        } else {
+            Image(systemName: self.isFavorite ? "heart.fill" : "heart")
+                .foregroundStyle(DSColor.favorite)
+        }
+    }
+
+    private var isDefaultTextSize: Bool {
+        self.dynamicTypeSize <= .large
+    }
+
+    static func makeAccessibilityStatement(
         book: Book,
         isFavorite: Bool,
         hasMemo: Bool,
