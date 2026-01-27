@@ -23,6 +23,14 @@ let package = Package(
                 .product(name: "DesignSystem", package: "DesignSystem")
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
+        ),
+        .testTarget(
+            name: "BookUITests",
+            dependencies: [
+                "BookUI",
+                .product(name: "DomainModels", package: "DomainBase")
+            ],
+            swiftSettings: [.swiftLanguageMode(.v6)]
         )
     ]
 )
