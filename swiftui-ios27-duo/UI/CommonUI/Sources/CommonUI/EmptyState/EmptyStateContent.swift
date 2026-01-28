@@ -18,20 +18,23 @@ public struct EmptyStateContent: View {
     }
 
     public var body: some View {
-        VStack(spacing: DSSpacing.m) {
-            Text(self.message)
-                .font(.subheadline)
-                .foregroundStyle(DSColor.fgSubtle)
-                .multilineTextAlignment(.center)
+        DSOverflowScrollView {
+            VStack(spacing: DSSpacing.m) {
+                Text(self.message)
+                    .dsFont(.subheadline)
+                    .foregroundStyle(DSColor.fgSubtle)
+                    .multilineTextAlignment(.center)
 
-            if let actionTitle = self.actionTitle {
-                Button(actionTitle) {
-                    self.onAction?()
+                if let actionTitle = self.actionTitle {
+                    Button(actionTitle) {
+                        self.onAction?()
+                    }
+                    .dsFont(.subheadline)
                 }
-                .font(.subheadline)
             }
+            .padding(.horizontal, DSSpacing.xxl)
+            .padding(.vertical, DSSpacing.l)
         }
-        .padding(.horizontal, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(DSColor.bg)
     }
@@ -52,18 +55,25 @@ public struct StaleBanner: View {
         self.onRetry = onRetry
     }
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     public var body: some View {
-        HStack(spacing: DSSpacing.m) {
+        let isStacked = self.dynamicTypeSize.isAccessibilitySize
+        let layout = isStacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DSSpacing.s))
+            : AnyLayout(HStackLayout(spacing: DSSpacing.m))
+
+        layout {
             Text(self.message)
-                .font(.footnote)
+                .dsFont(.footnote)
                 .foregroundStyle(DSColor.fgSubtle)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             Button(self.retryTitle) {
                 self.onRetry?()
             }
-            .font(.footnote)
-            .fixedSize()
+            .dsFont(.footnote)
+            .fixedSize(horizontal: !isStacked, vertical: false)
         }
         .padding(.vertical, DSSpacing.s)
         .padding(.horizontal, DSSpacing.l)
