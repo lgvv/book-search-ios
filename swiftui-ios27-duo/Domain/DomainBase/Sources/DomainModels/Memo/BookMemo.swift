@@ -1,6 +1,5 @@
 import Foundation
 
-
 public struct BookMemo: Sendable, Hashable, Identifiable {
     public let book: Book
     public let text: String

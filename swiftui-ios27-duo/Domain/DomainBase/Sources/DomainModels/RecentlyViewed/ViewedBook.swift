@@ -1,6 +1,5 @@
 import Foundation
 
-
 public struct ViewedBook: Sendable, Hashable, Identifiable {
     public let book: Book
     public let viewedAt: Date
