@@ -178,8 +178,9 @@ struct SearchStoreTests {
         store.send(.submitQuery("파친코"))
 
         let didRecord = await waitUntil { recorder.contains("recordTerm(파친코)") }
+        let didReload = await waitUntil { recorder.contains("listTerms") }
         #expect(didRecord)
-        #expect(recorder.contains("listTerms"))
+        #expect(didReload)
     }
 
     @Test
@@ -189,8 +190,9 @@ struct SearchStoreTests {
         store.send(.removeRecentTerm("민음사"))
 
         let didRemove = await waitUntil { recorder.contains("removeTerm(민음사)") }
+        let didReload = await waitUntil { recorder.contains("listTerms") }
         #expect(didRemove)
-        #expect(recorder.contains("listTerms"))
+        #expect(didReload)
     }
 
     @Test
@@ -230,6 +232,19 @@ struct SearchStoreTests {
         await Task.yield()
 
         #expect(rendered == [0, 1])
+        withExtendedLifetime(observer) {}
+    }
+
+    @Test
+    func 상태가그대로인액션은_다시렌더하지않는다() async {
+        let (store, _) = self.makeStore()
+        var rendered: [Int] = []
+        let observer = StateObserver { rendered.append(store.state.books.count) }
+
+        store.send(.queryChanged("   "))
+        await Task.yield()
+
+        #expect(rendered == [0])
         withExtendedLifetime(observer) {}
     }
 }
