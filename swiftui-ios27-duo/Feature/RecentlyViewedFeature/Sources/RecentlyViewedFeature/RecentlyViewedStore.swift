@@ -30,7 +30,10 @@ final class RecentlyViewedStore {
 
     private func dispatch(_ action: RecentlyViewedReducer.Action) {
         queue.send(action) { action in
-            reducer.reduce(into: &state, action: action).forEach(handle)
+            var next = state
+            let effects = reducer.reduce(into: &next, action: action)
+            state = next
+            effects.forEach(handle)
         }
     }
 

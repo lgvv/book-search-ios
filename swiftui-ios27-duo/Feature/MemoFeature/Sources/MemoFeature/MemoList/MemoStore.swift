@@ -28,7 +28,10 @@ final class MemoStore {
 
     private func dispatch(_ action: MemoReducer.Action) {
         queue.send(action) { action in
-            reducer.reduce(into: &state, action: action).forEach(handle)
+            var next = state
+            let effects = reducer.reduce(into: &next, action: action)
+            state = next
+            effects.forEach(handle)
         }
     }
 
