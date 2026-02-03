@@ -23,6 +23,7 @@ struct RecentlyViewedView: View {
 
             self.content
         }
+        .dsReadableWidth()
         .background(DSColor.bg)
         .navigationTitle("최근 본")
         .toolbar {

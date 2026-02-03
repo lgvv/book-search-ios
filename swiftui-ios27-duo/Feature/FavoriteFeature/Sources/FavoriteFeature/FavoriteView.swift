@@ -20,6 +20,7 @@ struct FavoriteView: View {
 
             self.content
         }
+        .dsReadableWidth()
         .background(DSColor.bg)
         .navigationTitle("즐겨찾기")
         .onAppear {

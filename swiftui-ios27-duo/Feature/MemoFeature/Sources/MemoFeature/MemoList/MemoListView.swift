@@ -21,6 +21,7 @@ struct MemoListView: View {
 
             self.content
         }
+        .dsReadableWidth()
         .background(DSColor.bg)
         .navigationTitle("메모")
         .onAppear {
