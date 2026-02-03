@@ -61,8 +61,8 @@ struct FavoriteView: View {
                         self.store.send(.removeFavorite(book))
                     }
                 )
-                .contentShape(Rectangle())
-                .onTapGesture {
+                .equatable()
+                .bookRowSelection(id: book.isbn) {
                     self.store.send(.selectBook(book))
                 }
                 .swipeActions(edge: .trailing) {

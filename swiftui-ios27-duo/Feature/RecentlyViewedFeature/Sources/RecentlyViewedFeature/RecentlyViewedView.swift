@@ -79,8 +79,8 @@ struct RecentlyViewedView: View {
                     hasMemo: self.store.state.memoISBNs.contains(item.book.isbn),
                     caption: DateDisplay.relative(item.viewedAt)
                 )
-                .contentShape(Rectangle())
-                .onTapGesture {
+                .equatable()
+                .bookRowSelection(id: item.book.isbn) {
                     self.store.send(.selectBook(item.book))
                 }
                 .swipeActions(edge: .trailing) {

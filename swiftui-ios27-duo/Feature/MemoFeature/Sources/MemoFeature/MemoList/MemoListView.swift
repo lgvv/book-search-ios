@@ -63,8 +63,8 @@ struct MemoListView: View {
                         self.store.send(.toggleFavorite(memo.book))
                     }
                 )
-                .contentShape(Rectangle())
-                .onTapGesture {
+                .equatable()
+                .bookRowSelection(id: memo.book.isbn) {
                     self.store.send(.selectBook(memo.book))
                 }
                 .listRowBackground(DSColor.bg)
