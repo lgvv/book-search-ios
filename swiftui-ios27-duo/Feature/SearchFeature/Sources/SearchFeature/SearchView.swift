@@ -159,8 +159,8 @@ private struct SearchResultsList: View {
                             self.store.send(.toggleFavorite(book))
                         }
                     )
-                    .contentShape(Rectangle())
-                    .onTapGesture {
+                    .equatable()
+                    .bookRowSelection(id: book.isbn) {
                         self.store.send(.selectBook(book))
                     }
                     .listRowBackground(DSColor.bg)
