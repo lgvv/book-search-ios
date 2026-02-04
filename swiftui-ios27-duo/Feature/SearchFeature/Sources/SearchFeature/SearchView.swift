@@ -87,24 +87,31 @@ private struct RecentTermsList: View {
     var body: some View {
         List {
             ForEach(self.store.state.recentTerms, id: \.self) { term in
-                Label(term, systemImage: "clock")
+                Button {
+                    self.onSelect(term)
+                } label: {
+                    HStack(spacing: DSSpacing.m) {
+                        Image(systemName: "clock")
+                            .accessibilityHidden(true)
+                        Text(term)
+                    }
                     .dsFont(.body)
                     .foregroundStyle(DSColor.fg)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
-                    .onTapGesture {
-                        self.onSelect(term)
+                }
+                .buttonStyle(.plain)
+                .swipeActions(edge: .trailing) {
+                    Button("삭제", role: .destructive) {
+                        self.store.send(.removeRecentTerm(term))
                     }
-                    .swipeActions(edge: .trailing) {
-                        Button("삭제", role: .destructive) {
-                            self.store.send(.removeRecentTerm(term))
-                        }
+                }
+                .accessibilityActions {
+                    Button("삭제") {
+                        self.store.send(.removeRecentTerm(term))
                     }
-                    .accessibilityActions {
-                        Button("삭제") {
-                            self.store.send(.removeRecentTerm(term))
-                        }
-                    }
-                    .listRowBackground(DSColor.bg)
+                }
+                .listRowBackground(DSColor.bg)
             }
         }
         .listStyle(.plain)
