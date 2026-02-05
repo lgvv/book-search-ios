@@ -13,53 +13,22 @@ struct SearchView: View {
     @FocusState private var isSearchFocused: Bool
 
     var body: some View {
-        VStack(spacing: 0) {
-            self.searchField
-            self.content
-        }
-        .background(DSColor.bg)
-        .navigationTitle("검색")
-        .onAppear {
-            self.store.send(.start)
-        }
-    }
-
-    private var searchField: some View {
-        HStack(spacing: DSSpacing.s) {
-            Image(systemName: "magnifyingglass")
-                .foregroundStyle(DSColor.fgSubtle)
-
-            TextField("책 제목 검색", text: self.$queryText)
-                .dsFont(.body)
-                .foregroundStyle(DSColor.fg)
-                .focused(self.$isSearchFocused)
-                .submitLabel(.search)
-                .autocorrectionDisabled()
-                .onChange(of: self.queryText) {
-                    self.store.send(.queryChanged(self.queryText))
-                }
-                .onSubmit {
-                    self.submit(self.queryText)
-                }
-                .accessibilityLabel("책 제목 검색")
-
-            if !self.queryText.isEmpty {
-                Button {
-                    self.queryText = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(DSColor.fgSubtle)
-                }
-                .buttonStyle(.borderless)
-                .accessibilityLabel("검색어 지우기")
+        self.content
+            .dsReadableWidth()
+            .background(DSColor.bg)
+            .navigationTitle("검색")
+            .searchable(text: self.$queryText, prompt: "책 제목 검색")
+            .searchFocused(self.$isSearchFocused)
+            .autocorrectionDisabled()
+            .onChange(of: self.queryText) {
+                self.store.send(.queryChanged(self.queryText))
             }
-        }
-        .padding(.horizontal, DSSpacing.m)
-        .padding(.vertical, DSSpacing.s)
-        .background(DSColor.bgLayer)
-        .clipShape(RoundedRectangle(cornerRadius: DSRadius.m))
-        .padding(.horizontal, DSSpacing.l)
-        .padding(.bottom, DSSpacing.s)
+            .onSubmit(of: .search) {
+                self.submit(self.queryText)
+            }
+            .onAppear {
+                self.store.send(.start)
+            }
     }
 
     private func submit(_ term: String) {
