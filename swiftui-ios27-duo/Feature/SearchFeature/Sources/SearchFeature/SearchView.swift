@@ -29,6 +29,13 @@ struct SearchView: View {
             .onAppear {
                 self.store.send(.start)
             }
+            .onChange(of: self.store.state.resultsQuery) {
+                guard !self.store.state.resultsQuery.isEmpty else { return }
+                let count = self.store.state.totalCount
+                AccessibilityNotification.Announcement(
+                    count == 0 ? "검색 결과가 없습니다" : "검색 결과 \(count)건"
+                ).post()
+            }
     }
 
     private func submit(_ term: String) {
