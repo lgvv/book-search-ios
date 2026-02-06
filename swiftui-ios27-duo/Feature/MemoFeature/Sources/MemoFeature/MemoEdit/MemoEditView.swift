@@ -10,6 +10,8 @@ struct MemoEditView: View {
     @FocusState private var isEditorFocused: Bool
 
     var body: some View {
+        @Bindable var store = self.store
+
         VStack(alignment: .leading, spacing: DSSpacing.s) {
             Text(self.store.state.book.title)
                 .dsFont(.heading)
@@ -55,7 +57,7 @@ struct MemoEditView: View {
         }
         .alert(
             "메모를 불러오지 못했습니다",
-            isPresented: self.loadFailureBinding
+            isPresented: $store.isShowingLoadFailure
         ) {
             Button("다시 시도") {
                 self.store.send(.retryLoad)
@@ -68,7 +70,7 @@ struct MemoEditView: View {
         }
         .alert(
             "저장하지 못했습니다",
-            isPresented: self.saveFailureBinding
+            isPresented: $store.isShowingSaveFailure
         ) {
             Button("다시 시도") {
                 self.store.send(.didDismissSaveFailure)
@@ -93,22 +95,16 @@ struct MemoEditView: View {
         self.isEditorFocused = false
         self.store.send(.save(self.draft))
     }
+}
 
-    private var loadFailureBinding: Binding<Bool> {
-        Binding(
-            get: { self.store.state.hasLoadFailure },
-            set: { isPresented in
-                if !isPresented { self.store.send(.didDismissLoadFailure) }
-            }
-        )
+fileprivate extension MemoEditStore {
+    var isShowingLoadFailure: Bool {
+        get { self.state.hasLoadFailure }
+        set { if !newValue { self.send(.didDismissLoadFailure) } }
     }
 
-    private var saveFailureBinding: Binding<Bool> {
-        Binding(
-            get: { self.store.state.hasSaveFailure },
-            set: { isPresented in
-                if !isPresented { self.store.send(.didDismissSaveFailure) }
-            }
-        )
+    var isShowingSaveFailure: Bool {
+        get { self.state.hasSaveFailure }
+        set { if !newValue { self.send(.didDismissSaveFailure) } }
     }
 }
