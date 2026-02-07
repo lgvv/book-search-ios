@@ -22,14 +22,58 @@ struct BookDetailView: View {
             }
     }
 
+    @ViewBuilder
     private var content: some View {
-        ScrollView {
-            VStack(spacing: DSSpacing.l) {
-                BookCover(url: self.store.state.book.coverImageURL)
-                BookTitleSection(book: self.store.state.book)
-                BookMemoSection(memoText: self.store.state.memoText, store: self.store)
+        if #available(iOS 27.1, *) {
+            BookDetailArrangement(store: self.store)
+        } else {
+            ScrollView {
+                VStack(spacing: DSSpacing.l) {
+                    BookCover(url: self.store.state.book.coverImageURL)
+                    BookTitleSection(book: self.store.state.book)
+                    BookMemoSection(memoText: self.store.state.memoText, store: self.store)
+                }
+                .detailPanePadding()
             }
-            .detailPanePadding()
+        }
+    }
+}
+
+@available(iOS 27.1, *)
+private struct BookDetailArrangement: View {
+    let store: BookDetailStore
+
+    @State private var containerWidth: CGFloat = 0
+    @State private var primaryWidth: CGFloat = 0
+
+    private var isSplit: Bool {
+        self.primaryWidth > 0 && self.primaryWidth < self.containerWidth - 1
+    }
+
+    var body: some View {
+        ArrangementView {
+            ScrollView {
+                VStack(spacing: DSSpacing.l) {
+                    BookCover(url: self.store.state.book.coverImageURL)
+                    BookTitleSection(book: self.store.state.book)
+                    if !self.isSplit {
+                        BookMemoSection(memoText: self.store.state.memoText, store: self.store)
+                    }
+                }
+                .detailPanePadding()
+            }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+                self.primaryWidth = width
+            }
+        } secondary: {
+            ScrollView {
+                BookMemoSection(memoText: self.store.state.memoText, store: self.store)
+                    .detailPanePadding()
+            }
+        }
+        .arrangementViewStyle(.split.axes(.horizontal))
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+            self.containerWidth = width
         }
     }
 }
