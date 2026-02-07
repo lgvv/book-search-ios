@@ -126,5 +126,6 @@ private struct BookFavoriteButton: View {
         .tint(DSColor.favorite)
         .accessibilityLabel("즐겨찾기")
         .accessibilityValue(self.isFavorite ? "설정됨" : "해제됨")
+        .accessibilityIdentifier("detail.favorite")
     }
 }
