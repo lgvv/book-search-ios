@@ -7,89 +7,99 @@ import ImageUI
 struct BookDetailView: View {
     let store: BookDetailStore
 
-    private let bookInfo: String
-
-    init(store: BookDetailStore) {
-        self.store = store
-        self.bookInfo = Self.makeBookInfo(store.state.book)
+    var body: some View {
+        self.content
+            .background(DSColor.bg)
+            .navigationTitle("도서 상세")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    BookFavoriteButton(isFavorite: self.store.state.isFavorite, store: self.store)
+                }
+            }
+            .onAppear {
+                self.store.send(.start)
+            }
     }
 
-    private static let coverSize = CGSize(width: 180, height: 260)
-
-    var body: some View {
+    private var content: some View {
         ScrollView {
             VStack(spacing: DSSpacing.l) {
-                self.cover
-                self.titleSection
-                self.memoSection
+                BookCover(url: self.store.state.book.coverImageURL)
+                BookTitleSection(book: self.store.state.book)
+                BookMemoSection(memoText: self.store.state.memoText, store: self.store)
             }
-            .padding(.vertical, DSSpacing.xl)
+            .detailPanePadding()
+        }
+    }
+}
+
+private extension View {
+    func detailPanePadding() -> some View {
+        self.padding(.vertical, DSSpacing.xl)
             .padding(.horizontal, DSSpacing.l)
-            .frame(maxWidth: 672)
-            .frame(maxWidth: .infinity)
-        }
-        .background(DSColor.bg)
-        .navigationTitle("도서 상세")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                self.favoriteButton
-            }
-        }
-        .onAppear {
-            self.store.send(.start)
-        }
+            .dsReadableWidth()
     }
+}
 
-    private var cover: some View {
-        DSAsyncImage(
-            url: self.store.state.book.coverImageURL,
-            targetSize: Self.coverSize,
-            contentMode: .fit
-        )
-            .frame(width: Self.coverSize.width, height: Self.coverSize.height)
+private struct BookCover: View {
+    static let size = CGSize(width: 180, height: 260)
+
+    let url: URL?
+
+    var body: some View {
+        DSAsyncImage(url: self.url, targetSize: Self.size, contentMode: .fit)
+            .frame(width: Self.size.width, height: Self.size.height)
             .background(DSColor.bgLayer)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: DSRadius.m))
     }
+}
 
-    private var titleSection: some View {
+private struct BookTitleSection: View {
+    let book: Book
+
+    var body: some View {
         VStack(spacing: DSSpacing.l) {
-            Text(self.store.state.book.title)
+            Text(self.book.title)
                 .dsFont(.largeTitle)
                 .foregroundStyle(DSColor.fg)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
 
             Text(self.bookInfo)
-                .font(.subheadline)
+                .dsFont(.subheadline)
                 .foregroundStyle(DSColor.fgSubtle)
                 .multilineTextAlignment(.center)
                 .textSelection(.enabled)
         }
     }
 
-    private static func makeBookInfo(_ book: Book) -> String {
+    private var bookInfo: String {
         [
-            book.author.map { "저자  \($0)" },
-            book.publisher.map { "출판사  \($0)" },
-            book.publishedAt.map { "출간예정  \($0)" },
-            "ISBN  \(book.isbn)"
+            self.book.author.map { "저자  \($0)" },
+            self.book.publisher.map { "출판사  \($0)" },
+            self.book.publishedAt.map { "출간예정  \($0)" },
+            "ISBN  \(self.book.isbn)"
         ]
         .compactMap { $0 }
         .joined(separator: "\n")
     }
+}
 
-    private var memoSection: some View {
-        let memoText = self.store.state.memoText
-        let hasMemo = !memoText.isEmpty
+private struct BookMemoSection: View {
+    let memoText: String
+    let store: BookDetailStore
 
-        return VStack(alignment: .leading, spacing: DSSpacing.s) {
+    var body: some View {
+        let hasMemo = !self.memoText.isEmpty
+
+        VStack(alignment: .leading, spacing: DSSpacing.s) {
             Text("메모")
                 .dsFont(.heading)
                 .foregroundStyle(DSColor.fg)
                 .accessibilityAddTraits(.isHeader)
 
-            Text(hasMemo ? memoText : "작성된 메모가 없습니다")
+            Text(hasMemo ? self.memoText : "작성된 메모가 없습니다")
                 .dsFont(.body)
                 .foregroundStyle(hasMemo ? DSColor.fg : DSColor.fgSubtle)
                 .textSelection(.enabled)
@@ -101,17 +111,20 @@ struct BookDetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+}
 
-    private var favoriteButton: some View {
-        let isFavorite = self.store.state.isFavorite
+private struct BookFavoriteButton: View {
+    let isFavorite: Bool
+    let store: BookDetailStore
 
-        return Button {
+    var body: some View {
+        Button {
             self.store.send(.toggleFavorite)
         } label: {
-            Image(systemName: isFavorite ? "heart.fill" : "heart")
+            Image(systemName: self.isFavorite ? "heart.fill" : "heart")
         }
         .tint(DSColor.favorite)
         .accessibilityLabel("즐겨찾기")
-        .accessibilityValue(isFavorite ? "설정됨" : "해제됨")
+        .accessibilityValue(self.isFavorite ? "설정됨" : "해제됨")
     }
 }
