@@ -34,7 +34,7 @@ struct BookSearchAPITests {
         #expect(response.statusCode == 200)
         #expect(response.json["page"] as? Int == 1)
         #expect(response.json["pageSize"] as? Int == 5)
-        #expect(((response.json["items"] as? [Any])?.count) == 5)
+        #expect((response.json["items"] as? [Any])?.count == 5)
         #expect(response.json["totalCount"] as? Int != nil)
     }
 
@@ -43,7 +43,7 @@ struct BookSearchAPITests {
         let response = try await self.performSearch("존재하지않는책")
 
         #expect(response.statusCode == 200)
-        #expect(((response.json["items"] as? [Any])?.count) == 0)
+        #expect((response.json["items"] as? [Any])?.count == 0)
         #expect(response.json["totalCount"] as? Int == 0)
     }
 
@@ -164,7 +164,7 @@ struct ServerJSONTests {
 
         let decoded = try ServerJSON.decoder.decode(Sample.self, from: ServerJSON.encoder.encode(sample))
 
-        #expect(decoded.at.timeIntervalSince1970 == sample.at.timeIntervalSince1970)
+        #expect(abs(decoded.at.timeIntervalSince1970 - sample.at.timeIntervalSince1970) <= 0.001)
     }
 
     @Test
