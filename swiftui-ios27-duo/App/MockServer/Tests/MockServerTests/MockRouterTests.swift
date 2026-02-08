@@ -1,11 +1,16 @@
 import Foundation
 import Testing
 
+import DiagnosticsInterface
 import TestSupport
 
 @testable import MockServer
 
 struct MockRouterTests {
+
+    init() {
+        Log.bootstrapForTesting()
+    }
 
     private func makeSUT(
         routes: [MockRoute],

@@ -10,6 +10,7 @@ let package = Package(
         .library(name: "MockServer", targets: ["MockServer"])
     ],
     dependencies: [
+        .package(path: "../../Shared/Diagnostics"),
         .package(path: "../../Shared/Persistence"),
         .package(path: "../../Shared/SharedFoundation"),
         .package(path: "../../Shared/TestSupport"),
@@ -18,6 +19,7 @@ let package = Package(
         .target(
             name: "MockServer",
             dependencies: [
+                .product(name: "DiagnosticsInterface", package: "Diagnostics"),
                 .product(name: "PersistenceInterface", package: "Persistence"),
                 .product(name: "SharedFoundation", package: "SharedFoundation")
             ],
@@ -27,6 +29,7 @@ let package = Package(
             name: "MockServerTests",
             dependencies: [
                 "MockServer",
+                .product(name: "DiagnosticsInterface", package: "Diagnostics"),
                 .product(name: "Persistence", package: "Persistence"),
                 .product(name: "PersistenceInterface", package: "Persistence"),
                 .product(name: "TestSupport", package: "TestSupport")

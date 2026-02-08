@@ -1,6 +1,18 @@
 import Foundation
 
+import DiagnosticsInterface
+
 @testable import MockServer
+
+struct SilentLogSink: LogSink {
+    func write(_ record: LogRecord) {}
+}
+
+extension Log {
+    static func bootstrapForTesting() {
+        Self.bootstrap(sinks: [SilentLogSink()])
+    }
+}
 
 extension MockRequest {
     static func make(

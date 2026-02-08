@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 
+import DiagnosticsInterface
 import TestSupport
 
 @testable import MockServer
@@ -10,6 +11,7 @@ struct BookSearchAPITests {
     private var sut: MockRouter!
 
     init() {
+        Log.bootstrapForTesting()
         self.sut = MockRouter(
             collections: [BookSearchHandler(catalog: BookCatalog())],
             middlewares: []
@@ -185,6 +187,10 @@ struct ServerJSONTests {
 }
 
 struct FaultInjectionMiddlewareTests {
+
+    init() {
+        Log.bootstrapForTesting()
+    }
 
     private func makeSUT(profile: MockFaultProfile) -> MockRouter {
         MockRouter(

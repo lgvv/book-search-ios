@@ -34,6 +34,7 @@ public enum MockServer {
                 FavoriteHandler(store: favoriteStore),
             ],
             middlewares: [
+                RequestLoggingMiddleware(),
                 LatencyMiddleware(nanoseconds: configuration.latencyNanoseconds),
                 FaultInjectionMiddleware(profile: configuration.faultProfile),
             ]
