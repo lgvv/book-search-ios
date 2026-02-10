@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 import DomainModels
 import MemoFeatureInterface
@@ -7,9 +6,9 @@ import MemoFeatureInterface
 public struct MemoSceneBuilder: MemoSceneBuildable {
     public init() {}
 
-    public func makeScene(onDelegate: @escaping (MemoDelegateAction) -> Void) -> UIViewController {
+    public func makeScene(onDelegate: @escaping (MemoDelegateAction) -> Void) -> some View {
         let store = MemoStore()
         store.onDelegate = onDelegate
-        return UIHostingController(rootView: MemoListView(store: store))
+        return MemoListView(store: store)
     }
 }

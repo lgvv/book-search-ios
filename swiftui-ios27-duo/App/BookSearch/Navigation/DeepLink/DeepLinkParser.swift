@@ -15,10 +15,10 @@ struct DeepLinkParser: Sendable {
         ])
     }
 
-    func parse(_ url: URL) -> (any Route)? {
+    func parse(_ url: URL) -> DeepLink? {
         for parser in self.parsers {
-            if let route = parser.parse(url) {
-                return route
+            if let link = parser.parse(url) {
+                return link
             }
         }
         return nil

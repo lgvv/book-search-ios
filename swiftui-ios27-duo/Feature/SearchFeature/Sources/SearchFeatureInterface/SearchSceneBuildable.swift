@@ -1,4 +1,4 @@
-import UIKit
+import SwiftUI
 
 import DomainModels
 
@@ -8,5 +8,7 @@ public enum SearchDelegateAction: Sendable, Equatable {
 
 @MainActor
 public protocol SearchSceneBuildable {
-    func makeScene(onDelegate: @escaping (SearchDelegateAction) -> Void) -> UIViewController
+    associatedtype Scene: View
+
+    func makeScene(onDelegate: @escaping (SearchDelegateAction) -> Void) -> Scene
 }

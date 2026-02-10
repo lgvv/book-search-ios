@@ -1,7 +1,7 @@
 import Foundation
 
 protocol DeepLinkParsing: Sendable {
-    func parse(_ url: URL) -> (any Route)?
+    func parse(_ url: URL) -> DeepLink?
 }
 
 extension URL {

@@ -1,31 +1,32 @@
 import Foundation
 
-import BookCore
-import BookData
+import StorageCatalog
 import BookDetailFeature
-import DependencyResolver
-import FavoriteCore
+import BookData
+import BookCore
 import FavoriteData
+import FavoriteCore
+import DependencyResolver
+import DomainModels
 import FavoriteFeature
 import ImageLoader
 import ImageLoaderContainer
-import MemoCore
 import MemoData
+import MemoCore
 import MemoFeature
 import MockServer
 import Networks
 import NetworksInterface
 import Persistence
 import PersistenceInterface
-import RecentSearchCore
 import RecentSearchData
-import RecentlyViewedCore
+import RecentSearchCore
 import RecentlyViewedData
+import RecentlyViewedCore
 import RecentlyViewedFeature
 import RemoteConfig
 import RemoteConfigInterface
 import SearchFeature
-import StorageCatalog
 
 @MainActor
 final class ApplicationContainer {
@@ -38,6 +39,8 @@ final class ApplicationContainer {
 
     private let client: UserDefaultsClient
 
+    let connectivity: ConnectivityClient
+
     let favoriteClient: FavoriteClient
     private let memoClient: MemoClient
     private let recentlyViewedClient: RecentlyViewedClient
@@ -45,6 +48,8 @@ final class ApplicationContainer {
     private var didStart = false
 
     init() {
+        let storeFactory: SwiftDataStoreFactory = .live
+
         let client = UserDefaultsClient.live(suiteName: AppEnvironment.storageSuiteName)
         self.client = client
 
@@ -58,36 +63,33 @@ final class ApplicationContainer {
             diskClient: .caches(directoryName: AppEnvironment.imageCacheDirectoryName)
         )
 
-        let mockSession = MockServer.install(
-            .init(
-                storeFactory: .live,
-                faultProfile: MockFaultProfile(
-                    failureRate: config.value(Configs.mockWriteFailureRate)
-                )
+        let serverConfiguration = MockServer.Configuration(
+            storeFactory: storeFactory,
+            faultProfile: MockFaultProfile(
+                failureRate: config.value(Configs.mockWriteFailureRate)
             )
         )
+        let mockSession = MockServer.install(serverConfiguration)
         let httpClient = HTTPClient.live.replacingTransport(URLSessionTransport(urlSession: mockSession))
 
-        var values = ResolverValues()
-        values[RecentSearchClientKey.self] = .liveValue(repository: makeRecentSearchRepository(client: client))
+        let connectivity = ConnectivityClient.live()
+        self.connectivity = connectivity
 
         let favoriteClient = FavoriteClient.liveValue(
             repository: makeFavoriteRepository(httpClient: httpClient, baseURL: MockServer.baseURL)
         )
-        let memoClient = MemoClient.liveValue(repository: makeMemoRepository(storeFactory: .live))
+        let memoClient = MemoClient.liveValue(repository: makeMemoRepository(storeFactory: storeFactory))
         let recentlyViewedClient = RecentlyViewedClient.liveValue(
-            repository: makeRecentlyViewedRepository(storeFactory: .live)
+            repository: makeRecentlyViewedRepository(storeFactory: storeFactory)
         )
-        self.favoriteClient = favoriteClient
-        self.memoClient = memoClient
-        self.recentlyViewedClient = recentlyViewedClient
 
-        values[BookSearchClientKey.self] = .liveValue(
+        var values = ResolverValues()
+        values[BookSearchClientKey.self] = BookSearchClient.liveValue(
             repository: makeBookRepository(
                 httpClient: httpClient,
                 baseURL: MockServer.baseURL,
                 pageSize: config.value(Configs.searchPageSize),
-                connectivity: .live(),
+                connectivity: connectivity,
                 savedBooks: .saved(
                     recentlyViewed: recentlyViewedClient,
                     favorite: favoriteClient,
@@ -95,6 +97,11 @@ final class ApplicationContainer {
                 )
             )
         )
+        values[RecentSearchClientKey.self] = .liveValue(repository: makeRecentSearchRepository(client: client))
+
+        self.favoriteClient = favoriteClient
+        self.memoClient = memoClient
+        self.recentlyViewedClient = recentlyViewedClient
 
         values[FavoriteClientKey.self] = favoriteClient
         values[MemoClientKey.self] = memoClient

@@ -1,4 +1,4 @@
-import UIKit
+import SwiftUI
 
 import DomainModels
 
@@ -8,8 +8,10 @@ public enum MemoEditDelegateAction: Sendable, Equatable {
 
 @MainActor
 public protocol MemoEditSceneBuildable {
+    associatedtype Scene: View
+
     func makeScene(
         book: Book,
         onDelegate: @escaping (MemoEditDelegateAction) -> Void
-    ) -> UIViewController
+    ) -> Scene
 }

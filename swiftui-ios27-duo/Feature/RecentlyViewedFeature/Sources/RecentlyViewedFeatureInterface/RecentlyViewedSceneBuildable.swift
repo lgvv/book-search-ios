@@ -1,4 +1,4 @@
-import UIKit
+import SwiftUI
 
 import DomainModels
 
@@ -8,5 +8,7 @@ public enum RecentlyViewedDelegateAction: Sendable, Equatable {
 
 @MainActor
 public protocol RecentlyViewedSceneBuildable {
-    func makeScene(onDelegate: @escaping (RecentlyViewedDelegateAction) -> Void) -> UIViewController
+    associatedtype Scene: View
+
+    func makeScene(onDelegate: @escaping (RecentlyViewedDelegateAction) -> Void) -> Scene
 }

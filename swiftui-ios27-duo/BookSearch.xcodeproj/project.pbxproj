@@ -7,6 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B936771C6E3155623DC1E972 /* SharedFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 5F1195806424AB3620ED0CBD /* SharedFoundation */; };
+		E6A3961415DD50A8C8869C2D /* SearchFeatureInterface in Frameworks */ = {isa = PBXBuildFile; productRef = C8D2EEE99F09B12832A6376F /* SearchFeatureInterface */; };
+		0B2FFAD1A46D43EB37496811 /* RecentlyViewedFeatureInterface in Frameworks */ = {isa = PBXBuildFile; productRef = 5D9EC53D4ABCF824AB0228D1 /* RecentlyViewedFeatureInterface */; };
+		96CF3701E2AF0E7B639CBBC3 /* MemoFeatureInterface in Frameworks */ = {isa = PBXBuildFile; productRef = 09F36BFF7B3C2E0C3ABE2421 /* MemoFeatureInterface */; };
+		2F794B623C56273FAF648120 /* FavoriteFeatureInterface in Frameworks */ = {isa = PBXBuildFile; productRef = 1B67A6E83FF7B67411EEED02 /* FavoriteFeatureInterface */; };
+		F23A8E5DE7B2AE4FA0864249 /* DomainModels in Frameworks */ = {isa = PBXBuildFile; productRef = B4B2DC93CBD956D009960673 /* DomainModels */; };
+		3B66121F0E09CC5EBF877C97 /* DiagnosticsInterface in Frameworks */ = {isa = PBXBuildFile; productRef = 482F0B9AE87C60CC27CAABD8 /* DiagnosticsInterface */; };
+		A4D875D58AB6CDD1463BF316 /* Diagnostics in Frameworks */ = {isa = PBXBuildFile; productRef = 9D66470DAB9E7D783B086021 /* Diagnostics */; };
+		F60EC56AFC02715C43D67700 /* CommonUI in Frameworks */ = {isa = PBXBuildFile; productRef = DC0BE2EE60690F06448C5FE3 /* CommonUI */; };
+		8A178EA8B972BDE656A48B90 /* BookUI in Frameworks */ = {isa = PBXBuildFile; productRef = 337D08558155710837FD67DC /* BookUI */; };
+		FA228230A79055819D7AAA41 /* BookDetailFeatureInterface in Frameworks */ = {isa = PBXBuildFile; productRef = 6C420B45652863A8E54D50FF /* BookDetailFeatureInterface */; };
 		0E7D7D436BDCB65828866D62 /* TestSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 130D19949800ABE29593C370 /* TestSupport */; };
 		74D8DDD2EFEBDB6054EC5EC9 /* DependencyResolver in Frameworks */ = {isa = PBXBuildFile; productRef = 4679B7F6813E6ED382B8BCD1 /* DependencyResolver */; };
 		A4662494E0281152A3276C48 /* DomainModels in Frameworks */ = {isa = PBXBuildFile; productRef = 82DD411D75E83ACB597220B4 /* DomainModels */; };
@@ -120,6 +131,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B936771C6E3155623DC1E972 /* SharedFoundation in Frameworks */,
+				E6A3961415DD50A8C8869C2D /* SearchFeatureInterface in Frameworks */,
+				0B2FFAD1A46D43EB37496811 /* RecentlyViewedFeatureInterface in Frameworks */,
+				96CF3701E2AF0E7B639CBBC3 /* MemoFeatureInterface in Frameworks */,
+				2F794B623C56273FAF648120 /* FavoriteFeatureInterface in Frameworks */,
+				F23A8E5DE7B2AE4FA0864249 /* DomainModels in Frameworks */,
+				3B66121F0E09CC5EBF877C97 /* DiagnosticsInterface in Frameworks */,
+				A4D875D58AB6CDD1463BF316 /* Diagnostics in Frameworks */,
+				F60EC56AFC02715C43D67700 /* CommonUI in Frameworks */,
+				8A178EA8B972BDE656A48B90 /* BookUI in Frameworks */,
+				FA228230A79055819D7AAA41 /* BookDetailFeatureInterface in Frameworks */,
 				F975CEC0863149E0991F7035 /* DesignSystem in Frameworks */,
 				D4B6E96E1052431C80470242 /* DependencyResolver in Frameworks */,
 				6291045FAFB6403EA1F2C5F6 /* Networks in Frameworks */,
@@ -202,6 +224,50 @@
 
 
 /* Begin XCSwiftPackageProductDependency section */
+		5F1195806424AB3620ED0CBD /* SharedFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SharedFoundation;
+		};
+		C8D2EEE99F09B12832A6376F /* SearchFeatureInterface */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SearchFeatureInterface;
+		};
+		5D9EC53D4ABCF824AB0228D1 /* RecentlyViewedFeatureInterface */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RecentlyViewedFeatureInterface;
+		};
+		09F36BFF7B3C2E0C3ABE2421 /* MemoFeatureInterface */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MemoFeatureInterface;
+		};
+		1B67A6E83FF7B67411EEED02 /* FavoriteFeatureInterface */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FavoriteFeatureInterface;
+		};
+		B4B2DC93CBD956D009960673 /* DomainModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DomainModels;
+		};
+		482F0B9AE87C60CC27CAABD8 /* DiagnosticsInterface */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DiagnosticsInterface;
+		};
+		9D66470DAB9E7D783B086021 /* Diagnostics */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Diagnostics;
+		};
+		DC0BE2EE60690F06448C5FE3 /* CommonUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CommonUI;
+		};
+		337D08558155710837FD67DC /* BookUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BookUI;
+		};
+		6C420B45652863A8E54D50FF /* BookDetailFeatureInterface */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BookDetailFeatureInterface;
+		};
 		130D19949800ABE29593C370 /* TestSupport */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = TestSupport;
@@ -362,6 +428,17 @@
 			);
 			name = BookSearch;
 			packageProductDependencies = (
+				5F1195806424AB3620ED0CBD /* SharedFoundation */,
+				C8D2EEE99F09B12832A6376F /* SearchFeatureInterface */,
+				5D9EC53D4ABCF824AB0228D1 /* RecentlyViewedFeatureInterface */,
+				09F36BFF7B3C2E0C3ABE2421 /* MemoFeatureInterface */,
+				1B67A6E83FF7B67411EEED02 /* FavoriteFeatureInterface */,
+				B4B2DC93CBD956D009960673 /* DomainModels */,
+				482F0B9AE87C60CC27CAABD8 /* DiagnosticsInterface */,
+				9D66470DAB9E7D783B086021 /* Diagnostics */,
+				DC0BE2EE60690F06448C5FE3 /* CommonUI */,
+				337D08558155710837FD67DC /* BookUI */,
+				6C420B45652863A8E54D50FF /* BookDetailFeatureInterface */,
 				778CCA573F494FB7A7C7CF64 /* StorageCatalog */,
 				5D6C0155C6BA4ADEBD1B09ED /* RemoteConfig */,
 				AAE21B7316E54DC9B8245001 /* RemoteConfigInterface */,

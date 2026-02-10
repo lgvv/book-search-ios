@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 import DomainModels
 import RecentlyViewedFeatureInterface
@@ -9,9 +8,9 @@ public struct RecentlyViewedSceneBuilder: RecentlyViewedSceneBuildable {
 
     public func makeScene(
         onDelegate: @escaping (RecentlyViewedDelegateAction) -> Void
-    ) -> UIViewController {
+    ) -> some View {
         let store = RecentlyViewedStore()
         store.onDelegate = onDelegate
-        return UIHostingController(rootView: RecentlyViewedView(store: store))
+        return RecentlyViewedView(store: store)
     }
 }

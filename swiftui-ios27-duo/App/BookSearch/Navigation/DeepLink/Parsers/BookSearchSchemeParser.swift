@@ -1,15 +1,15 @@
 import Foundation
 
 struct BookSearchSchemeParser: DeepLinkParsing {
-    func parse(_ url: URL) -> (any Route)? {
+    func parse(_ url: URL) -> DeepLink? {
         guard url.scheme?.lowercased() == "booksearch" else { return nil }
 
         switch url.host?.lowercased() {
         case "book":
             guard let isbn = url.deepLinkPathISBN ?? url.deepLinkQueryISBN else { return nil }
-            return BookDetailByISBNRoute(isbn: isbn)
+            return .book(isbn: isbn)
         case "memo":
-            return MemoListRoute()
+            return .memoList
         default:
             return nil
         }

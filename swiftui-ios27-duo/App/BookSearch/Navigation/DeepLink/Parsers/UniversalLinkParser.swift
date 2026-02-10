@@ -7,7 +7,7 @@ struct UniversalLinkParser: DeepLinkParsing {
         self.allowedHosts = allowedHosts
     }
 
-    func parse(_ url: URL) -> (any Route)? {
+    func parse(_ url: URL) -> DeepLink? {
         guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else {
             return nil
         }
@@ -15,6 +15,6 @@ struct UniversalLinkParser: DeepLinkParsing {
             return nil
         }
         guard let isbn = url.deepLinkPathISBN else { return nil }
-        return BookDetailByISBNRoute(isbn: isbn)
+        return .book(isbn: isbn)
     }
 }

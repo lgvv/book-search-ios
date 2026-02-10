@@ -1,4 +1,4 @@
-import UIKit
+import SwiftUI
 
 import DomainModels
 
@@ -8,5 +8,7 @@ public enum FavoriteDelegateAction: Sendable, Equatable {
 
 @MainActor
 public protocol FavoriteSceneBuildable {
-    func makeScene(onDelegate: @escaping (FavoriteDelegateAction) -> Void) -> UIViewController
+    associatedtype Scene: View
+
+    func makeScene(onDelegate: @escaping (FavoriteDelegateAction) -> Void) -> Scene
 }

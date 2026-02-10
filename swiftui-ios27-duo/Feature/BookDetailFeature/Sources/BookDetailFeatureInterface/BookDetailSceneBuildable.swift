@@ -1,4 +1,4 @@
-import UIKit
+import SwiftUI
 
 import DomainModels
 
@@ -8,8 +8,10 @@ public enum BookDetailDelegateAction: Sendable, Equatable {
 
 @MainActor
 public protocol BookDetailSceneBuildable {
+    associatedtype Scene: View
+
     func makeScene(
         _ payload: BookDetailPayload,
         onDelegate: @escaping (BookDetailDelegateAction) -> Void
-    ) -> UIViewController
+    ) -> Scene
 }

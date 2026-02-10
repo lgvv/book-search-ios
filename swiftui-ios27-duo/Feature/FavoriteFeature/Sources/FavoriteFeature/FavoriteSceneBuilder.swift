@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 import DomainModels
 import FavoriteFeatureInterface
@@ -7,9 +6,9 @@ import FavoriteFeatureInterface
 public struct FavoriteSceneBuilder: FavoriteSceneBuildable {
     public init() {}
 
-    public func makeScene(onDelegate: @escaping (FavoriteDelegateAction) -> Void) -> UIViewController {
+    public func makeScene(onDelegate: @escaping (FavoriteDelegateAction) -> Void) -> some View {
         let store = FavoriteStore()
         store.onDelegate = onDelegate
-        return UIHostingController(rootView: FavoriteView(store: store))
+        return FavoriteView(store: store)
     }
 }

@@ -1,36 +1,36 @@
-import UIKit
+import SwiftUI
 
 import BookDetailFeatureInterface
 import DomainModels
 
 @MainActor
 struct SceneFactory {
-    var makeSearchScene: (_ onSelectBook: @escaping (Book) -> Void) -> UIViewController
-    var makeFavoriteScene: (_ onSelectBook: @escaping (Book) -> Void) -> UIViewController
-    var makeMemoScene: (_ onSelectBook: @escaping (Book) -> Void) -> UIViewController
-    var makeRecentlyViewedScene: (_ onSelectBook: @escaping (Book) -> Void) -> UIViewController
+    var makeSearchScene: (_ onSelectBook: @escaping (Book) -> Void) -> AnyView
+    var makeFavoriteScene: (_ onSelectBook: @escaping (Book) -> Void) -> AnyView
+    var makeMemoScene: (_ onSelectBook: @escaping (Book) -> Void) -> AnyView
+    var makeRecentlyViewedScene: (_ onSelectBook: @escaping (Book) -> Void) -> AnyView
     var makeBookDetailScene: (
         _ payload: BookDetailPayload,
         _ onRequestMemoEdit: @escaping (Book) -> Void
-    ) -> UIViewController
+    ) -> AnyView
     var makeMemoEditScene: (
         _ book: Book,
         _ onFinish: @escaping () -> Void
-    ) -> UIViewController
+    ) -> AnyView
 
     init(
-        makeSearchScene: @escaping (_ onSelectBook: @escaping (Book) -> Void) -> UIViewController,
-        makeFavoriteScene: @escaping (_ onSelectBook: @escaping (Book) -> Void) -> UIViewController,
-        makeMemoScene: @escaping (_ onSelectBook: @escaping (Book) -> Void) -> UIViewController,
-        makeRecentlyViewedScene: @escaping (_ onSelectBook: @escaping (Book) -> Void) -> UIViewController,
+        makeSearchScene: @escaping (_ onSelectBook: @escaping (Book) -> Void) -> AnyView,
+        makeFavoriteScene: @escaping (_ onSelectBook: @escaping (Book) -> Void) -> AnyView,
+        makeMemoScene: @escaping (_ onSelectBook: @escaping (Book) -> Void) -> AnyView,
+        makeRecentlyViewedScene: @escaping (_ onSelectBook: @escaping (Book) -> Void) -> AnyView,
         makeBookDetailScene: @escaping (
             _ payload: BookDetailPayload,
             _ onRequestMemoEdit: @escaping (Book) -> Void
-        ) -> UIViewController,
+        ) -> AnyView,
         makeMemoEditScene: @escaping (
             _ book: Book,
             _ onFinish: @escaping () -> Void
-        ) -> UIViewController
+        ) -> AnyView
     ) {
         self.makeSearchScene = makeSearchScene
         self.makeFavoriteScene = makeFavoriteScene
