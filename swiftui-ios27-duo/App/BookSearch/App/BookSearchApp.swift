@@ -39,5 +39,16 @@ struct BookSearchApp: App {
             .frame(minWidth: 320)
         }
         .windowResizability(.contentMinSize)
+
+        AssistiveAccess {
+            AssistiveAccessRootView(
+                model: self.model,
+                roots: self.roots,
+                scenes: self.scenes,
+                favoriteClient: self.container.favoriteClient,
+                connectivity: self.container.connectivity
+            )
+            .tint(DSColor.brand)
+        }
     }
 }
