@@ -48,9 +48,14 @@ final class ApplicationContainer {
     private var didStart = false
 
     init() {
-        let storeFactory: SwiftDataStoreFactory = .live
+        let isUITesting = AppEnvironment.isUITesting
+        let suiteName = isUITesting ? AppEnvironment.storageSuiteName + ".uitest" : AppEnvironment.storageSuiteName
+        if isUITesting {
+            UserDefaults(suiteName: suiteName)?.removePersistentDomain(forName: suiteName)
+        }
+        let storeFactory: SwiftDataStoreFactory = isUITesting ? .inMemory : .live
 
-        let client = UserDefaultsClient.live(suiteName: AppEnvironment.storageSuiteName)
+        let client = UserDefaultsClient.live(suiteName: suiteName)
         self.client = client
 
         let config = RemoteConfigClient.resolving(sources: [
@@ -63,14 +68,24 @@ final class ApplicationContainer {
             diskClient: .caches(directoryName: AppEnvironment.imageCacheDirectoryName)
         )
 
-        let serverConfiguration = MockServer.Configuration(
+        var serverConfiguration = MockServer.Configuration(
             storeFactory: storeFactory,
             faultProfile: MockFaultProfile(
                 failureRate: config.value(Configs.mockWriteFailureRate)
             )
         )
+        if isUITesting {
+            serverConfiguration.latencyNanoseconds = 0
+            serverConfiguration.faultProfile = AppEnvironment.uiTestingFailsWrites
+                ? MockFaultProfile(failureRate: 1)
+                : .disabled
+        }
         let mockSession = MockServer.install(serverConfiguration)
-        let httpClient = HTTPClient.live.replacingTransport(URLSessionTransport(urlSession: mockSession))
+        var transport: any HTTPTransport = URLSessionTransport(urlSession: mockSession)
+        if AppEnvironment.uiTestingBookLookupOffline {
+            transport = UITestingBookLookupOfflineTransport(base: transport)
+        }
+        let httpClient = HTTPClient.live.replacingTransport(transport)
 
         let connectivity = ConnectivityClient.live()
         self.connectivity = connectivity
@@ -146,5 +161,17 @@ extension SavedBookLookup {
             }
             return (try? await memo.memo(isbn))?.memo?.book
         }
+    }
+}
+
+private struct UITestingBookLookupOfflineTransport: HTTPTransport {
+    let base: any HTTPTransport
+
+    func send(request: HTTPRequest) async throws -> HTTPResponse {
+        let path = request.url.pathComponents
+        if request.method == .get, path.count == 4, path[1] == "v1", path[2] == "books" {
+            throw URLError(.notConnectedToInternet)
+        }
+        return try await self.base.send(request: request)
     }
 }
