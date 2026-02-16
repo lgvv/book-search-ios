@@ -112,6 +112,7 @@ final class ApplicationContainer {
                 )
             )
         )
+        .signposted(by: PerformanceSignposts.makeSignposter())
         values[RecentSearchClientKey.self] = .liveValue(repository: makeRecentSearchRepository(client: client))
 
         self.favoriteClient = favoriteClient
