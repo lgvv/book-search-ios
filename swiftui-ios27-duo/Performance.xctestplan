@@ -1,0 +1,37 @@
+{
+  "configurations": [
+    {
+      "id": "F71C1766-EB41-4514-B2F0-975D24CBCA88",
+      "name": "성능",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": false,
+    "mainThreadCheckerEnabled": false,
+    "targetForVariableExpansion": {
+      "containerPath": "container:BookSearch.xcodeproj",
+      "identifier": "B914BB00F25E420287F03825",
+      "name": "BookSearch"
+    }
+  },
+  "testTargets": [
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:BookSearch.xcodeproj",
+        "identifier": "0DC1B3FFE2395FB6B6C9915C",
+        "name": "BookSearchPerformanceTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Domain/BookDomain",
+        "identifier": "BookDomainPerformanceTests",
+        "name": "BookDomainPerformanceTests"
+      }
+    }
+  ],
+  "version": 1
+}

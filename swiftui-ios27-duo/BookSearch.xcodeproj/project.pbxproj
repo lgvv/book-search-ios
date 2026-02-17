@@ -70,12 +70,20 @@
 			remoteGlobalIDString = B914BB00F25E420287F03825;
 			remoteInfo = BookSearch;
 		};
+		8DC953ACB8646BE865E3DA8C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BF25935D51AB3A864F57B785 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B914BB00F25E420287F03825;
+			remoteInfo = BookSearch;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		FEFCA742705B3FC637E985D7 /* BookSearch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BookSearch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CD4FBEDF8C4358EFC037B5C3 /* BookSearchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BookSearchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0552C34EF6A8798C86ABFDB0 /* BookSearchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BookSearchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		80E57BBF33AD3352974EBAED /* BookSearchPerformanceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BookSearchPerformanceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -122,6 +130,11 @@
 		766DFFF54522B40B5D79CD44 /* BookSearchUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = App/BookSearchUITests;
+			sourceTree = "<group>";
+		};
+		A5E659C9C49B5D7953288A5B /* BookSearchPerformanceTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App/BookSearchPerformanceTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -194,6 +207,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A7BD89A8F3FCDEDDC0135CF2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -216,6 +236,7 @@
 				FEFCA742705B3FC637E985D7 /* BookSearch.app */,
 				CD4FBEDF8C4358EFC037B5C3 /* BookSearchTests.xctest */,
 				0552C34EF6A8798C86ABFDB0 /* BookSearchUITests.xctest */,
+				80E57BBF33AD3352974EBAED /* BookSearchPerformanceTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -523,6 +544,27 @@
 			productReference = 0552C34EF6A8798C86ABFDB0 /* BookSearchUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		0DC1B3FFE2395FB6B6C9915C /* BookSearchPerformanceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75283B2997BBA5371C34D48E /* Build configuration list for PBXNativeTarget "BookSearchPerformanceTests" */;
+			buildPhases = (
+				9E2E35B44931659854B49AE9 /* Sources */,
+				A7BD89A8F3FCDEDDC0135CF2 /* Frameworks */,
+				08681391CA499BA3070B938C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8318280DB496E09E79E3D1F3 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A5E659C9C49B5D7953288A5B /* BookSearchPerformanceTests */,
+			);
+			name = BookSearchPerformanceTests;
+			productName = BookSearchPerformanceTests;
+			productReference = 80E57BBF33AD3352974EBAED /* BookSearchPerformanceTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -544,6 +586,10 @@
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = B914BB00F25E420287F03825;
 					};
+					0DC1B3FFE2395FB6B6C9915C = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = B914BB00F25E420287F03825;
+					};
 				};
 			};
 			buildConfigurationList = 2ABE4153327A3D5D208D4D9F /* Build configuration list for PBXProject "BookSearch" */;
@@ -563,6 +609,7 @@
 				B914BB00F25E420287F03825 /* BookSearch */,
 				B101001139E4ECCC2E71214E /* BookSearchTests */,
 				F7E644CE8C08773BF39E9662 /* BookSearchUITests */,
+				0DC1B3FFE2395FB6B6C9915C /* BookSearchPerformanceTests */,
 			);
 		};
 /* End PBXProject section */
@@ -583,6 +630,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		BC22C36D8926298379D426AB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		08681391CA499BA3070B938C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -613,6 +667,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9E2E35B44931659854B49AE9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -625,6 +686,11 @@
 			isa = PBXTargetDependency;
 			target = B914BB00F25E420287F03825 /* BookSearch */;
 			targetProxy = AA2D7C46009C1EDE550EE1DE /* PBXContainerItemProxy */;
+		};
+		8318280DB496E09E79E3D1F3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B914BB00F25E420287F03825 /* BookSearch */;
+			targetProxy = 8DC953ACB8646BE865E3DA8C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -876,6 +942,178 @@
 			};
 			name = Release;
 		};
+		DF8B5FF7F2C25C2380A17C59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lgvv.booksearch.performancetests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BookSearch;
+			};
+			name = Debug;
+		};
+		2AFD9AAF11BC00D20D10F6F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lgvv.booksearch.performancetests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BookSearch;
+			};
+			name = Release;
+		};
+		F04E5567EC296E358839D91F /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "PERFORMANCE_TESTING $(inherited)";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		757CF396B279FD0023A085B7 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = App/Info.plist;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lgvv.booksearch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
+		C6A0B5FD36E14A5444AEB28F /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lgvv.booksearch.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BookSearch.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BookSearch";
+			};
+			name = Profile;
+		};
+		4755F19A51D282389FE3FC21 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lgvv.booksearch.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BookSearch;
+			};
+			name = Profile;
+		};
+		6FC818A5A54FF0C823613B55 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lgvv.booksearch.performancetests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BookSearch;
+			};
+			name = Profile;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -884,6 +1122,7 @@
 			buildConfigurations = (
 				591941C4EA481AF20AF5A42B /* Debug */,
 				A06B8F70B4F62FDD03A04D0D /* Release */,
+				F04E5567EC296E358839D91F /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -893,6 +1132,7 @@
 			buildConfigurations = (
 				3C5E8190389F2C7C4348F708 /* Debug */,
 				0E9805E6ADD42469FFDB82C7 /* Release */,
+				757CF396B279FD0023A085B7 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -902,6 +1142,7 @@
 			buildConfigurations = (
 				F0B4E5261C56832681C37EE0 /* Debug */,
 				D56868B9E9179FC8AFF4039B /* Release */,
+				C6A0B5FD36E14A5444AEB28F /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -911,6 +1152,17 @@
 			buildConfigurations = (
 				E4418224A532A51762E629AA /* Debug */,
 				66B59D4DF64D64ADEFB435C4 /* Release */,
+				4755F19A51D282389FE3FC21 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		75283B2997BBA5371C34D48E /* Build configuration list for PBXNativeTarget "BookSearchPerformanceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF8B5FF7F2C25C2380A17C59 /* Debug */,
+				2AFD9AAF11BC00D20D10F6F9 /* Release */,
+				6FC818A5A54FF0C823613B55 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
