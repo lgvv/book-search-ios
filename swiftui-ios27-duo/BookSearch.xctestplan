@@ -1,0 +1,175 @@
+{
+  "configurations": [
+    {
+      "id": "9E8F1849-7DF8-4A18-8FF8-AFAD74B08722",
+      "name": "기본",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": true,
+    "targetForVariableExpansion": {
+      "containerPath": "container:BookSearch.xcodeproj",
+      "identifier": "B914BB00F25E420287F03825",
+      "name": "BookSearch"
+    }
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:BookSearch.xcodeproj",
+        "identifier": "B101001139E4ECCC2E71214E",
+        "name": "BookSearchTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:BookSearch.xcodeproj",
+        "identifier": "F7E644CE8C08773BF39E9662",
+        "name": "BookSearchUITests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:App/MockServer",
+        "identifier": "MockServerTests",
+        "name": "MockServerTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Core/FeatureSupport",
+        "identifier": "FeatureSupportTests",
+        "name": "FeatureSupportTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Domain/BookDomain",
+        "identifier": "BookDomainTests",
+        "name": "BookDomainTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Domain/FavoriteDomain",
+        "identifier": "FavoriteDomainTests",
+        "name": "FavoriteDomainTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Domain/MemoDomain",
+        "identifier": "MemoDomainTests",
+        "name": "MemoDomainTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Domain/RecentSearchDomain",
+        "identifier": "RecentSearchDomainTests",
+        "name": "RecentSearchDomainTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Domain/RecentlyViewedDomain",
+        "identifier": "RecentlyViewedDomainTests",
+        "name": "RecentlyViewedDomainTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Feature/BookDetailFeature",
+        "identifier": "BookDetailFeatureTests",
+        "name": "BookDetailFeatureTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Feature/FavoriteFeature",
+        "identifier": "FavoriteFeatureTests",
+        "name": "FavoriteFeatureTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Feature/MemoFeature",
+        "identifier": "MemoFeatureTests",
+        "name": "MemoFeatureTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Feature/RecentlyViewedFeature",
+        "identifier": "RecentlyViewedFeatureTests",
+        "name": "RecentlyViewedFeatureTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Feature/SearchFeature",
+        "identifier": "SearchFeatureTests",
+        "name": "SearchFeatureTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Shared/DependencyResolver",
+        "identifier": "DependencyResolverTests",
+        "name": "DependencyResolverTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Shared/ImageLoader",
+        "identifier": "ImageLoaderTests",
+        "name": "ImageLoaderTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Shared/Networks",
+        "identifier": "NetworksTests",
+        "name": "NetworksTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Shared/Persistence",
+        "identifier": "PersistenceTests",
+        "name": "PersistenceTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Shared/RemoteConfig",
+        "identifier": "RemoteConfigTests",
+        "name": "RemoteConfigTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:Shared/SharedFoundation",
+        "identifier": "SharedFoundationTests",
+        "name": "SharedFoundationTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:UI/BookUI",
+        "identifier": "BookUITests",
+        "name": "BookUITests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:UI/DesignSystem",
+        "identifier": "DesignSystemTests",
+        "name": "DesignSystemTests"
+      }
+    }
+  ],
+  "version": 1
+}
