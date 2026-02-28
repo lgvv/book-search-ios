@@ -19,7 +19,7 @@ private struct ColorTokenRow: View {
     }
 }
 
-#Preview("색 — 시맨틱") {
+#Preview("시맨틱 색") {
     ScrollView {
         VStack(alignment: .leading, spacing: DSSpacing.s) {
             ColorTokenRow(name: "bg", token: DSColor.bg)
@@ -38,7 +38,7 @@ private struct ColorTokenRow: View {
     .background(DSColor.bg)
 }
 
-#Preview("색 — 팔레트") {
+#Preview("팔레트") {
     ScrollView {
         VStack(alignment: .leading, spacing: DSSpacing.s) {
             ColorTokenRow(name: "gray00", token: DSPalette.gray00)
@@ -80,13 +80,13 @@ private struct ColorTokenRow: View {
 
 #Preview("버튼") {
     VStack(spacing: DSSpacing.l) {
-        Button("brandSolid · large") {}
+        Button("brandSolid, large") {}
             .buttonStyle(.ds(.brandSolid))
-        Button("neutralWeak · large") {}
+        Button("neutralWeak, large") {}
             .buttonStyle(.ds(.neutralWeak))
-        Button("brandSolid · medium") {}
+        Button("brandSolid, medium") {}
             .buttonStyle(.ds(.brandSolid, size: .medium))
-        Button("neutralWeak · medium") {}
+        Button("neutralWeak, medium") {}
             .buttonStyle(.ds(.neutralWeak, size: .medium))
     }
     .padding(DSSpacing.l)
