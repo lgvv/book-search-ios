@@ -1,6 +1,6 @@
 import Foundation
 
-public final class AsyncValueRecorder<Output: Sendable>: Sendable {
+nonisolated public final class AsyncValueRecorder<Output: Sendable>: Sendable {
     public enum RecorderError: Error, CustomStringConvertible {
         case timedOut(expected: Int, received: Int)
 

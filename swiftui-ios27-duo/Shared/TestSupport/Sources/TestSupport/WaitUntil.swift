@@ -1,6 +1,6 @@
 import Foundation
 
-public func waitUntil(
+nonisolated public func waitUntil(
     _ condition: @escaping @Sendable () async -> Bool,
     timeout: TimeInterval = 2,
     pollInterval: TimeInterval = 0.005
@@ -15,7 +15,7 @@ public func waitUntil(
     return await condition()
 }
 
-public func stayFalse(
+nonisolated public func stayFalse(
     _ condition: @escaping @Sendable () async -> Bool,
     for duration: TimeInterval = 0.1,
     pollInterval: TimeInterval = 0.005

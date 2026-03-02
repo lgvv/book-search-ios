@@ -1,6 +1,6 @@
 import os
 
-public struct Locked<Value>: Sendable {
+nonisolated public struct Locked<Value>: Sendable {
     private let storage: OSAllocatedUnfairLock<Value>
 
     public init(_ value: Value) {
@@ -17,7 +17,7 @@ public struct Locked<Value>: Sendable {
     }
 }
 
-extension Locked where Value: AdditiveArithmetic {
+nonisolated extension Locked where Value: AdditiveArithmetic {
     public func increment(by amount: Value) {
         self.withValue { $0 += amount }
     }

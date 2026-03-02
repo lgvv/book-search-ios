@@ -1,6 +1,6 @@
 import Foundation
 
-public final class Gate: Sendable {
+nonisolated public final class Gate: Sendable {
     private struct State {
         var isOpen = false
         var arrivedCount = 0
