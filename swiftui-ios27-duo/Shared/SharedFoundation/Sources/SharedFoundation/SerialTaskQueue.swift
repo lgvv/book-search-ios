@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 
-public final class SerialTaskQueue: Sendable {
+nonisolated public final class SerialTaskQueue: Sendable {
     private let tail = Mutex<Task<Void, Never>?>(nil)
 
     public init() {}

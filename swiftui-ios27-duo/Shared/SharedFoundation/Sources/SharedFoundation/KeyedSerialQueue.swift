@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 
-public final class KeyedSerialQueue<Key: Hashable & Sendable>: Sendable {
+nonisolated public final class KeyedSerialQueue<Key: Hashable & Sendable>: Sendable {
     private let tails = Mutex([Key: Task<Void, Never>]())
 
     public init() {}

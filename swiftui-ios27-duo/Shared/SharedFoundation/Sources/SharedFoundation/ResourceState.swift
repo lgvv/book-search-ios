@@ -1,6 +1,6 @@
 import Foundation
 
-public enum ResourceState<Value: Sendable>: Sendable {
+nonisolated public enum ResourceState<Value: Sendable>: Sendable {
     case loading
     case loaded(Value, isStale: Bool = false)
     case failed
@@ -16,4 +16,4 @@ public enum ResourceState<Value: Sendable>: Sendable {
     }
 }
 
-extension ResourceState: Equatable where Value: Equatable {}
+nonisolated extension ResourceState: Equatable where Value: Equatable {}

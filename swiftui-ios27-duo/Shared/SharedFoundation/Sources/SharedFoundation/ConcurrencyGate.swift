@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 
-public final class ConcurrencyGate: Sendable {
+nonisolated public final class ConcurrencyGate: Sendable {
     private struct Waiter {
         let id: UUID
         let continuation: CheckedContinuation<Bool, Never>

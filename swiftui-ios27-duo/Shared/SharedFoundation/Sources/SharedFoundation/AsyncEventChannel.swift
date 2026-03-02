@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 
-public final class AsyncEventChannel<Value: Sendable>: Sendable {
+nonisolated public final class AsyncEventChannel<Value: Sendable>: Sendable {
     private let continuations = Mutex([UUID: AsyncStream<Value>.Continuation]())
 
     public init() {}

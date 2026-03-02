@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 
-public final class AsyncValueChannel<Value: Sendable>: Sendable {
+nonisolated public final class AsyncValueChannel<Value: Sendable>: Sendable {
     private struct State {
         var value: Value
         var continuations: [UUID: AsyncStream<Value>.Continuation] = [:]
