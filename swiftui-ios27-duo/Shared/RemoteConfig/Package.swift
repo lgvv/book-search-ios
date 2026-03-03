@@ -1,6 +1,11 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .swiftLanguageMode(.v6),
+    .defaultIsolation(MainActor.self),
+]
+
 let package = Package(
     name: "RemoteConfig",
     platforms: [
@@ -16,7 +21,7 @@ let package = Package(
     targets: [
         .target(
             name: "RemoteConfigInterface",
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .target(
             name: "RemoteConfig",
@@ -24,7 +29,7 @@ let package = Package(
                 "RemoteConfigInterface",
                 .product(name: "PersistenceInterface", package: "Persistence")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .testTarget(
             name: "RemoteConfigTests",

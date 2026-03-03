@@ -1,6 +1,6 @@
 import Foundation
 
-public struct ConfigKey<Value: ConfigValue>: Sendable {
+nonisolated public struct ConfigKey<Value: ConfigValue>: Sendable {
     public let key: String
     public let defaultValue: Value
 

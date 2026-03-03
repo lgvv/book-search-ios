@@ -3,7 +3,7 @@ import Foundation
 import PersistenceInterface
 import RemoteConfigInterface
 
-public struct SnapshotSource: ConfigSource {
+nonisolated public struct SnapshotSource: ConfigSource {
     private let values: [String: String]
 
     public init(client: UserDefaultsClient, key: StorageKey<[String: String]>) {

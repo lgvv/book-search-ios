@@ -3,7 +3,7 @@ import Foundation
 import PersistenceInterface
 import RemoteConfigInterface
 
-public struct LocalOverrideSource: ConfigSource {
+nonisolated public struct LocalOverrideSource: ConfigSource {
     private let client: UserDefaultsClient
     private let namespace: String
 

@@ -2,7 +2,7 @@ import Foundation
 
 import RemoteConfigInterface
 
-extension RemoteConfigClient {
+nonisolated extension RemoteConfigClient {
     public static func resolving(sources: [any ConfigSource]) -> RemoteConfigClient {
         RemoteConfigClient(
             rawValues: { key in
