@@ -5,7 +5,7 @@ import OSLog
 import DiagnosticsInterface
 import SharedFoundation
 
-public struct OSLogSink: LogSink {
+nonisolated public struct OSLogSink: LogSink {
     private let subsystem: String
     private let loggers = LoggerCache()
 
@@ -43,7 +43,7 @@ public struct OSLogSink: LogSink {
     }
 }
 
-private struct LoggerCache: Sendable {
+nonisolated private struct LoggerCache: Sendable {
     private let loggers = OSAllocatedUnfairLock(initialState: [String: Logger]())
 
     func logger(subsystem: String, category: String) -> Logger {

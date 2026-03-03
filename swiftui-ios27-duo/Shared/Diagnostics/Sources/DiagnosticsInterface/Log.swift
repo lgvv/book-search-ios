@@ -3,7 +3,7 @@ import os
 
 import SharedFoundation
 
-public enum Log {
+nonisolated public enum Log {
     private static let sinks = OSAllocatedUnfairLock<[any LogSink]>(initialState: [])
 
     public static func bootstrap(sinks: [any LogSink]) {
@@ -15,7 +15,7 @@ public enum Log {
     }
 }
 
-public struct LogChannel: Sendable {
+nonisolated public struct LogChannel: Sendable {
     private let category: LogCategory
     private let sinks: OSAllocatedUnfairLock<[any LogSink]>
 

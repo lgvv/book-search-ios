@@ -1,12 +1,12 @@
 import Foundation
 
-public enum LogPrivacy: Sendable {
+nonisolated public enum LogPrivacy: Sendable {
     case `public`
 
     case `private`
 }
 
-public struct LogMessage: Sendable, ExpressibleByStringInterpolation {
+nonisolated public struct LogMessage: Sendable, ExpressibleByStringInterpolation {
     public struct Segment: Sendable {
         public let text: String
         public let privacy: LogPrivacy

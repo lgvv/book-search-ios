@@ -1,6 +1,6 @@
 import Foundation
 
-public enum LogLevel: Sendable, Comparable, CaseIterable {
+nonisolated public enum LogLevel: Sendable, Comparable, CaseIterable {
     case debug
     case info
     case notice
@@ -9,7 +9,7 @@ public enum LogLevel: Sendable, Comparable, CaseIterable {
     case fault
 }
 
-public struct LogCategory: Sendable, Hashable {
+nonisolated public struct LogCategory: Sendable, Hashable {
     public let name: String
 
     public init(_ name: String) {
@@ -17,7 +17,7 @@ public struct LogCategory: Sendable, Hashable {
     }
 }
 
-public struct LogRecord: Sendable {
+nonisolated public struct LogRecord: Sendable {
     public let level: LogLevel
     public let category: LogCategory
     public let message: LogMessage
@@ -37,6 +37,6 @@ public struct LogRecord: Sendable {
     }
 }
 
-public protocol LogSink: Sendable {
+nonisolated public protocol LogSink: Sendable {
     func write(_ record: LogRecord)
 }
