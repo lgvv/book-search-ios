@@ -3,13 +3,13 @@ import Synchronization
 
 import SharedFoundation
 
-public protocol ResolverKey<Value>: Sendable {
+nonisolated public protocol ResolverKey<Value>: Sendable {
     associatedtype Value: Sendable
 
     static var testValue: Value { get }
 }
 
-public struct ResolverValues: Sendable {
+nonisolated public struct ResolverValues: Sendable {
     var storage: [ObjectIdentifier: any Sendable] = [:]
 
     public init() {}
@@ -20,13 +20,13 @@ public struct ResolverValues: Sendable {
     }
 }
 
-public enum ResolverBase: Sendable {
+nonisolated public enum ResolverBase: Sendable {
     case test
 
     case inheritingCurrent
 }
 
-public enum Resolver {
+nonisolated public enum Resolver {
     struct Override: Sendable {
         var values: ResolverValues
         var allowsTestFallback: Bool
@@ -74,7 +74,7 @@ public enum Resolver {
 }
 
 @propertyWrapper
-public struct Resolved<Value: Sendable>: Sendable {
+nonisolated public struct Resolved<Value: Sendable>: Sendable {
     public let wrappedValue: Value
 
     public init<K: ResolverKey>(_ key: K.Type) where K.Value == Value {
@@ -82,7 +82,7 @@ public struct Resolved<Value: Sendable>: Sendable {
     }
 }
 
-public func withResolver<R>(
+nonisolated public func withResolver<R>(
     from base: ResolverBase = .test,
     _ mutate: (inout ResolverValues) -> Void,
     operation: () throws -> R
@@ -92,7 +92,7 @@ public func withResolver<R>(
     return try Resolver.$override.withValue(override, operation: operation)
 }
 
-public func withResolver<R>(
+nonisolated public func withResolver<R>(
     from base: ResolverBase = .test,
     _ mutate: (inout ResolverValues) -> Void,
     operation: () async throws -> R

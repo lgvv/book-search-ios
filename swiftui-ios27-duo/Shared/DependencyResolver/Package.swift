@@ -1,6 +1,11 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .swiftLanguageMode(.v6),
+    .defaultIsolation(MainActor.self),
+]
+
 let package = Package(
     name: "DependencyResolver",
     platforms: [
@@ -18,7 +23,7 @@ let package = Package(
             dependencies: [
                 .product(name: "SharedFoundation", package: "SharedFoundation")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .testTarget(
             name: "DependencyResolverTests",
