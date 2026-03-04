@@ -1,6 +1,6 @@
 import Foundation
 
-public struct JSONResponseDecoder: ResponseDecoder {
+nonisolated public struct JSONResponseDecoder: ResponseDecoder {
     private let decoder: JSONDecoder
 
     public init(decoder: JSONDecoder = JSONDecoder()) {

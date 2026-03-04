@@ -1,6 +1,6 @@
 import Foundation
 
-public struct DataResponseDecoder: ResponseDecoder {
+nonisolated public struct DataResponseDecoder: ResponseDecoder {
     public init() {}
 
     public func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {

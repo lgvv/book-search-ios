@@ -4,7 +4,7 @@ import Synchronization
 
 import NetworksInterface
 
-extension ConnectivityClient {
+nonisolated extension ConnectivityClient {
     public static func live() -> Self {
         let broadcaster = ConnectivityBroadcaster()
         let monitor = NWPathMonitor()
@@ -21,7 +21,7 @@ extension ConnectivityClient {
     }
 }
 
-extension Connectivity {
+nonisolated extension Connectivity {
     init(_ status: NWPath.Status) {
         switch status {
         case .satisfied: self = .online
@@ -32,7 +32,7 @@ extension Connectivity {
     }
 }
 
-final class ConnectivityBroadcaster: Sendable {
+nonisolated final class ConnectivityBroadcaster: Sendable {
     private struct State {
         var current: Connectivity = .unknown
         var continuations: [UUID: AsyncStream<Connectivity>.Continuation] = [:]

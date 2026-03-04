@@ -1,6 +1,6 @@
 import Foundation
 
-public struct HTTPRequest: Sendable {
+nonisolated public struct HTTPRequest: Sendable {
     public let method: HTTPMethod
     public let url: URL
     public let headers: [String: String]
@@ -29,7 +29,7 @@ public struct HTTPRequest: Sendable {
     }
 }
 
-extension HTTPRequest {
+nonisolated extension HTTPRequest {
     public func headerValue(forName name: String) -> String? {
         self.headers.first { $0.key.caseInsensitiveCompare(name) == .orderedSame }?.value
     }

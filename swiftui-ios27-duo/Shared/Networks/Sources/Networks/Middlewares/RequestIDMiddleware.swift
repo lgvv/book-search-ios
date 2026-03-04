@@ -1,7 +1,7 @@
 import Foundation
 import NetworksInterface
 
-public struct RequestIDMiddleware: HTTPClientMiddleware {
+nonisolated public struct RequestIDMiddleware: HTTPClientMiddleware {
     public static let headerName = "X-Request-ID"
 
     public init() {}

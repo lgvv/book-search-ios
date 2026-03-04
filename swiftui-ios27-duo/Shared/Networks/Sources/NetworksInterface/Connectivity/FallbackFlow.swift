@@ -1,6 +1,6 @@
 import Foundation
 
-public enum FallbackFlow {
+nonisolated public enum FallbackFlow {
     public static func run<Value: Sendable>(
         connectivity: Connectivity,
         remote: () async throws -> Value,
@@ -44,7 +44,7 @@ public enum FallbackFlow {
     ]
 }
 
-public struct FallbackResult<Value: Sendable>: Sendable {
+nonisolated public struct FallbackResult<Value: Sendable>: Sendable {
     public let value: Value
     public let origin: FallbackOrigin
 
@@ -54,12 +54,12 @@ public struct FallbackResult<Value: Sendable>: Sendable {
     }
 }
 
-public enum FallbackOrigin: Sendable, Equatable {
+nonisolated public enum FallbackOrigin: Sendable, Equatable {
     case remote
     case local(FallbackReason)
 }
 
-public enum FallbackReason: Sendable, Equatable {
+nonisolated public enum FallbackReason: Sendable, Equatable {
     case offline
     case unreachable
 }

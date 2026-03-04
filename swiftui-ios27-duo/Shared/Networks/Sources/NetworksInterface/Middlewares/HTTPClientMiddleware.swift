@@ -1,6 +1,6 @@
 import Foundation
 
-public protocol HTTPClientMiddleware: Sendable {
+nonisolated public protocol HTTPClientMiddleware: Sendable {
     func intercept(
         request: HTTPRequest,
         next: @escaping @Sendable (HTTPRequest) async throws -> HTTPResponse

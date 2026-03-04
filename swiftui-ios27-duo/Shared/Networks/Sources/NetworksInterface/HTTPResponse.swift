@@ -1,6 +1,6 @@
 import Foundation
 
-public struct HTTPResponse: Sendable, Decodable {
+nonisolated public struct HTTPResponse: Sendable, Decodable {
     public let requestURL: URL
     public let statusCode: Int
     public let headers: [String: String]
@@ -19,7 +19,7 @@ public struct HTTPResponse: Sendable, Decodable {
     }
 }
 
-public extension HTTPResponse {
+nonisolated public extension HTTPResponse {
     func bodyString(encoding: String.Encoding = .utf8) -> String? {
         guard let body else { return nil }
         return String(data: body, encoding: encoding)

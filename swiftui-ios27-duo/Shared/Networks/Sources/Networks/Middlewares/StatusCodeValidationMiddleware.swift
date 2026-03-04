@@ -1,7 +1,7 @@
 import Foundation
 import NetworksInterface
 
-public struct StatusCodeValidationMiddleware: HTTPClientMiddleware {
+nonisolated public struct StatusCodeValidationMiddleware: HTTPClientMiddleware {
     public init() {}
 
     public func intercept(

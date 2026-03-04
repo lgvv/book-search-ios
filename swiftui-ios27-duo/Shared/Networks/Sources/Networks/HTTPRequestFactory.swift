@@ -1,7 +1,7 @@
 import Foundation
 import NetworksInterface
 
-public enum HTTPRequestFactory {
+nonisolated public enum HTTPRequestFactory {
     public static func makeURLRequest(from request: HTTPRequest) throws -> URLRequest {
         var urlRequest = URLRequest(url: request.url)
         urlRequest.httpMethod = request.method.rawValue

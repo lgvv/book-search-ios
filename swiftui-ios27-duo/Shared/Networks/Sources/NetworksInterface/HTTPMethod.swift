@@ -1,4 +1,4 @@
-public enum HTTPMethod: String, Sendable, Codable {
+nonisolated public enum HTTPMethod: String, Sendable, Codable {
     case get = "GET"
     case post = "POST"
     case put = "PUT"

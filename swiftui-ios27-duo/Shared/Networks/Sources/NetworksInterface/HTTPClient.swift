@@ -1,6 +1,6 @@
 import Foundation
 
-public struct HTTPClient: Sendable {
+nonisolated public struct HTTPClient: Sendable {
     private let transport: any HTTPTransport
     private let middlewares: [any HTTPClientMiddleware]
 

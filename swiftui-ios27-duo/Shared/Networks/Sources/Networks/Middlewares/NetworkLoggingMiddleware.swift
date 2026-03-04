@@ -3,7 +3,7 @@ import Foundation
 import DiagnosticsInterface
 import NetworksInterface
 
-public struct NetworkLoggingMiddleware: HTTPClientMiddleware {
+nonisolated public struct NetworkLoggingMiddleware: HTTPClientMiddleware {
     private let log = Log.category("network")
 
     public init() {}

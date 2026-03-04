@@ -1,6 +1,6 @@
 import Foundation
 
-public enum HTTPClientError: Error {
+nonisolated public enum HTTPClientError: Error {
     case nonHTTPURLResponse(URLResponse)
     case missingResponseData
     case decodingFailed(underlyingError: Error, data: Data)

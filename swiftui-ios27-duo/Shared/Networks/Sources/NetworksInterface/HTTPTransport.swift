@@ -1,5 +1,5 @@
 import Foundation
 
-public protocol HTTPTransport: Sendable {
+nonisolated public protocol HTTPTransport: Sendable {
     func send(request: HTTPRequest) async throws -> HTTPResponse
 }

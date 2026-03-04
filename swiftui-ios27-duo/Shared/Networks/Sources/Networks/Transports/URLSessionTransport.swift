@@ -1,7 +1,7 @@
 import Foundation
 import NetworksInterface
 
-public struct URLSessionTransport: HTTPTransport {
+nonisolated public struct URLSessionTransport: HTTPTransport {
     private let urlSession: URLSession
 
     public init(urlSession: URLSession) {
