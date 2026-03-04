@@ -2,7 +2,7 @@ import Foundation
 
 import PersistenceInterface
 
-extension FileClient {
+nonisolated extension FileClient {
     public static func caches(directoryName: String) -> FileClient {
         let store = FileStore(directoryName: directoryName, in: .cachesDirectory)
         return FileClient(

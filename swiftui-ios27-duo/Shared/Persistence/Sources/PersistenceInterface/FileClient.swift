@@ -1,6 +1,6 @@
 import Foundation
 
-public struct FileClient: Sendable {
+nonisolated public struct FileClient: Sendable {
     public var data: @Sendable (_ key: String) -> Data?
 
     public var setData: @Sendable (_ data: Data, _ key: String) throws -> Void

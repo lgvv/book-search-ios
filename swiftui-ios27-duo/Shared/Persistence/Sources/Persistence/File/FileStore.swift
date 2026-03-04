@@ -1,6 +1,6 @@
 import Foundation
 
-struct FileStore: Sendable {
+nonisolated struct FileStore: Sendable {
     private let directory: URL
 
     init(directoryName: String, in searchPath: FileManager.SearchPathDirectory) {

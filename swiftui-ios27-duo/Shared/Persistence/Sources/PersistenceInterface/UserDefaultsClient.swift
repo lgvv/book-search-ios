@@ -1,6 +1,6 @@
 import Foundation
 
-public struct UserDefaultsClient: Sendable {
+nonisolated public struct UserDefaultsClient: Sendable {
     var string: @Sendable (_ key: String) -> String?
     var bool: @Sendable (_ key: String) -> Bool?
     var int: @Sendable (_ key: String) -> Int?
@@ -36,7 +36,7 @@ public struct UserDefaultsClient: Sendable {
     }
 }
 
-extension UserDefaultsClient {
+nonisolated extension UserDefaultsClient {
     func object<T: Decodable>(_ type: T.Type = T.self, forKey key: String) -> T? {
         data(key).flatMap { try? JSONDecoder().decode(type, from: $0) }
     }

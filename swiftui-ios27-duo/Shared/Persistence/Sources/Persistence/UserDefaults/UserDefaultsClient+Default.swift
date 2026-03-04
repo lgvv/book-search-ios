@@ -2,7 +2,7 @@ import Foundation
 
 import PersistenceInterface
 
-extension UserDefaultsClient {
+nonisolated extension UserDefaultsClient {
     public static func live(suiteName: String) -> UserDefaultsClient {
         let store = UserDefaultsStore(suiteName: suiteName)
         return UserDefaultsClient(

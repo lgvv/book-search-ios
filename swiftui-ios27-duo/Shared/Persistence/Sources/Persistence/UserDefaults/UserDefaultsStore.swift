@@ -1,6 +1,6 @@
 import Foundation
 
-final class UserDefaultsStore: @unchecked Sendable {
+nonisolated final class UserDefaultsStore: @unchecked Sendable {
     private let storage: UserDefaults
 
     init(suiteName: String) {

@@ -4,7 +4,7 @@ import SwiftData
 import DiagnosticsInterface
 import PersistenceInterface
 
-extension SwiftDataStoreFactory {
+nonisolated extension SwiftDataStoreFactory {
     public static let live = Self { name, migrationPlan in
         Self.makeStore(
             name: name,

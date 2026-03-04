@@ -1,13 +1,13 @@
 import Foundation
 import SwiftData
 
-public protocol SwiftDataStore: Sendable {
+nonisolated public protocol SwiftDataStore: Sendable {
     func perform<T: Sendable>(
         _ block: @escaping @Sendable (ModelContext) throws -> T
     ) async throws -> T
 }
 
-public struct SwiftDataStoreFactory: Sendable {
+nonisolated public struct SwiftDataStoreFactory: Sendable {
     public var make: @Sendable (
         _ name: String,
         _ migrationPlan: any SchemaMigrationPlan.Type
@@ -23,7 +23,7 @@ public struct SwiftDataStoreFactory: Sendable {
     }
 }
 
-extension SchemaMigrationPlan {
+nonisolated extension SchemaMigrationPlan {
     public static var currentSchema: Schema {
         guard let latest = self.schemas.last else {
             preconditionFailure("SchemaMigrationPlan.schemas는 최소 하나여야 한다")

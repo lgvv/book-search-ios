@@ -1,6 +1,6 @@
 import Foundation
 
-public struct StorageKey<Value>: Sendable {
+nonisolated public struct StorageKey<Value>: Sendable {
     public let rawValue: String
 
     public init(namespace: String, name: String) {
@@ -8,7 +8,7 @@ public struct StorageKey<Value>: Sendable {
     }
 }
 
-extension UserDefaultsClient {
+nonisolated extension UserDefaultsClient {
     public func object<Value: Decodable>(_ key: StorageKey<Value>) -> Value? {
         self.object(Value.self, forKey: key.rawValue)
     }
@@ -22,7 +22,7 @@ extension UserDefaultsClient {
     }
 }
 
-extension UserDefaultsClient {
+nonisolated extension UserDefaultsClient {
     public func string(_ key: StorageKey<String>) -> String? {
         self.string(key.rawValue)
     }
