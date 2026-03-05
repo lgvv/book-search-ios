@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-extension ImagePipelineStage {
+nonisolated extension ImagePipelineStage {
     static func diskCache(
         _ disk: DiskCache,
         decode: @escaping @Sendable (Data, _ pixelSize: CGSize?) async -> DecodedImage?

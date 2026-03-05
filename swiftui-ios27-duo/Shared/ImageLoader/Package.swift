@@ -1,6 +1,11 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .swiftLanguageMode(.v6),
+    .defaultIsolation(MainActor.self),
+]
+
 let package = Package(
     name: "ImageLoader",
     platforms: [
@@ -25,12 +30,12 @@ let package = Package(
                 .product(name: "PersistenceInterface", package: "Persistence"),
                 .product(name: "SharedFoundation", package: "SharedFoundation")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .target(
             name: "ImageUI",
             dependencies: ["ImageLoader"],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .target(
             name: "ImageLoaderContainer",
@@ -38,7 +43,7 @@ let package = Package(
                 "ImageLoader",
                 .product(name: "PersistenceInterface", package: "Persistence")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .testTarget(
             name: "ImageLoaderTests",

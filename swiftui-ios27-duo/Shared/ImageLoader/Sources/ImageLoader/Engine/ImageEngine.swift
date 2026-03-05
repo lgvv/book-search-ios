@@ -1,19 +1,19 @@
 import CoreGraphics
 import Foundation
 
-package enum ImageEnginePayload: Sendable {
+nonisolated package enum ImageEnginePayload: Sendable {
     case data(Data, etag: String?)
     case image(DecodedImage)
 
     case notModified
 }
 
-package enum ImageEngineError: Error, Sendable {
+nonisolated package enum ImageEngineError: Error, Sendable {
     case decodingFailed
     case unexpectedNotModified
 }
 
-package struct ImageEngine: Sendable {
+nonisolated package struct ImageEngine: Sendable {
     package var load: @Sendable (URL, _ etag: String?) async throws -> ImageEnginePayload
     package var decode: @Sendable (Data, _ pixelSize: CGSize?) async -> DecodedImage?
     package var prefetch: (@Sendable ([URL]) -> Void)?

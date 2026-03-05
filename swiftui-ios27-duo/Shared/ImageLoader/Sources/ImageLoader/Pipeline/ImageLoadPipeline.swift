@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-struct ImageLoadContext: Sendable {
+nonisolated struct ImageLoadContext: Sendable {
     enum Intent: Sendable {
         case display
         case prefetch
@@ -19,7 +19,7 @@ struct ImageLoadContext: Sendable {
     let targetPixelSize: CGSize?
 }
 
-struct ImageLoadOutcome: Sendable {
+nonisolated struct ImageLoadOutcome: Sendable {
     enum Source: Sendable {
         case memory
         case disk
@@ -40,17 +40,17 @@ struct ImageLoadOutcome: Sendable {
     }
 }
 
-enum ImagePipelineSignal: Error {
+nonisolated enum ImagePipelineSignal: Error {
     case notModified
 }
 
-struct ImagePipelineStage: Sendable {
+nonisolated struct ImagePipelineStage: Sendable {
     typealias Next = @Sendable (ImageLoadContext) async throws -> ImageLoadOutcome
 
     var run: @Sendable (ImageLoadContext, _ next: @escaping Next) async throws -> ImageLoadOutcome
 }
 
-struct ImageLoadPipeline: Sendable {
+nonisolated struct ImageLoadPipeline: Sendable {
     private let entry: ImagePipelineStage.Next
 
     init(stages: [ImagePipelineStage], terminal: @escaping ImagePipelineStage.Next) {

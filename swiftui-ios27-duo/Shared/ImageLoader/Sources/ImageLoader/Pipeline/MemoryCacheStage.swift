@@ -1,6 +1,6 @@
 import Foundation
 
-extension ImagePipelineStage {
+nonisolated extension ImagePipelineStage {
     static func memoryCache(_ memory: MemoryCache) -> Self {
         Self { context, next in
             guard context.behavior != .none else {

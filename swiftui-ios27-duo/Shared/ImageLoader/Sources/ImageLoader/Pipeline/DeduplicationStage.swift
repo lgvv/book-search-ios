@@ -4,7 +4,7 @@ import os
 
 import SharedFoundation
 
-extension ImagePipelineStage {
+nonisolated extension ImagePipelineStage {
     static func deduplication() -> Self {
         struct Key: Hashable {
             let url: URL

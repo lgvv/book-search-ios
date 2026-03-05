@@ -1,7 +1,7 @@
 import ImageLoader
 import PersistenceInterface
 
-public enum ImageLoaderContainer {
+nonisolated public enum ImageLoaderContainer {
     public static func bootstrap(
         dataLoader: ImageDataLoader,
         diskClient: FileClient,

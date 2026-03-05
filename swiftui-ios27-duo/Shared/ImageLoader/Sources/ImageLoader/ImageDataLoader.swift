@@ -1,6 +1,6 @@
 import Foundation
 
-public struct ImageDataLoader: Sendable {
+nonisolated public struct ImageDataLoader: Sendable {
     public var fetch: @Sendable (_ url: URL, _ etag: String?) async throws -> ImageDataResponse
 
     public init(fetch: @escaping @Sendable (_ url: URL, _ etag: String?) async throws -> ImageDataResponse) {
@@ -8,7 +8,7 @@ public struct ImageDataLoader: Sendable {
     }
 }
 
-public enum ImageDataResponse: Sendable {
+nonisolated public enum ImageDataResponse: Sendable {
     case fresh(Data, etag: String?)
 
     case notModified

@@ -6,7 +6,7 @@ import DiagnosticsInterface
 import PersistenceInterface
 import SharedFoundation
 
-public struct ImageDiskCacheConfiguration: Sendable {
+nonisolated public struct ImageDiskCacheConfiguration: Sendable {
     public var maxByteSize: Int
 
     public var maxEntryByteSize: Int
@@ -25,7 +25,7 @@ public struct ImageDiskCacheConfiguration: Sendable {
     )
 }
 
-struct DiskCacheEntry {
+nonisolated struct DiskCacheEntry {
     let data: Data
     let etag: String?
 
@@ -34,7 +34,7 @@ struct DiskCacheEntry {
     let isFresh: Bool
 }
 
-final class DiskCache: Sendable {
+nonisolated final class DiskCache: Sendable {
     private struct Metadata: Codable {
         var etag: String?
         var storedAt: Date

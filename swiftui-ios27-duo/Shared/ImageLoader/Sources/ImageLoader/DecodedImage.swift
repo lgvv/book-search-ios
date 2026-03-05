@@ -1,6 +1,6 @@
 import CoreGraphics
 
-package struct DecodedImage: @unchecked Sendable {
+nonisolated package struct DecodedImage: @unchecked Sendable {
     package let cgImage: CGImage
 
     package init(cgImage: CGImage) {

@@ -1,6 +1,6 @@
 import Foundation
 
-final class FileIOQueue: Sendable {
+nonisolated final class FileIOQueue: Sendable {
     private let queue: DispatchQueue
 
     init(label: String) {

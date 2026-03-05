@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-extension ImageLoadPipeline {
+nonisolated extension ImageLoadPipeline {
     static func fetchTerminal(
         engine: ImageEngine,
         decode: @escaping @Sendable (Data, _ pixelSize: CGSize?) async -> DecodedImage?

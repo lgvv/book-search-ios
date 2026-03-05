@@ -5,7 +5,7 @@ import os
 import PersistenceInterface
 import SharedFoundation
 
-struct ImageLoaderCore: Sendable {
+nonisolated struct ImageLoaderCore: Sendable {
     private let engine: ImageEngine
     private let pipeline: ImageLoadPipeline
 
@@ -122,7 +122,7 @@ struct ImageLoaderCore: Sendable {
     }
 }
 
-package enum ImageLoader {
+nonisolated package enum ImageLoader {
     private static let store = OSAllocatedUnfairLock<ImageLoaderCore?>(initialState: nil)
 
     package static func bootstrap(

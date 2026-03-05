@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import ImageIO
 
-enum ImageDownsampling {
+nonisolated enum ImageDownsampling {
     static func decode(_ data: Data, pixelSize: CGSize?) -> DecodedImage? {
         let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
         guard let source = CGImageSourceCreateWithData(data as CFData, sourceOptions) else {

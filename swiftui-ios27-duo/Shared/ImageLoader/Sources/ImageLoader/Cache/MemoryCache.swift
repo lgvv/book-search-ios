@@ -1,11 +1,11 @@
 import CoreGraphics
 import Foundation
 
-package enum MemoryPressure {
+nonisolated package enum MemoryPressure {
     package static let warningNotification = Notification.Name("ImageLoader.memoryPressureWarning")
 }
 
-final class MemoryCache: Sendable {
+nonisolated final class MemoryCache: Sendable {
     nonisolated(unsafe) private let cache = NSCache<NSString, CGImage>()
     nonisolated(unsafe) private let memoryWarningObserver: NSObjectProtocol
     nonisolated(unsafe) private let pressureSource: any DispatchSourceMemoryPressure

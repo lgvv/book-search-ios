@@ -1,20 +1,20 @@
 import Foundation
 
-public enum ImageCachePolicy: Sendable {
+nonisolated public enum ImageCachePolicy: Sendable {
     case standard
     case memoryOnly
     case refresh
     case noCache
 }
 
-enum CacheBehavior: Sendable {
+nonisolated enum CacheBehavior: Sendable {
     case standard
     case memoryOnly
     case refresh
     case none
 }
 
-extension ImageCachePolicy {
+nonisolated extension ImageCachePolicy {
     var cacheBehavior: CacheBehavior {
         switch self {
         case .standard: .standard

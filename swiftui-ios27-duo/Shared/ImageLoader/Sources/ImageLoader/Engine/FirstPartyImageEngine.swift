@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-extension ImageEngine {
+nonisolated extension ImageEngine {
     package static func firstParty(dataLoader: ImageDataLoader) -> Self {
         Self(
             load: { url, etag in
