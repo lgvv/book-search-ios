@@ -1,6 +1,5 @@
 import Foundation
 
-@MainActor
 public final class TaskScope<ID: Hashable & Sendable> {
     private struct Entry {
         let token: UUID

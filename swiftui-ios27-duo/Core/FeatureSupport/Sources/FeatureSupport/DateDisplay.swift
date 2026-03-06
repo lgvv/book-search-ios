@@ -1,6 +1,6 @@
 import Foundation
 
-public enum DateDisplay {
+nonisolated public enum DateDisplay {
     public static func date(_ date: Date) -> String {
         Self.dateFormatter.string(from: date)
     }

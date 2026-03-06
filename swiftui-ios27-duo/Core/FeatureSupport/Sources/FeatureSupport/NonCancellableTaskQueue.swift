@@ -1,6 +1,5 @@
 import Foundation
 
-@MainActor
 public final class NonCancellableTaskQueue<ID: Hashable & Sendable> {
     private var tails: [ID: Task<Void, Never>] = [:]
 

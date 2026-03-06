@@ -1,6 +1,5 @@
 import Foundation
 
-@MainActor
 public final class ActionQueue<Action> {
     private var isDraining = false
 

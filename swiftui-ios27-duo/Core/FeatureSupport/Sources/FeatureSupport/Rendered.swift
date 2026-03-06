@@ -1,6 +1,5 @@
 import Foundation
 
-@MainActor
 public struct Rendered<Value: Equatable> {
     private var value: Value?
 

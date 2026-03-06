@@ -1,6 +1,6 @@
 import Foundation
 
-extension String {
+nonisolated extension String {
     public var trimmed: String {
         self.trimmingCharacters(in: .whitespacesAndNewlines)
     }

@@ -1,7 +1,6 @@
 import Foundation
 import Observation
 
-@MainActor
 public final class StateObserver {
 
     private let render: @MainActor @Sendable () -> Void
