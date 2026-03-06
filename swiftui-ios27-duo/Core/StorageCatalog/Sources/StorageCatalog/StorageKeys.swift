@@ -2,7 +2,7 @@ import Foundation
 
 import PersistenceInterface
 
-public enum StorageKeys {
+nonisolated public enum StorageKeys {
 
     public static let recentSearchTerms = StorageKey<[String]>(
         namespace: "recentSearch",
