@@ -4,7 +4,7 @@ import DomainModels
 import DependencyResolver
 import SharedFoundation
 
-public struct RecentlyViewedClient: Sendable {
+nonisolated public struct RecentlyViewedClient: Sendable {
     public var record: @Sendable (Book) async -> Void
     public var list: @Sendable () async -> [ViewedBook]
     public var remove: @Sendable (_ isbn: String) async -> Void
@@ -32,7 +32,7 @@ public struct RecentlyViewedClient: Sendable {
     }
 }
 
-extension RecentlyViewedClient {
+nonisolated extension RecentlyViewedClient {
     public static var testValue: Self {
         Self(
             record: { _ in fatalError("unimplemented: RecentlyViewedClient.record") },
@@ -46,6 +46,6 @@ extension RecentlyViewedClient {
     }
 }
 
-public enum RecentlyViewedClientKey: ResolverKey {
+nonisolated public enum RecentlyViewedClientKey: ResolverKey {
     public static var testValue: RecentlyViewedClient { .testValue }
 }

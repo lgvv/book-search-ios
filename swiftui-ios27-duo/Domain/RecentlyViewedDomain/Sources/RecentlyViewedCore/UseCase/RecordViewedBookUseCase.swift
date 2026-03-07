@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-struct RecordViewedBookUseCase: Sendable {
+nonisolated struct RecordViewedBookUseCase: Sendable {
     let service: DefaultRecentlyViewedService
 
     func callAsFunction(_ book: Book) async {

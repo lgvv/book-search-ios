@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-extension RecentlyViewedClient {
+nonisolated extension RecentlyViewedClient {
     public static func liveValue(
         repository: any RecentlyViewedRepository,
         maxCount: Int = 20

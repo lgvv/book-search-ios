@@ -5,7 +5,7 @@ import DomainModels
 import PersistenceInterface
 import RecentlyViewedCore
 
-enum RecentlyViewedSchemaV1: VersionedSchema {
+nonisolated enum RecentlyViewedSchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
 
     static var models: [any PersistentModel.Type] { [RecentlyViewedBookRecord.self] }
@@ -38,13 +38,13 @@ enum RecentlyViewedSchemaV1: VersionedSchema {
 
 typealias RecentlyViewedBookRecord = RecentlyViewedSchemaV1.RecentlyViewedBookRecord
 
-enum RecentlyViewedMigrationPlan: SchemaMigrationPlan {
+nonisolated enum RecentlyViewedMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] { [RecentlyViewedSchemaV1.self] }
 
     static var stages: [MigrationStage] { [] }
 }
 
-extension RecentlyViewedBookRecord {
+nonisolated extension RecentlyViewedBookRecord {
     func fill(with book: Book, viewedAt: Date) {
         self.isbn = book.isbn
         self.title = book.title
@@ -70,7 +70,7 @@ extension RecentlyViewedBookRecord {
     }
 }
 
-final class DefaultRecentlyViewedRepository: RecentlyViewedRepository {
+nonisolated final class DefaultRecentlyViewedRepository: RecentlyViewedRepository {
     private let store: any SwiftDataStore
 
     init(store: any SwiftDataStore) {
@@ -130,7 +130,7 @@ final class DefaultRecentlyViewedRepository: RecentlyViewedRepository {
     }
 }
 
-public func makeRecentlyViewedRepository(
+nonisolated public func makeRecentlyViewedRepository(
     storeFactory: SwiftDataStoreFactory
 ) -> any RecentlyViewedRepository {
     DefaultRecentlyViewedRepository(

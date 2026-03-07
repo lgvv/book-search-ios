@@ -3,14 +3,14 @@ import Foundation
 import DomainModels
 import SharedFoundation
 
-public protocol RecentlyViewedRepository: Sendable {
+nonisolated public protocol RecentlyViewedRepository: Sendable {
     func record(book: Book, keeping maxCount: Int) async throws
     func list() async throws -> [ViewedBook]
     func remove(isbn: String) async throws
     func clear() async throws
 }
 
-final class DefaultRecentlyViewedService: Sendable {
+nonisolated final class DefaultRecentlyViewedService: Sendable {
     private let repository: any RecentlyViewedRepository
     private let maxCount: Int
 

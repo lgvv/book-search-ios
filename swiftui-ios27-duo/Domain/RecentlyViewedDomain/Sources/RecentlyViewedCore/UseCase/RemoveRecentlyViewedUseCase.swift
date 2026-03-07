@@ -1,6 +1,6 @@
 import Foundation
 
-struct RemoveRecentlyViewedUseCase: Sendable {
+nonisolated struct RemoveRecentlyViewedUseCase: Sendable {
     let service: DefaultRecentlyViewedService
 
     func callAsFunction(isbn: String) async {
