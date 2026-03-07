@@ -6,7 +6,7 @@ import SharedFoundation
 import StorageCatalog
 import RecentSearchCore
 
-final class DefaultRecentSearchRepository: RecentSearchRepository {
+nonisolated final class DefaultRecentSearchRepository: RecentSearchRepository {
     private let client: Mutex<UserDefaultsClient>
 
     init(client: UserDefaultsClient) {
@@ -43,6 +43,6 @@ final class DefaultRecentSearchRepository: RecentSearchRepository {
     }
 }
 
-public func makeRecentSearchRepository(client: UserDefaultsClient) -> any RecentSearchRepository {
+nonisolated public func makeRecentSearchRepository(client: UserDefaultsClient) -> any RecentSearchRepository {
     DefaultRecentSearchRepository(client: client)
 }

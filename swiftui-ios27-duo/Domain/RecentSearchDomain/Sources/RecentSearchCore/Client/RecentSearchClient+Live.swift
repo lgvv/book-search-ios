@@ -1,6 +1,6 @@
 import Foundation
 
-extension RecentSearchClient {
+nonisolated extension RecentSearchClient {
     public static func liveValue(repository: any RecentSearchRepository, maxCount: Int = 10) -> Self {
         let service = DefaultRecentSearchService(repository: repository, maxCount: maxCount)
         let recordRecentSearch = RecordRecentSearchUseCase(service: service)

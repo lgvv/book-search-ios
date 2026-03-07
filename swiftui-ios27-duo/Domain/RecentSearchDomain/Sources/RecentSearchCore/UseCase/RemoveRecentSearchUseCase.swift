@@ -1,6 +1,6 @@
 import Foundation
 
-struct RemoveRecentSearchUseCase: Sendable {
+nonisolated struct RemoveRecentSearchUseCase: Sendable {
     let service: DefaultRecentSearchService
 
     func callAsFunction(_ term: String) async {

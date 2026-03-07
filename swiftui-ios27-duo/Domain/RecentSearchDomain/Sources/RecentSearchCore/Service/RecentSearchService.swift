@@ -1,12 +1,12 @@
 import Foundation
 
-public protocol RecentSearchRepository: Sendable {
+nonisolated public protocol RecentSearchRepository: Sendable {
     func record(term: String, keeping maxCount: Int) async throws
     func list() async throws -> [String]
     func remove(term: String) async throws
 }
 
-struct DefaultRecentSearchService: Sendable {
+nonisolated struct DefaultRecentSearchService: Sendable {
     let repository: any RecentSearchRepository
     let maxCount: Int
 

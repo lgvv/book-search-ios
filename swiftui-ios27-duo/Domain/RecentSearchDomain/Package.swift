@@ -1,6 +1,11 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .swiftLanguageMode(.v6),
+    .defaultIsolation(MainActor.self),
+]
+
 let package = Package(
     name: "RecentSearchDomain",
     platforms: [
@@ -23,7 +28,7 @@ let package = Package(
             dependencies: [
                 .product(name: "DependencyResolver", package: "DependencyResolver")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .target(
             name: "RecentSearchData",
@@ -33,7 +38,7 @@ let package = Package(
                 .product(name: "SharedFoundation", package: "SharedFoundation"),
                 "RecentSearchCore",
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .testTarget(
             name: "RecentSearchDomainTests",

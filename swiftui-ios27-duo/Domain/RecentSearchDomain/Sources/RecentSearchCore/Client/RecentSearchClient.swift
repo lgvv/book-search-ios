@@ -2,7 +2,7 @@ import Foundation
 
 import DependencyResolver
 
-public struct RecentSearchClient: Sendable {
+nonisolated public struct RecentSearchClient: Sendable {
     public var record: @Sendable (String) async -> Void
     public var list: @Sendable () async -> [String]
     public var remove: @Sendable (String) async -> Void
@@ -18,7 +18,7 @@ public struct RecentSearchClient: Sendable {
     }
 }
 
-extension RecentSearchClient {
+nonisolated extension RecentSearchClient {
     public static var testValue: Self {
         Self(
             record: { _ in fatalError("unimplemented: RecentSearchClient.record") },
@@ -28,6 +28,6 @@ extension RecentSearchClient {
     }
 }
 
-public enum RecentSearchClientKey: ResolverKey {
+nonisolated public enum RecentSearchClientKey: ResolverKey {
     public static var testValue: RecentSearchClient { .testValue }
 }
