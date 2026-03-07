@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-struct SearchBooksUseCase: Sendable {
+nonisolated struct SearchBooksUseCase: Sendable {
     let service: DefaultBookSearchService
 
     func callAsFunction(query: String, page: Int) async throws -> SearchPage {

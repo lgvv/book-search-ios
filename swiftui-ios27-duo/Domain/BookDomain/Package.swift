@@ -1,6 +1,11 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .swiftLanguageMode(.v6),
+    .defaultIsolation(MainActor.self),
+]
+
 let package = Package(
     name: "BookDomain",
     platforms: [
@@ -23,7 +28,7 @@ let package = Package(
                 .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "DependencyResolver", package: "DependencyResolver")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .target(
             name: "BookData",
@@ -32,7 +37,7 @@ let package = Package(
                 .product(name: "DomainModels", package: "DomainBase"),
                 .product(name: "NetworksInterface", package: "Networks")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .testTarget(
             name: "BookDomainTests",

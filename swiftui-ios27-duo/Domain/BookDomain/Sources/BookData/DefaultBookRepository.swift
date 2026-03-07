@@ -4,7 +4,7 @@ import DomainModels
 import BookCore
 import NetworksInterface
 
-struct DefaultBookRepository: BookRepository {
+nonisolated struct DefaultBookRepository: BookRepository {
     let httpClient: HTTPClient
     let apiService: BookAPIService
     let connectivity: ConnectivityClient
@@ -46,7 +46,7 @@ struct DefaultBookRepository: BookRepository {
     }
 }
 
-public func makeBookRepository(
+nonisolated public func makeBookRepository(
     httpClient: HTTPClient,
     baseURL: URL,
     pageSize: Int = 20,

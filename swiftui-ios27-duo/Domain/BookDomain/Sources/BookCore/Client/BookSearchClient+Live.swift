@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-extension BookSearchClient {
+nonisolated extension BookSearchClient {
     public static func liveValue(repository: any BookRepository) -> Self {
         let service = DefaultBookSearchService(repository: repository)
         let searchBooks = SearchBooksUseCase(service: service)

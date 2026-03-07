@@ -2,11 +2,11 @@ import Foundation
 
 import NetworksInterface
 
-enum BookSearchError: Error {
+nonisolated enum BookSearchError: Error {
     case invalidRequest
 }
 
-struct BookAPIService: Sendable {
+nonisolated struct BookAPIService: Sendable {
     let baseURL: URL
     let pageSize: Int
 

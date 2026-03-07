@@ -3,7 +3,7 @@ import Foundation
 import DomainModels
 import DependencyResolver
 
-public struct BookSearchClient: Sendable {
+nonisolated public struct BookSearchClient: Sendable {
     public var search: @Sendable (_ query: String, _ page: Int) async throws -> SearchPage
     public var book: @Sendable (_ isbn: String) async throws -> BookLookup
 
@@ -16,7 +16,7 @@ public struct BookSearchClient: Sendable {
     }
 }
 
-extension BookSearchClient {
+nonisolated extension BookSearchClient {
     public static var testValue: Self {
         Self(
             search: { _, _ in fatalError("unimplemented: BookSearchClient.search") },
@@ -25,6 +25,6 @@ extension BookSearchClient {
     }
 }
 
-public enum BookSearchClientKey: ResolverKey {
+nonisolated public enum BookSearchClientKey: ResolverKey {
     public static var testValue: BookSearchClient { .testValue }
 }

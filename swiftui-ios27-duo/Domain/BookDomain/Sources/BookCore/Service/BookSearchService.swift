@@ -2,12 +2,12 @@ import Foundation
 
 import DomainModels
 
-public protocol BookRepository: Sendable {
+nonisolated public protocol BookRepository: Sendable {
     func search(query: String, page: Int) async throws -> SearchPage
     func book(isbn: String) async throws -> BookLookup
 }
 
-struct DefaultBookSearchService: Sendable {
+nonisolated struct DefaultBookSearchService: Sendable {
     let repository: any BookRepository
 
     func search(query: String, page: Int) async throws -> SearchPage {

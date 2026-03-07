@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-public struct SavedBookLookup: Sendable {
+nonisolated public struct SavedBookLookup: Sendable {
     public var book: @Sendable (_ isbn: String) async -> Book?
 
     public init(book: @escaping @Sendable (_ isbn: String) async -> Book?) {
@@ -10,10 +10,10 @@ public struct SavedBookLookup: Sendable {
     }
 }
 
-extension SavedBookLookup {
+nonisolated extension SavedBookLookup {
     public static let none = SavedBookLookup { _ in nil }
 }
 
-public enum BookLookupError: Error, Equatable {
+nonisolated public enum BookLookupError: Error, Equatable {
     case offline
 }

@@ -2,14 +2,14 @@ import Foundation
 
 import DomainModels
 
-struct BookSearchResponseDTO: Decodable {
+nonisolated struct BookSearchResponseDTO: Decodable {
     let items: [BookItemDTO]
     let page: Int
     let pageSize: Int
     let totalCount: Int
 }
 
-struct BookItemDTO: Decodable {
+nonisolated struct BookItemDTO: Decodable {
     let isbn: String
     let title: String
     let author: String?
@@ -18,7 +18,7 @@ struct BookItemDTO: Decodable {
     let coverImageURL: String?
 }
 
-extension BookItemDTO {
+nonisolated extension BookItemDTO {
     var asDomain: Book {
         Book(
             isbn: self.isbn,
