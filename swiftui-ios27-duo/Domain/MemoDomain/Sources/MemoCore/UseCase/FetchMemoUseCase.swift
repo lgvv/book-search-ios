@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-struct FetchMemoUseCase: Sendable {
+nonisolated struct FetchMemoUseCase: Sendable {
     let service: DefaultMemoService
 
     func callAsFunction(isbn: String) async throws -> MemoLookup {

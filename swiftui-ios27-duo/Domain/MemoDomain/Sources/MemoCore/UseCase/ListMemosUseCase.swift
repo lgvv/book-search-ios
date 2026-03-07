@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-struct ListMemosUseCase: Sendable {
+nonisolated struct ListMemosUseCase: Sendable {
     let service: DefaultMemoService
 
     func callAsFunction() async -> [BookMemo] {

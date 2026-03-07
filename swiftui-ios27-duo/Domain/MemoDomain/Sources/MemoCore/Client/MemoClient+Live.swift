@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-extension MemoClient {
+nonisolated extension MemoClient {
     public static func liveValue(repository: any MemoRepository) -> Self {
         let service = DefaultMemoService(repository: repository)
         let saveMemo = SaveMemoUseCase(service: service)

@@ -3,13 +3,13 @@ import Foundation
 import DomainModels
 import SharedFoundation
 
-public protocol MemoRepository: Sendable {
+nonisolated public protocol MemoRepository: Sendable {
     func list() async throws -> [BookMemo]
     func save(_ book: Book, text: String, updatedAt: Date) async throws
     func remove(isbn: String) async throws
 }
 
-final class DefaultMemoService: Sendable {
+nonisolated final class DefaultMemoService: Sendable {
     private let repository: any MemoRepository
     private let cache: AsyncValueChannel<ResourceState<[BookMemo]>>
     private let publishQueue = SerialTaskQueue()

@@ -5,7 +5,7 @@ import DomainModels
 import MemoCore
 import PersistenceInterface
 
-enum MemoSchemaV1: VersionedSchema {
+nonisolated enum MemoSchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
 
     static var models: [any PersistentModel.Type] { [BookMemoRecord.self] }
@@ -40,13 +40,13 @@ enum MemoSchemaV1: VersionedSchema {
 
 typealias BookMemoRecord = MemoSchemaV1.BookMemoRecord
 
-enum MemoMigrationPlan: SchemaMigrationPlan {
+nonisolated enum MemoMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] { [MemoSchemaV1.self] }
 
     static var stages: [MigrationStage] { [] }
 }
 
-extension BookMemoRecord {
+nonisolated extension BookMemoRecord {
     func fill(with book: Book, text: String, updatedAt: Date) {
         self.isbn = book.isbn
         self.text = text
@@ -74,7 +74,7 @@ extension BookMemoRecord {
     }
 }
 
-final class DefaultMemoRepository: MemoRepository {
+nonisolated final class DefaultMemoRepository: MemoRepository {
     private let store: any SwiftDataStore
 
     init(store: any SwiftDataStore) {
@@ -119,7 +119,7 @@ final class DefaultMemoRepository: MemoRepository {
     }
 }
 
-public func makeMemoRepository(storeFactory: SwiftDataStoreFactory) -> any MemoRepository {
+nonisolated public func makeMemoRepository(storeFactory: SwiftDataStoreFactory) -> any MemoRepository {
     DefaultMemoRepository(
         store: storeFactory.make("Memo", MemoMigrationPlan.self)
     )

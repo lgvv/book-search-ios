@@ -4,7 +4,7 @@ import DomainModels
 import DependencyResolver
 import SharedFoundation
 
-public struct MemoClient: Sendable {
+nonisolated public struct MemoClient: Sendable {
     public var save: @Sendable (Book, _ text: String) async throws -> Void
     public var list: @Sendable () async -> [BookMemo]
     public var memo: @Sendable (_ isbn: String) async throws -> MemoLookup
@@ -29,7 +29,7 @@ public struct MemoClient: Sendable {
     }
 }
 
-extension MemoClient {
+nonisolated extension MemoClient {
     public static var testValue: Self {
         Self(
             save: { _, _ in fatalError("unimplemented: MemoClient.save") },
@@ -42,6 +42,6 @@ extension MemoClient {
     }
 }
 
-public enum MemoClientKey: ResolverKey {
+nonisolated public enum MemoClientKey: ResolverKey {
     public static var testValue: MemoClient { .testValue }
 }
