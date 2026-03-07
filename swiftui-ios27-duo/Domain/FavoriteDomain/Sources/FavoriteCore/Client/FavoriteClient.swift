@@ -4,7 +4,7 @@ import DomainModels
 import DependencyResolver
 import SharedFoundation
 
-public struct FavoriteClient: Sendable {
+nonisolated public struct FavoriteClient: Sendable {
     public var submitAdd: @Sendable (Book) async -> Void
     public var submitRemove: @Sendable (_ isbn: String) async -> Void
     public var list: @Sendable () async -> [Book]
@@ -35,7 +35,7 @@ public struct FavoriteClient: Sendable {
     }
 }
 
-extension FavoriteClient {
+nonisolated extension FavoriteClient {
     public static var testValue: Self {
         Self(
             submitAdd: { _ in fatalError("unimplemented: FavoriteClient.submitAdd") },
@@ -50,6 +50,6 @@ extension FavoriteClient {
     }
 }
 
-public enum FavoriteClientKey: ResolverKey {
+nonisolated public enum FavoriteClientKey: ResolverKey {
     public static var testValue: FavoriteClient { .testValue }
 }

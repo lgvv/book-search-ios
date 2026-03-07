@@ -5,18 +5,18 @@ import DomainModels
 import DependencyResolver
 import SharedFoundation
 
-public protocol FavoriteRepository: Sendable {
+nonisolated public protocol FavoriteRepository: Sendable {
     func list() async throws -> [Book]
     func add(_ book: Book) async throws
     func remove(isbn: String) async throws
 }
 
-public struct FavoriteWriteFailure: Sendable, Equatable {
+nonisolated public struct FavoriteWriteFailure: Sendable, Equatable {
     public let isbn: String
     public let desiredIsFavorite: Bool
 }
 
-struct FavoriteWriteOutcome: Sendable {
+nonisolated struct FavoriteWriteOutcome: Sendable {
     let isbn: String
     let isFavorite: Bool
     let book: Book?
@@ -24,7 +24,7 @@ struct FavoriteWriteOutcome: Sendable {
     let isSupersededByNewerIntent: Bool
 }
 
-private final class FavoriteWriteCoalescer: Sendable {
+nonisolated private final class FavoriteWriteCoalescer: Sendable {
     private struct Write {
         let isFavorite: Bool
         let book: Book?
@@ -106,7 +106,7 @@ private final class FavoriteWriteCoalescer: Sendable {
     }
 }
 
-final class DefaultFavoriteService: Sendable {
+nonisolated final class DefaultFavoriteService: Sendable {
     private let cache: AsyncValueChannel<ResourceState<[Book]>>
     private let coalescer: FavoriteWriteCoalescer
     private let refreshAction: @Sendable () async -> Void

@@ -1,6 +1,6 @@
 import Foundation
 
-struct RemoveFavoriteUseCase: Sendable {
+nonisolated struct RemoveFavoriteUseCase: Sendable {
     let service: DefaultFavoriteService
 
     func callAsFunction(isbn: String) async {

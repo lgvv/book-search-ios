@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-struct FavoriteItemDTO: Codable {
+nonisolated struct FavoriteItemDTO: Codable {
     let isbn: String
     let title: String
     let author: String?
@@ -12,11 +12,11 @@ struct FavoriteItemDTO: Codable {
     let createdAt: String?
 }
 
-struct FavoriteListResponseDTO: Decodable {
+nonisolated struct FavoriteListResponseDTO: Decodable {
     let items: [FavoriteItemDTO]
 }
 
-extension FavoriteItemDTO {
+nonisolated extension FavoriteItemDTO {
     var asDomain: Book {
         Book(
             isbn: self.isbn,

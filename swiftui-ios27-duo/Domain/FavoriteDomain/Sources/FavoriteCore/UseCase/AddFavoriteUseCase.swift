@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-struct AddFavoriteUseCase: Sendable {
+nonisolated struct AddFavoriteUseCase: Sendable {
     let service: DefaultFavoriteService
 
     func callAsFunction(_ book: Book) async {

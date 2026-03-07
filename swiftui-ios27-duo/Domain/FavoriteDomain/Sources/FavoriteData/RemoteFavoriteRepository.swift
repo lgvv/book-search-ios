@@ -4,7 +4,7 @@ import DomainModels
 import FavoriteCore
 import NetworksInterface
 
-struct RemoteFavoriteRepository: FavoriteRepository {
+nonisolated struct RemoteFavoriteRepository: FavoriteRepository {
     let httpClient: HTTPClient
     let apiService: FavoriteAPIService
 
@@ -28,7 +28,7 @@ struct RemoteFavoriteRepository: FavoriteRepository {
     }
 }
 
-public func makeFavoriteRepository(httpClient: HTTPClient, baseURL: URL) -> any FavoriteRepository {
+nonisolated public func makeFavoriteRepository(httpClient: HTTPClient, baseURL: URL) -> any FavoriteRepository {
     RemoteFavoriteRepository(
         httpClient: httpClient,
         apiService: FavoriteAPIService(baseURL: baseURL)

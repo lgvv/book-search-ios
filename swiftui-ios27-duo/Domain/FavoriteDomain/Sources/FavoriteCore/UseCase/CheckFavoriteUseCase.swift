@@ -1,6 +1,6 @@
 import Foundation
 
-struct CheckFavoriteUseCase: Sendable {
+nonisolated struct CheckFavoriteUseCase: Sendable {
     let service: DefaultFavoriteService
 
     func callAsFunction(isbn: String) async -> Bool {

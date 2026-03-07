@@ -3,7 +3,7 @@ import Foundation
 import DomainModels
 import NetworksInterface
 
-struct FavoriteAPIService: Sendable {
+nonisolated struct FavoriteAPIService: Sendable {
     let baseURL: URL
 
     func listRequest() -> HTTPRequest {

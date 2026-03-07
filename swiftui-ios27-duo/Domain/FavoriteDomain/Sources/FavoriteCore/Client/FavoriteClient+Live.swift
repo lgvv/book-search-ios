@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-extension FavoriteClient {
+nonisolated extension FavoriteClient {
     public static func liveValue(repository: any FavoriteRepository) -> Self {
         let service = DefaultFavoriteService(repository: repository)
         let addFavorite = AddFavoriteUseCase(service: service)
