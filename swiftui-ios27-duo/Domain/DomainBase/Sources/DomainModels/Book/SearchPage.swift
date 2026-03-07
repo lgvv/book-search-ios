@@ -1,6 +1,6 @@
 import Foundation
 
-public struct SearchPage: Sendable, Equatable {
+nonisolated public struct SearchPage: Sendable, Equatable {
     public let books: [Book]
     public let pageNo: Int
     public let totalCount: Int

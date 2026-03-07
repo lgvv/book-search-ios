@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Book: Sendable, Hashable, Identifiable {
+nonisolated public struct Book: Sendable, Hashable, Identifiable {
     public var id: String { isbn }
     public let isbn: String
     public let title: String

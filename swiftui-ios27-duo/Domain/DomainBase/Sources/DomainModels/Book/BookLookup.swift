@@ -1,6 +1,6 @@
 import Foundation
 
-public enum BookLookup: Sendable, Hashable {
+nonisolated public enum BookLookup: Sendable, Hashable {
     case found(Book, Origin)
     case notFound
 
