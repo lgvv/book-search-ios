@@ -1,6 +1,6 @@
 import CoreGraphics
 
-public enum DSSpacing {
+nonisolated public enum DSSpacing {
     public static let xxs: CGFloat = 2
     public static let xs: CGFloat = 4
     public static let s: CGFloat = 8
@@ -10,7 +10,7 @@ public enum DSSpacing {
     public static let xxl: CGFloat = 32
 }
 
-public enum DSRadius {
+nonisolated public enum DSRadius {
     public static let s: CGFloat = 6
     public static let m: CGFloat = 12
 }

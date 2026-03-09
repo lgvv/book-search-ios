@@ -57,7 +57,7 @@ private struct FoldAvoidingModifier: ViewModifier {
     }
 }
 
-enum DSFoldGeometry {
+nonisolated enum DSFoldGeometry {
     static func columnBoundary(atFold fold: CGRect, in size: CGSize) -> CGFloat? {
         guard fold.height >= fold.width,
               fold.intersects(CGRect(origin: .zero, size: size)),

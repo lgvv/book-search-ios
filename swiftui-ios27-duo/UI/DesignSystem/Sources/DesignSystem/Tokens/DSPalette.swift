@@ -1,4 +1,4 @@
-enum DSPalette {
+nonisolated enum DSPalette {
     static let gray00 = DSColorToken(light: 0xFFFFFF, dark: 0x0C0C0C)
     static let gray100 = DSColorToken(light: 0xF4F4F4, dark: 0x1B1B1B)
     static let gray200 = DSColorToken(light: 0xE7E7E7, dark: 0x2A2A2A)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum DSWidth {
+nonisolated public enum DSWidth {
     public static let readable: CGFloat = 672
     public static let floating: CGFloat = 400
 }

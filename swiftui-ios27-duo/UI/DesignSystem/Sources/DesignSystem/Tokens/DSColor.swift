@@ -1,4 +1,4 @@
-public enum DSColor {
+nonisolated public enum DSColor {
     public static let bg = DSPalette.gray00
     public static let bgLayer = DSPalette.gray100
     public static let bgInverted = DSPalette.gray900

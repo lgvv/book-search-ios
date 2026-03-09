@@ -1,6 +1,6 @@
 import SwiftUI
 
-public struct DSColorToken: ShapeStyle, Sendable {
+nonisolated public struct DSColorToken: ShapeStyle, Sendable {
     let light: Color
     let dark: Color
     let increasedContrastLight: Color
@@ -47,7 +47,7 @@ extension DSColorToken: View {
     }
 }
 
-extension Color {
+nonisolated extension Color {
     fileprivate init(hex: UInt32) {
         self.init(
             red: Double((hex >> 16) & 0xFF) / 255,
