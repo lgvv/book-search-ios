@@ -1,6 +1,11 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .swiftLanguageMode(.v6),
+    .defaultIsolation(MainActor.self),
+]
+
 let package = Package(
     name: "BookUI",
     platforms: [
@@ -22,7 +27,7 @@ let package = Package(
                 .product(name: "ImageUI", package: "ImageLoader"),
                 .product(name: "DesignSystem", package: "DesignSystem")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .testTarget(
             name: "BookUITests",
