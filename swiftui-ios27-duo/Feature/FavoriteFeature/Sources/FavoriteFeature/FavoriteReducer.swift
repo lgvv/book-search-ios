@@ -4,7 +4,7 @@ import DomainModels
 import FavoriteFeatureInterface
 import SharedFoundation
 
-struct FavoriteReducer: Sendable {
+nonisolated struct FavoriteReducer: Sendable {
 
     struct State: Sendable, Equatable {
         var books: ResourceState<[Book]> = .loading

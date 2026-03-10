@@ -2,11 +2,10 @@ import SwiftUI
 
 import DomainModels
 
-public enum FavoriteDelegateAction: Sendable, Equatable {
+nonisolated public enum FavoriteDelegateAction: Sendable, Equatable {
     case didSelectBook(Book)
 }
 
-@MainActor
 public protocol FavoriteSceneBuildable {
     associatedtype Scene: View
 

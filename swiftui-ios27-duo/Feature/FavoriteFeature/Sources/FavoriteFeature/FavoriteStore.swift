@@ -7,7 +7,6 @@ import FavoriteFeatureInterface
 import MemoCore
 import FeatureSupport
 
-@MainActor
 @Observable
 final class FavoriteStore {
     @ObservationIgnored var onDelegate: ((FavoriteDelegateAction) -> Void)?

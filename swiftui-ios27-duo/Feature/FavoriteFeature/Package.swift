@@ -1,6 +1,11 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .swiftLanguageMode(.v6),
+    .defaultIsolation(MainActor.self),
+]
+
 let package = Package(
     name: "FavoriteFeature",
     platforms: [
@@ -29,7 +34,7 @@ let package = Package(
             dependencies: [
                 .product(name: "DomainModels", package: "DomainBase")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .target(
             name: "FavoriteFeature",
@@ -46,7 +51,7 @@ let package = Package(
                 .product(name: "FavoriteCore", package: "FavoriteDomain"),
                 .product(name: "MemoCore", package: "MemoDomain")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .testTarget(
             name: "FavoriteFeatureTests",
