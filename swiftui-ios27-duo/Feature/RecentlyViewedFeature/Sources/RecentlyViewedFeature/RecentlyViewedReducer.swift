@@ -4,7 +4,7 @@ import DomainModels
 import RecentlyViewedFeatureInterface
 import SharedFoundation
 
-struct RecentlyViewedReducer: Sendable {
+nonisolated struct RecentlyViewedReducer: Sendable {
 
     struct State: Sendable, Equatable {
         var items: ResourceState<[ViewedBook]> = .loading

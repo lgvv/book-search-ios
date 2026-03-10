@@ -8,7 +8,6 @@ import MemoCore
 import RecentlyViewedCore
 import RecentlyViewedFeatureInterface
 
-@MainActor
 @Observable
 final class RecentlyViewedStore {
     @ObservationIgnored var onDelegate: ((RecentlyViewedDelegateAction) -> Void)?
