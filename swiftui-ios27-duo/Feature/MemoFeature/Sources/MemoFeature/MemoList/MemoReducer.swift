@@ -5,7 +5,7 @@ import MemoCore
 import MemoFeatureInterface
 import SharedFoundation
 
-struct MemoReducer: Sendable {
+nonisolated struct MemoReducer: Sendable {
 
     struct State: Sendable, Equatable {
         var memos: ResourceState<[BookMemo]> = .loading

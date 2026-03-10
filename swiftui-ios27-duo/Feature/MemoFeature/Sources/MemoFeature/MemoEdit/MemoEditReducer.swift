@@ -3,7 +3,7 @@ import Foundation
 import DomainModels
 import MemoFeatureInterface
 
-struct MemoEditReducer: Sendable {
+nonisolated struct MemoEditReducer: Sendable {
 
     struct State: Sendable, Equatable {
         let book: Book

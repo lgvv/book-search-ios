@@ -6,7 +6,6 @@ import MemoCore
 import MemoFeatureInterface
 import FeatureSupport
 
-@MainActor
 @Observable
 final class MemoEditStore {
     @ObservationIgnored var onDelegate: ((MemoEditDelegateAction) -> Void)?

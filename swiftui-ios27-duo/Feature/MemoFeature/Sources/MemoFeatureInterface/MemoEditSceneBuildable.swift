@@ -2,11 +2,10 @@ import SwiftUI
 
 import DomainModels
 
-public enum MemoEditDelegateAction: Sendable, Equatable {
+nonisolated public enum MemoEditDelegateAction: Sendable, Equatable {
     case didFinish
 }
 
-@MainActor
 public protocol MemoEditSceneBuildable {
     associatedtype Scene: View
 
