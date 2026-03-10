@@ -2,11 +2,10 @@ import SwiftUI
 
 import DomainModels
 
-public enum SearchDelegateAction: Sendable, Equatable {
+nonisolated public enum SearchDelegateAction: Sendable, Equatable {
     case didSelectBook(Book)
 }
 
-@MainActor
 public protocol SearchSceneBuildable {
     associatedtype Scene: View
 

@@ -9,7 +9,6 @@ import MemoCore
 import RecentSearchCore
 import FeatureSupport
 
-@MainActor
 @Observable
 final class SearchStore {
     @ObservationIgnored var onDelegate: ((SearchDelegateAction) -> Void)?

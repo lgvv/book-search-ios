@@ -4,7 +4,7 @@ import DomainModels
 import SearchFeatureInterface
 import FeatureSupport
 
-struct SearchReducer: Sendable {
+nonisolated struct SearchReducer: Sendable {
 
     enum Pagination: Sendable, Equatable {
         case idle
