@@ -7,7 +7,6 @@ import FavoriteCore
 import MemoCore
 import FeatureSupport
 
-@MainActor
 @Observable
 final class BookDetailStore {
     @ObservationIgnored var onDelegate: ((BookDetailDelegateAction) -> Void)?

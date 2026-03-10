@@ -3,7 +3,7 @@ import Foundation
 import DomainModels
 import BookDetailFeatureInterface
 
-struct BookDetailReducer: Sendable {
+nonisolated struct BookDetailReducer: Sendable {
 
     struct State: Sendable, Equatable {
         let book: Book

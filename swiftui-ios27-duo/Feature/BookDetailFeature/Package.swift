@@ -1,6 +1,11 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .swiftLanguageMode(.v6),
+    .defaultIsolation(MainActor.self),
+]
+
 let package = Package(
     name: "BookDetailFeature",
     platforms: [
@@ -28,7 +33,7 @@ let package = Package(
             dependencies: [
                 .product(name: "DomainModels", package: "DomainBase")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .target(
             name: "BookDetailFeature",
@@ -44,7 +49,7 @@ let package = Package(
                 .product(name: "MemoCore", package: "MemoDomain"),
                 .product(name: "RecentlyViewedCore", package: "RecentlyViewedDomain")
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: swiftSettings
         ),
         .testTarget(
             name: "BookDetailFeatureTests",

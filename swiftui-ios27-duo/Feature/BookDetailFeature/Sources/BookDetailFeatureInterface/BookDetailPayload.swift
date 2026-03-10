@@ -2,7 +2,7 @@ import Foundation
 
 import DomainModels
 
-public struct BookDetailPayload: Sendable, Equatable {
+nonisolated public struct BookDetailPayload: Sendable, Equatable {
     public let book: Book
     public let isFavorite: Bool
     public let memoText: String
