@@ -1,6 +1,6 @@
 import Foundation
 
-struct MockRoute: Sendable {
+nonisolated struct MockRoute: Sendable {
     enum Segment: Sendable, ExpressibleByStringLiteral {
         case fixed(String)
         case parameter(String)
@@ -36,7 +36,7 @@ struct MockRoute: Sendable {
     }
 }
 
-extension MockRoute {
+nonisolated extension MockRoute {
     static func isMoreSpecific(_ lhs: MockRoute, _ rhs: MockRoute) -> Bool {
         for (left, right) in zip(lhs.path, rhs.path) {
             switch (left, right) {
@@ -52,6 +52,6 @@ extension MockRoute {
     }
 }
 
-protocol MockRouteCollection: Sendable {
+nonisolated protocol MockRouteCollection: Sendable {
     var routes: [MockRoute] { get }
 }

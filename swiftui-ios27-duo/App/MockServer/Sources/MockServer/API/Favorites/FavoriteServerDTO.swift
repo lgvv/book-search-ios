@@ -1,6 +1,6 @@
 import Foundation
 
-struct FavoriteItemServerDTO: Codable {
+nonisolated struct FavoriteItemServerDTO: Codable {
     let isbn: String
     let title: String
     let author: String?
@@ -10,11 +10,11 @@ struct FavoriteItemServerDTO: Codable {
     let createdAt: Date?
 }
 
-struct FavoriteListServerDTO: Encodable {
+nonisolated struct FavoriteListServerDTO: Encodable {
     let items: [FavoriteItemServerDTO]
 }
 
-extension FavoriteItemServerDTO {
+nonisolated extension FavoriteItemServerDTO {
     init(_ record: FavoriteRecord) {
         self.init(
             isbn: record.isbn,

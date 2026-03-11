@@ -3,7 +3,7 @@ import Synchronization
 
 import SharedFoundation
 
-public final class MockServerURLProtocol: URLProtocol, @unchecked Sendable {
+nonisolated public final class MockServerURLProtocol: URLProtocol, @unchecked Sendable {
     private let taskBox = Mutex<Task<Void, Never>?>(nil)
 
     override public class func canInit(with request: URLRequest) -> Bool {

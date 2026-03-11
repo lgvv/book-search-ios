@@ -1,6 +1,6 @@
 import Foundation
 
-struct HTTPMethod: RawRepresentable, Hashable, Sendable {
+nonisolated struct HTTPMethod: RawRepresentable, Hashable, Sendable {
     let rawValue: String
 
     init(rawValue: String) {

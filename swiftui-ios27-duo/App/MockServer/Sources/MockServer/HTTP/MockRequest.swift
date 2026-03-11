@@ -1,6 +1,6 @@
 import Foundation
 
-struct MockRequest: Sendable {
+nonisolated struct MockRequest: Sendable {
     static let requestIDHeaderName = "X-Request-ID"
 
     let method: HTTPMethod
@@ -23,7 +23,7 @@ struct MockRequest: Sendable {
     }
 }
 
-extension MockRequest {
+nonisolated extension MockRequest {
     init?(_ urlRequest: URLRequest) {
         guard let url = urlRequest.url else { return nil }
 
@@ -58,7 +58,7 @@ extension MockRequest {
     }
 }
 
-extension MockRequest {
+nonisolated extension MockRequest {
     func pathParameter(_ name: String) throws -> String {
         guard let value = self.pathParameters[name], !value.isEmpty else {
             throw ServerError.badRequest("\(name) 경로 파라미터가 없습니다")

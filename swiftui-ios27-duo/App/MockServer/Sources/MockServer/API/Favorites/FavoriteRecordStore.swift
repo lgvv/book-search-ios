@@ -3,7 +3,7 @@ import SwiftData
 
 import PersistenceInterface
 
-struct FavoriteRecordStore: Sendable {
+nonisolated struct FavoriteRecordStore: Sendable {
     private let store: any SwiftDataStore
 
     init(store: any SwiftDataStore) {
@@ -57,7 +57,7 @@ struct FavoriteRecordStore: Sendable {
     }
 }
 
-struct FavoriteRecord: Sendable {
+nonisolated struct FavoriteRecord: Sendable {
     let isbn: String
     let title: String
     let author: String?

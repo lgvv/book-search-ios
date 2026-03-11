@@ -1,6 +1,6 @@
 import Foundation
 
-enum ServerError: Error {
+nonisolated enum ServerError: Error {
     case badRequest(String)
     case notFound(String)
     case conflict(code: String, message: String)
@@ -9,7 +9,7 @@ enum ServerError: Error {
     case injected(statusCode: Int)
 }
 
-extension ServerError {
+nonisolated extension ServerError {
     var response: MockHTTPResponse {
         var headers = ["Content-Type": "application/json"]
         let statusCode: Int
@@ -41,7 +41,7 @@ extension ServerError {
     }
 }
 
-struct ServerErrorDTO: Encodable {
+nonisolated struct ServerErrorDTO: Encodable {
     struct Payload: Encodable {
         let code: String
         let message: String

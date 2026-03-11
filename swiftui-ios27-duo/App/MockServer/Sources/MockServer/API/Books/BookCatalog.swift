@@ -1,6 +1,6 @@
 import Foundation
 
-struct BookCatalog: Sendable {
+nonisolated struct BookCatalog: Sendable {
     private let books: [BookRecord]
 
     init(books: [BookRecord] = BookCatalogData.all) {
@@ -52,7 +52,7 @@ struct BookCatalog: Sendable {
     }
 }
 
-struct BookRecord: Sendable {
+nonisolated struct BookRecord: Sendable {
     let isbn: String
     let title: String
     let author: String?

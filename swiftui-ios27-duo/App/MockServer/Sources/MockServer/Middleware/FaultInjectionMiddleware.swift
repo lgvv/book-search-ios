@@ -1,6 +1,6 @@
 import Foundation
 
-public struct MockFaultProfile: Sendable {
+nonisolated public struct MockFaultProfile: Sendable {
     public var failureRate: Double
     public var statusCodes: [Int]
     public var methodNames: Set<String>
@@ -18,7 +18,7 @@ public struct MockFaultProfile: Sendable {
     public static let disabled = Self(failureRate: 0)
 }
 
-struct FaultInjectionMiddleware: MockMiddleware {
+nonisolated struct FaultInjectionMiddleware: MockMiddleware {
     let profile: MockFaultProfile
 
     func respond(to request: MockRequest, next: MockResponder) async throws -> MockHTTPResponse {

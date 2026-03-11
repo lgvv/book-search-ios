@@ -1,6 +1,6 @@
 import Foundation
 
-struct LatencyMiddleware: MockMiddleware {
+nonisolated struct LatencyMiddleware: MockMiddleware {
     let nanoseconds: UInt64
 
     func respond(to request: MockRequest, next: MockResponder) async throws -> MockHTTPResponse {

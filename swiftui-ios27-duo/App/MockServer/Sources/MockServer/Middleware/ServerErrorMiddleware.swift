@@ -2,7 +2,7 @@ import Foundation
 
 import DiagnosticsInterface
 
-struct ServerErrorMiddleware: MockMiddleware {
+nonisolated struct ServerErrorMiddleware: MockMiddleware {
     private let log = Log.category("mockserver")
 
     func respond(to request: MockRequest, next: MockResponder) async throws -> MockHTTPResponse {

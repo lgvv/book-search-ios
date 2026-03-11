@@ -1,6 +1,6 @@
 import Foundation
 
-struct FavoriteHandler: Sendable {
+nonisolated struct FavoriteHandler: Sendable {
     let store: FavoriteRecordStore
 
     @Sendable
@@ -32,7 +32,7 @@ struct FavoriteHandler: Sendable {
     }
 }
 
-extension FavoriteHandler: MockRouteCollection {
+nonisolated extension FavoriteHandler: MockRouteCollection {
     var routes: [MockRoute] {
         [
             MockRoute(.get, ["v1", "favorites"], handler: self.list),

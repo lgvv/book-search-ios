@@ -1,6 +1,6 @@
 import Foundation
 
-enum BookCatalogData {
+nonisolated enum BookCatalogData {
     static let all: [BookRecord] =
         worldLiterature + koreanLiterature + technical + nonfiction + edgeCases
 
@@ -90,7 +90,7 @@ enum BookCatalogData {
     ]
 }
 
-extension BookRecord {
+nonisolated extension BookRecord {
     fileprivate static func make(
         _ body: String,
         _ title: String,

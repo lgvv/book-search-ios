@@ -4,7 +4,7 @@ import Synchronization
 import PersistenceInterface
 import SharedFoundation
 
-public enum MockServer {
+nonisolated public enum MockServer {
     public struct Configuration: Sendable {
         public var storeFactory: SwiftDataStoreFactory
         public var latencyNanoseconds: UInt64

@@ -1,6 +1,6 @@
 import Foundation
 
-struct BookSearchHandler: Sendable {
+nonisolated struct BookSearchHandler: Sendable {
     let catalog: BookCatalog
 
     @Sendable
@@ -31,7 +31,7 @@ struct BookSearchHandler: Sendable {
     }
 }
 
-extension BookSearchHandler: MockRouteCollection {
+nonisolated extension BookSearchHandler: MockRouteCollection {
     var routes: [MockRoute] {
         [
             MockRoute(.get, ["v1", "books"], handler: self.search),

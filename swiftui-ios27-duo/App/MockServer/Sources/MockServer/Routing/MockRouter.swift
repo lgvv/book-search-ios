@@ -1,6 +1,6 @@
 import Foundation
 
-final class MockRouter: Sendable {
+nonisolated final class MockRouter: Sendable {
     private let responder: MockResponder
 
     init(collections: [any MockRouteCollection], middlewares: [any MockMiddleware]) {

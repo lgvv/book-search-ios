@@ -1,6 +1,6 @@
 import Foundation
 
-struct BookItemServerDTO: Encodable {
+nonisolated struct BookItemServerDTO: Encodable {
     let isbn: String
     let title: String
     let author: String?
@@ -9,14 +9,14 @@ struct BookItemServerDTO: Encodable {
     let coverImageURL: String?
 }
 
-struct BookSearchServerDTO: Encodable {
+nonisolated struct BookSearchServerDTO: Encodable {
     let items: [BookItemServerDTO]
     let page: Int
     let pageSize: Int
     let totalCount: Int
 }
 
-extension BookItemServerDTO {
+nonisolated extension BookItemServerDTO {
     init(_ record: BookRecord) {
         self.init(
             isbn: record.isbn,

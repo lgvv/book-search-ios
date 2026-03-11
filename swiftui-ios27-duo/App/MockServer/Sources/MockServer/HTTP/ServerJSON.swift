@@ -1,6 +1,6 @@
 import Foundation
 
-enum ServerJSON {
+nonisolated enum ServerJSON {
     static var encoder: JSONEncoder {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .custom { date, container in

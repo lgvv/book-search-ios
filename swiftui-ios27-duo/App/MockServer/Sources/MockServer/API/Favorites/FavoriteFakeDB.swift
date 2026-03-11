@@ -3,7 +3,7 @@ import SwiftData
 
 import PersistenceInterface
 
-enum FavoriteSchemaV1: VersionedSchema {
+nonisolated enum FavoriteSchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
 
     static var models: [any PersistentModel.Type] { [FavoriteRecordModel.self] }
@@ -36,13 +36,13 @@ enum FavoriteSchemaV1: VersionedSchema {
 
 typealias FavoriteRecordModel = FavoriteSchemaV1.FavoriteRecordModel
 
-enum FavoriteMigrationPlan: SchemaMigrationPlan {
+nonisolated enum FavoriteMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] { [FavoriteSchemaV1.self] }
 
     static var stages: [MigrationStage] { [] }
 }
 
-extension FavoriteRecordModel {
+nonisolated extension FavoriteRecordModel {
     var record: FavoriteRecord {
         FavoriteRecord(
             isbn: self.isbn,
@@ -56,6 +56,6 @@ extension FavoriteRecordModel {
     }
 }
 
-enum FavoriteFakeDB {
+nonisolated enum FavoriteFakeDB {
     static let storeName = "Favorite"
 }
