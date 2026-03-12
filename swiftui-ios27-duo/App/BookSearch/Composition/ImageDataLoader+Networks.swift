@@ -3,7 +3,7 @@ import Foundation
 import ImageLoader
 import NetworksInterface
 
-extension ImageDataLoader {
+nonisolated extension ImageDataLoader {
     static func networks(client: HTTPClient) -> Self {
         Self { url, etag in
             var headers: [String: String] = [:]
@@ -29,7 +29,7 @@ extension ImageDataLoader {
     }
 }
 
-private extension HTTPResponse {
+nonisolated private extension HTTPResponse {
     var etag: String? {
         headers.first { $0.key.caseInsensitiveCompare("ETag") == .orderedSame }?.value
     }

@@ -37,7 +37,6 @@ struct TabNavigation: Equatable {
     var compactColumn: CompactColumn = .list
 }
 
-@MainActor
 @Observable
 final class AppModel {
     var selectedTab: AppTab = .search

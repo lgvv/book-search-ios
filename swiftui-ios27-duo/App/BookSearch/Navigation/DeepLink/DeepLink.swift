@@ -1,6 +1,6 @@
 import Foundation
 
-enum DeepLink: Equatable {
+nonisolated enum DeepLink: Equatable {
     case book(isbn: String)
     case memoList
 }

@@ -3,7 +3,6 @@ import SwiftUI
 import BookDetailFeatureInterface
 import DomainModels
 
-@MainActor
 struct SceneFactory {
     var makeSearchScene: (_ onSelectBook: @escaping (Book) -> Void) -> AnyView
     var makeFavoriteScene: (_ onSelectBook: @escaping (Book) -> Void) -> AnyView

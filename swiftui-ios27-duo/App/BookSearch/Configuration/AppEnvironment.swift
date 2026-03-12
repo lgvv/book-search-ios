@@ -1,6 +1,6 @@
 import Foundation
 
-public enum AppEnvironment {
+nonisolated public enum AppEnvironment {
     public static let bundleIdentifier = "com.lgvv.booksearch"
 
     public static let logSubsystem = bundleIdentifier

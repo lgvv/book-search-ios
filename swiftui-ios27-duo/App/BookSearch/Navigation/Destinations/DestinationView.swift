@@ -65,7 +65,6 @@ private extension View {
     }
 }
 
-@MainActor
 final class SceneBox {
     var view: AnyView?
 }

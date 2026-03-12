@@ -7,7 +7,6 @@ import DesignSystem
 import FavoriteCore
 import NetworksInterface
 
-@MainActor
 struct TabRootScenes {
     let search: AnyView
     let favorite: AnyView

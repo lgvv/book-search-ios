@@ -1,10 +1,10 @@
 import Foundation
 
-protocol DeepLinkParsing: Sendable {
+nonisolated protocol DeepLinkParsing: Sendable {
     func parse(_ url: URL) -> DeepLink?
 }
 
-extension URL {
+nonisolated extension URL {
     var deepLinkPathISBN: String? {
         let path = self.pathComponents.drop { $0 == "/" }
         if self.host?.lowercased() == "book" {

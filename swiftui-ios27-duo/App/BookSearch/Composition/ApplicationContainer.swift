@@ -28,7 +28,6 @@ import RemoteConfig
 import RemoteConfigInterface
 import SearchFeature
 
-@MainActor
 final class ApplicationContainer {
     let searchSceneBuilder: SearchSceneBuilder
     let favoriteSceneBuilder: FavoriteSceneBuilder
@@ -147,7 +146,7 @@ final class ApplicationContainer {
     }
 }
 
-extension SavedBookLookup {
+nonisolated extension SavedBookLookup {
     static func saved(
         recentlyViewed: RecentlyViewedClient,
         favorite: FavoriteClient,
@@ -165,7 +164,7 @@ extension SavedBookLookup {
     }
 }
 
-private struct UITestingBookLookupOfflineTransport: HTTPTransport {
+nonisolated private struct UITestingBookLookupOfflineTransport: HTTPTransport {
     let base: any HTTPTransport
 
     func send(request: HTTPRequest) async throws -> HTTPResponse {

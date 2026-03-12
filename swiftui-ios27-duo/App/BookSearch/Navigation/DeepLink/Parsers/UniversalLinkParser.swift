@@ -1,6 +1,6 @@
 import Foundation
 
-struct UniversalLinkParser: DeepLinkParsing {
+nonisolated struct UniversalLinkParser: DeepLinkParsing {
     private let allowedHosts: Set<String>
 
     init(allowedHosts: Set<String>) {

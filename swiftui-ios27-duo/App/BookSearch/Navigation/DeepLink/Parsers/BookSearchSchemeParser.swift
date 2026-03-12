@@ -1,6 +1,6 @@
 import Foundation
 
-struct BookSearchSchemeParser: DeepLinkParsing {
+nonisolated struct BookSearchSchemeParser: DeepLinkParsing {
     func parse(_ url: URL) -> DeepLink? {
         guard url.scheme?.lowercased() == "booksearch" else { return nil }
 

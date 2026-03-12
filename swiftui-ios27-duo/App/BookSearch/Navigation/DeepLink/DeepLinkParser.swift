@@ -1,6 +1,6 @@
 import Foundation
 
-struct DeepLinkParser: Sendable {
+nonisolated struct DeepLinkParser: Sendable {
     private let parsers: [any DeepLinkParsing]
 
     init(parsers: [any DeepLinkParsing]) {

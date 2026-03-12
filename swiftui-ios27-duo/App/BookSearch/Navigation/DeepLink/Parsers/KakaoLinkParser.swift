@@ -1,6 +1,6 @@
 import Foundation
 
-struct KakaoLinkParser: DeepLinkParsing {
+nonisolated struct KakaoLinkParser: DeepLinkParsing {
     func parse(_ url: URL) -> DeepLink? {
         guard url.scheme?.lowercased() == "kakaolink" else { return nil }
         guard url.host?.lowercased() == "book" else { return nil }

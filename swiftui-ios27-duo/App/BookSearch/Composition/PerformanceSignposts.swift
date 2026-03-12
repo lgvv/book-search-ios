@@ -2,7 +2,7 @@ import os
 
 import BookCore
 
-enum PerformanceSignposts {
+nonisolated enum PerformanceSignposts {
     static let category = "Performance"
     static let bookSearch: StaticString = "BookSearch"
     static let bookLookup: StaticString = "BookLookup"
@@ -12,7 +12,7 @@ enum PerformanceSignposts {
     }
 }
 
-extension BookSearchClient {
+nonisolated extension BookSearchClient {
     func signposted(by signposter: OSSignposter) -> Self {
         Self(
             search: { query, page in
