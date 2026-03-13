@@ -144,6 +144,39 @@ else
     pass "테스트가 각 패키지 안에만 있음"
 fi
 
+hits=$(for manifest in */*/Package.swift; do
+    expected=$(grep -c '\.target(' "$manifest")
+    isolated=$(awk '
+        /\.target\(/                              { inTarget = 1 }
+        /\.testTarget\(/                          { inTarget = 0 }
+        inTarget && /swiftSettings: swiftSettings/ { count++; inTarget = 0 }
+        END                                       { print count + 0 }
+    ' "$manifest")
+    if [ "$expected" -ne "$isolated" ] || ! grep -q 'defaultIsolation(MainActor.self)' "$manifest"; then
+        echo "$manifest: 타깃 ${expected}개 중 ${isolated}개만 MainActor 기본 격리"
+    fi
+done)
+if [ -n "$hits" ]; then
+    fail "기본 격리가 MainActor가 아닌 패키지 타깃이 있다" "$hits"
+else
+    pass "모든 패키지 타깃의 기본 격리가 MainActor"
+fi
+
+app_configs=$(grep -c 'PRODUCT_BUNDLE_IDENTIFIER = com.lgvv.booksearch;' BookSearch.xcodeproj/project.pbxproj)
+app_isolated=$(grep -c 'SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;' BookSearch.xcodeproj/project.pbxproj)
+if [ "$app_configs" -ne "$app_isolated" ]; then
+    fail "앱 타깃 빌드 구성 중 기본 격리가 MainActor가 아닌 것이 있다" "구성 ${app_configs}개 중 ${app_isolated}개만 설정됨"
+else
+    pass "앱 타깃의 모든 빌드 구성이 MainActor 기본 격리"
+fi
+
+hits=$(grep -nE '^@MainActor' $(production_sources App/BookSearch App/MockServer Feature UI Core Domain Shared) 2>/dev/null || true)
+if [ -n "$hits" ]; then
+    fail "기본 격리가 MainActor인데 최상위 선언에 @MainActor를 다시 붙였다" "$hits"
+else
+    pass "최상위 선언에 중복된 @MainActor 없음"
+fi
+
 echo
 if [ "$FAILED" -eq 0 ]; then
     echo "의존성 규칙 검사 통과"
