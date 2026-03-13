@@ -3,7 +3,6 @@ import Foundation
 
 import ImageLoader
 
-@MainActor
 public enum ImagePrefetcher {
     public static func prefetch(_ urls: [URL], targetPixelSize: CGSize? = nil) {
         ImageLoader.prefetch(urls, targetPixelSize: targetPixelSize)
